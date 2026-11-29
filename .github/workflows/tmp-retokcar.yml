@@ -1,0 +1,20 @@
+name: tmp-retokcar-mockups
+on:
+  push:
+    branches: [claude/project-thread-2oq776]
+    paths: ['.github/workflows/tmp-retokcar.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmp-retokcar
+          for k in honda-plata honda-rojo honda-blanco honda-azul honda-gris-oxford nissan-naranja nissan-plata nissan-rojo nissan-gris-oxford chevrolet-rojo chevrolet-blanco chevrolet-plata hyundai-plata hyundai-gris-oxford hyundai-rojo hyundai-magnetic-force mg-gris-oxford mg-plata toyota-gris-nardo toyota-gris-oxford kia-azul kia-rojo mazda-gris-oxford mazda-gris-nardo-polymetal mazda-rojo mazda-rojo-brillante volkswagen-negro volkswagen-plata volkswagen-gris-oxford volkswagen-rojo volkswagen-azul toyota-rojo toyota-plata kia-gris-oxford-perla byd-mercury-blue tesla-steel-grey suzuki-rojo nissan-blanco-perla-duo kia-blanco-perla-duo; do
+            curl -fsS -o tmp-retokcar/$k.png "https://res.cloudinary.com/dl2s0vpwb/image/upload/retokcar/retokcar-$k-15ml-mockup.png"
+          done
+          ls -la tmp-retokcar
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add tmp-retokcar && git commit -m "tmp: mockups RetoKcar" && git push
