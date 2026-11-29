@@ -1879,7 +1879,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-oxford-15ml-mockup",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-oxford-15ml-mockup-v2",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-gris-oxford-15ml.png",
   },
   {
