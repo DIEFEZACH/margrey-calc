@@ -25,7 +25,12 @@ export function slugDetalle(texto = "") {
 }
 
 export function idDetalleProducto(marca, producto) {
-  return `${slugDetalle(marca || MARCA_PREDETERMINADA)}--${slugDetalle(producto)}`;
+  const id = `${slugDetalle(marca || MARCA_PREDETERMINADA)}--${slugDetalle(producto)}`;
+  // El nombre de venta cambió a Brooklyn C4P. La ficha pública conserva su identificador.
+  if (id === "retokcar--esmalte-retocador-bmw-gris-brooklyn-metalizado") {
+    return "retokcar--esmalte-retocador-bmw-gris-nardo";
+  }
+  return id;
 }
 
 /* Campos de una ficha, en el orden en que se muestran. */
@@ -103,7 +108,9 @@ export function agruparPorProducto(filas = []) {
       empaque: p.unitDescription ? p.description || "" : "",
       sku: p.sku || "",
       codigoBarras: p.code && p.code !== "-" ? p.code : "",
-      imagen: p.image || "",
+      imagen: p.image?.startsWith("/")
+        ? new URL(p.image, "https://cotizado-comdtup.netlify.app").href
+        : p.image || "",
       link: (p.link || "").replace("comercializadoradtpu", "comercializadoradtup"),
     });
   }
