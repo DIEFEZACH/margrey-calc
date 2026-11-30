@@ -1006,8 +1006,10 @@ const productCatalog = [
   {
     id: "vs-jugo-monares-original-1l",
     sku: "VS-MONARES-ORIGINAL-1L",
-    brand: "Verde Santo",
-    product: "JUGO DE MAGUEY MONARES ORIGINAL",
+    // Marca Monares, no Verde Santo (Diego, 2026-11-30). En almacén les dicen "panalito".
+    brand: "Monares",
+    product: "JUGO DE MAGUEY ORIGINAL",
+    busqueda: "monares original panalito",
     category: "Jugo de Maguey",
     subcategory: "Jugo Monares",
     description: "ORIGINAL · BOTELLA PET 1 LT",
@@ -1025,14 +1027,16 @@ const productCatalog = [
   },
   {
     id: "vs-jugo-monares-11-plantas-1l",
-    sku: "VS-MONARES-11-PLANTAS-1L",
-    brand: "Verde Santo",
-    product: "JUGO DE MAGUEY MONARES 11 PLANTAS",
+    sku: "VS-MONARES-10-PLANTAS-1L",
+    // Marca Monares, no Verde Santo; la etiqueta lista 10 plantas (Diego, 2026-11-30).
+    brand: "Monares",
+    product: "JUGO DE MAGUEY CON 10 PLANTAS",
+    busqueda: "monares 10 plantas 11 plantas panalito",
     category: "Jugo de Maguey",
     subcategory: "Jugo Monares",
-    description: "11 PLANTAS · BOTELLA PET 1 LT",
+    description: "10 PLANTAS · BOTELLA PET 1 LT",
     presentation: "PET",
-    variant: "11 Plantas",
+    variant: "10 Plantas",
     price: 0,
     unitPrice: 0,
     mayoreo: 0,
@@ -1819,7 +1823,7 @@ const productCatalog = [
     mostrador: 199.00,
     digital: 199.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-pintura-llantas-lata-mejorada.jpg",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-pintura-llantas-lata.png",
     kitImage: "/assets/oz-automotriz/productos/oz-pintura-llantas-lata.png",
   },
   {
@@ -3304,6 +3308,7 @@ function precioPublico(
     if (
       brandNormalizada === "verde santo" ||
       brandNormalizada === "cuatro abuelas" ||
+      brandNormalizada === "monares" ||
       esMarcaPrecioFijo(brandNormalizada)
     ) {
   const precioInterno = Number(

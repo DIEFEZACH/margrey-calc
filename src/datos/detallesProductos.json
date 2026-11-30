@@ -287,6 +287,25 @@
       "especificaciones": {},
       "recomendaciones": [],
       "manejoYAlmacenamiento": []
+    },
+    "Monares": {
+      "descripcion": "",
+      "usos": [],
+      "superficies": [],
+      "noUsarEn": [],
+      "modoDeUso": [],
+      "dilucion": [],
+      "aplicacion": "",
+      "rendimiento": "",
+      "beneficios": [],
+      "ingredientes": [],
+      "caracteristicas": [],
+      "precauciones": [],
+      "palabrasClave": [],
+      "fuentes": [],
+      "especificaciones": {},
+      "recomendaciones": [],
+      "manejoYAlmacenamiento": []
     }
   },
   "productos": {
@@ -12681,9 +12700,9 @@
         "No dispersar en el medio ambiente."
       ]
     },
-    "verde-santo--jugo-de-maguey-monares-original": {
-      "marca": "Verde Santo",
-      "producto": "JUGO DE MAGUEY MONARES ORIGINAL",
+    "monares--jugo-de-maguey-original": {
+      "marca": "Monares",
+      "producto": "JUGO DE MAGUEY ORIGINAL",
       "descripcion": "Bebida natural elaborada con jugo puro de maguey, sin conservadores ni aditivos; extracto ancestral valorado por sus propiedades digestivas y energizantes.",
       "aplicacion": "",
       "rendimiento": "",
@@ -12732,9 +12751,9 @@
       "manejoYAlmacenamiento": [],
       "pendientes": []
     },
-    "verde-santo--jugo-de-maguey-monares-11-plantas": {
-      "marca": "Verde Santo",
-      "producto": "JUGO DE MAGUEY MONARES 11 PLANTAS",
+    "monares--jugo-de-maguey-con-10-plantas": {
+      "marca": "Monares",
+      "producto": "JUGO DE MAGUEY CON 10 PLANTAS",
       "descripcion": "Mezcla de maguey con ingredientes ancestrales (sábila, manzanilla, aloe vera, noni, nopal, cuachalalate, cancerina, árnica, nogal y boldo); fórmula artesanal, vegana, sin azúcar añadida y libre de químicos.",
       "aplicacion": "",
       "rendimiento": "",
