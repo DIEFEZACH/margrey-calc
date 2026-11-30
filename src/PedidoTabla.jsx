@@ -2417,7 +2417,10 @@ const productCatalog = [
     mayoreo: 199.00,
     mostrador: 199.00,
     digital: 199.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/magnificos/magnificos-vinagre-limpieza-3-78l",
+    // Foto nueva (Diego, 2026-11-30). La foto sale más angosta que la
+    // anterior; con kitVolumenMl el galón mide lo mismo que antes en el kit.
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/magnificos/magnificos-vinagre-limpieza-3-78l-v2",
+    kitVolumenMl: 3100,
     kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-3-78l.png",
   },
   {
