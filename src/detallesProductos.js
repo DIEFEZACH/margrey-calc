@@ -26,8 +26,12 @@ export function slugDetalle(texto = "") {
 
 export function idDetalleProducto(marca, producto) {
   const id = `${slugDetalle(marca || MARCA_PREDETERMINADA)}--${slugDetalle(producto)}`;
-  // El nombre de venta cambió a Brooklyn C4P. La ficha pública conserva su identificador.
-  if (id === "retokcar--esmalte-retocador-bmw-gris-brooklyn-metalizado") {
+  // El nombre de venta del BMW gris cambió (Brooklyn C4P y luego Storm Bay C3N).
+  // La ficha pública conserva su identificador.
+  if (
+    id === "retokcar--esmalte-retocador-bmw-gris-brooklyn-metalizado" ||
+    id === "retokcar--esmalte-retocador-bmw-storm-bay-gris-nardo"
+  ) {
     return "retokcar--esmalte-retocador-bmw-gris-nardo";
   }
   return id;
