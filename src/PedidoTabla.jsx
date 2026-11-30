@@ -1813,7 +1813,7 @@ const productCatalog = [
     id: "retokcar-bmw-gris-nardo-15ml",
     brand: "RetoKcar",
     product: "ESMALTE RETOCADOR BMW GRIS BROOKLYN METALIZADO",
-    busqueda: "ESMALTE RETOCADOR BMW GRIS NARDO · BMW C4P · BROOKLYN GREY METALLIC",
+    busqueda: "ESMALTE RETOCADOR BMW GRIS NARDO · BMW C4P · BROOKLYN GREY METALLIC · BROOKLYN GRAU",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO C4P",
     price: 52.00,
