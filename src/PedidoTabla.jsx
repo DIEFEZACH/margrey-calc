@@ -2099,8 +2099,8 @@ const productCatalog = [
     brand: "RetoKcar",
     product: "ESMALTE RETOCADOR HYUNDAI ATLAS WHITE (BLANCO)",
     category: "RetoKcar",
-    description: "FRASCO 15 ML CON PINCEL · CÓDIGO SWA",
-    busqueda: "ESMALTE RETOCADOR HYUNDAI BLANCO",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO SAW",
+    busqueda: "ESMALTE RETOCADOR HYUNDAI BLANCO · SAW · ATLAS WHITE",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
@@ -2289,10 +2289,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-audi-gris-nardo-15ml",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 16.0,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-audi-gris-nardo-15ml-v3",
     kitImage: "/assets/retokcar/productos/retokcar-audi-gris-nardo-15ml.png",
   },
   {
@@ -2509,6 +2506,21 @@ const productCatalog = [
     digital: 299.00,
     image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-suzuki-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-suzuki-rojo-15ml.png",
+  },
+  {
+    id: "retokcar-dodge-plata-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR DODGE COOL SILVER (PLATA)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO A66 · REF. VS4",
+    busqueda: "ESMALTE RETOCADOR DODGE STELLANTIS A66 COOL SILVER PLATA",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 299.00,
+    digital: 299.00,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-dodge-plata-15ml-mockup",
+    kitImage: "/assets/retokcar/productos/retokcar-dodge-plata-15ml.png",
   },
   // Dúos: dos retocadores del mismo color (base y perla) que se venden
   // juntos. Costo y Mayoreo son el doble de los de un retocador. La foto
