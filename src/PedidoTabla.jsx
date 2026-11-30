@@ -469,11 +469,9 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs-jugo-pet-puro-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs-jugo-pet-puro-1l-mejorada.jpg",
     kitImage:
       "/assets/cuatro-abuelas/productos/vs-jugo-pet-puro-1l.png",
-    // Botella más angosta que la PET de Verde Santo: mismo alto en el kit.
-    kitVolumenMl: 1089,
   },
 
   {
@@ -493,7 +491,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1791959679/verde-santo/vs-jugo-pet-10-plantas-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-10-plantas-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-pet-10-plantas-1l.png",
   },
@@ -515,7 +513,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1791959682/verde-santo/vs-jugo-pet-granada-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-granada-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-pet-granada-1l.png",
   },
@@ -537,7 +535,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1792092074/verde-santo/vs-jugo-pet-muerdago-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-muerdago-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-pet-muerdago-1l.png",
   },
@@ -559,7 +557,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1791959677/verde-santo/vs-jugo-pet-cardo-mariano-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-cardo-mariano-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-pet-cardo-mariano-1l.png",
   },
@@ -581,7 +579,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1791959665/verde-santo/vs-jugo-pet-curcuma-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-curcuma-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-pet-curcuma-1l.png",
   },
@@ -603,7 +601,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1792092077/verde-santo/vs-jugo-pet-clorofila-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-clorofila-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-pet-clorofila-1l.png",
   },
@@ -625,11 +623,9 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs-jugo-pet-nopal-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs-jugo-pet-nopal-1l-mejorada.jpg",
     kitImage:
       "/assets/cuatro-abuelas/productos/vs-jugo-pet-nopal-1l.png",
-    // Botella más angosta que la PET de Verde Santo: mismo alto en el kit.
-    kitVolumenMl: 1089,
   },
 
   {
@@ -649,11 +645,9 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs-jugo-pet-aloe-vera-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs-jugo-pet-aloe-vera-1l-mejorada.jpg",
     kitImage:
       "/assets/cuatro-abuelas/productos/vs-jugo-pet-aloe-vera-1l.png",
-    // Botella más angosta que la PET de Verde Santo: mismo alto en el kit.
-    kitVolumenMl: 1089,
   },
 
   {
@@ -672,9 +666,9 @@ const productCatalog = [
     mayoreo: 85.00,
     mostrador: 150.00,
     digital: 150.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/ca-jugo-tatemado-11-plantas-1l.png",
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/ca-jugo-tatemado-11-plantas-1l-mejorada.jpg",
     kitImage: "/assets/cuatro-abuelas/productos/ca-jugo-tatemado-11-plantas-1l.png",
-    kitVolumenMl: 1089,
   },
 
   {
@@ -694,9 +688,96 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1791959660/verde-santo/vs-jugo-pet-arandano-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-arandano-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-pet-arandano-1l.png",
+  },
+  {
+    id: "vs-jugo-pet-puro-verde-santo-1l",
+    sku: "VS001-PURO-VS",
+    brand: "Verde Santo",
+    product: "JUGO DE MAGUEY PURO",
+    category: "Jugo de Maguey",
+    subcategory: "Jugo Pet",
+    description: "100% PURO · BOTELLA PET 1 LT",
+    presentation: "PET",
+    variant: "Puro",
+    // Versión con etiqueta Verde Santo (la de Cuatro Abuelas es otro producto).
+    price: 85.00,
+    unitPrice: 85.00,
+    mayoreo: 85.00,
+    macro: 46.50,
+    mostrador: 150.00,
+    digital: 150.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-puro-verde-santo-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs-jugo-pet-puro-verde-santo-1l.png",
+  },
+  {
+    id: "vs-jugo-pet-nopal-verde-santo-1l",
+    sku: "VS001-NOPAL-VS",
+    brand: "Verde Santo",
+    product: "JUGO DE MAGUEY CON NOPAL",
+    category: "Jugo de Maguey",
+    subcategory: "Jugo Pet",
+    description: "NOPAL · BOTELLA PET 1 LT",
+    presentation: "PET",
+    variant: "Nopal",
+    // Versión con etiqueta Verde Santo (la de Cuatro Abuelas es otro producto).
+    price: 85.00,
+    unitPrice: 85.00,
+    mayoreo: 85.00,
+    macro: 46.50,
+    mostrador: 150.00,
+    digital: 150.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-nopal-verde-santo-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs-jugo-pet-nopal-verde-santo-1l.png",
+  },
+  {
+    id: "vs-jugo-pet-aloe-vera-verde-santo-1l",
+    sku: "VS001-ALOE-VS",
+    brand: "Verde Santo",
+    product: "JUGO DE MAGUEY CON ALOE VERA",
+    category: "Jugo de Maguey",
+    subcategory: "Jugo Pet",
+    description: "ALOE VERA · BOTELLA PET 1 LT",
+    presentation: "PET",
+    variant: "Aloe Vera",
+    // Versión con etiqueta Verde Santo (la de Cuatro Abuelas es otro producto).
+    price: 85.00,
+    unitPrice: 85.00,
+    mayoreo: 85.00,
+    macro: 46.50,
+    mostrador: 150.00,
+    digital: 150.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-pet-aloe-vera-verde-santo-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs-jugo-pet-aloe-vera-verde-santo-1l.png",
+  },
+  {
+    id: "vs003-jugo-maguey-10-plantas-garrafon-4l",
+    sku: "VS003",
+    brand: "Verde Santo",
+    product: "JUGO DE MAGUEY ASADO CON 10 PLANTAS",
+    category: "Jugo de Maguey",
+    subcategory: "Jugo Garrafón",
+    description: "10 PLANTAS · GARRAFÓN PET 4 LT",
+    presentation: "PET",
+    variant: "Garrafón 4 L",
+    // Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 199.00,
+    unitPrice: 199.00,
+    mayoreo: 449.00,
+    mostrador: 449.00,
+    digital: 449.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs003-jugo-maguey-10-plantas-garrafon-4l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs003-jugo-maguey-10-plantas-garrafon-4l.png",
   },
 
   // =========================================================
@@ -938,7 +1019,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746136375/rpyojnbuw0qqkpaj4ya6_clrkk9.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-monares-original-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-monares-original-1l.png",
   },
@@ -958,7 +1039,7 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746136385/mp9rvzbfn1efz6b95o4d_x5pozb.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-monares-11-plantas-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-monares-11-plantas-1l.png",
   },
@@ -980,7 +1061,7 @@ const productCatalog = [
     mostrador: 297.00,
     digital: 297.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746042176/lgoysigfr3jncufuawxp_scbb0t.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs010-golden-milk-500g-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs010-golden-milk-500g.png",
   },
@@ -1000,9 +1081,52 @@ const productCatalog = [
     mostrador: 399.00,
     digital: 399.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746042182/ancxtbclwqi4vfa2vmfe_hopyvk.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs011-golden-milk-1kg-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs011-golden-milk-1kg.png",
+  },
+  {
+    id: "vs-golden-milk-250g",
+    sku: "VS-GOLDEN-250",
+    brand: "Verde Santo",
+    product: "GOLDEN MILK",
+    category: "Golden Milk",
+    subcategory: "Golden Milk",
+    description: "LECHE DORADA EN POLVO · 250 GR",
+    presentation: "250 GR",
+    variant: "250 g",
+    // Sin precio en la lista NOV26: queda oculto (costo 0) hasta que Diego dé costo y precio.
+    price: 0.00,
+    unitPrice: 0.00,
+    mayoreo: 0.00,
+    mostrador: 0.00,
+    digital: 0.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-golden-milk-250g-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs-golden-milk-250g.png",
+  },
+  {
+    id: "vs-golden-milk-bolsa-chica",
+    sku: "VS-GOLDEN-CHICA",
+    brand: "Verde Santo",
+    product: "GOLDEN MILK",
+    category: "Golden Milk",
+    subcategory: "Golden Milk",
+    description: "LECHE DORADA EN POLVO · BOLSA CHICA",
+    presentation: "BOLSA CHICA",
+    variant: "Bolsa chica",
+    // Sin precio en la lista NOV26: queda oculto (costo 0) hasta que Diego dé costo y precio. Falta también el contenido.
+    price: 0.00,
+    unitPrice: 0.00,
+    mayoreo: 0.00,
+    mostrador: 0.00,
+    digital: 0.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-golden-milk-bolsa-chica-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs-golden-milk-bolsa-chica.png",
+    kitVolumenMl: 120,
   },
 
   // GREEN MULTIPOLISH
@@ -1103,11 +1227,9 @@ const productCatalog = [
     mostrador: 150.00,
     digital: 150.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs003-vinagre-manzana-pet-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/cuatro-abuelas/vs003-vinagre-manzana-pet-1l-mejorada.jpg",
     kitImage:
       "/assets/cuatro-abuelas/productos/vs003-vinagre-manzana-pet-1l.png",
-    // Botella más angosta que la PET de Verde Santo: mismo alto en el kit.
-    kitVolumenMl: 1089,
   },
   {
     id: "vs004-vinagre-manzana-cristal-1l",
@@ -1125,7 +1247,7 @@ const productCatalog = [
     mostrador: 199.00,
     digital: 199.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs004-vinagre-manzana-cristal-1l-v2.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs004-vinagre-manzana-cristal-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs004-vinagre-manzana-cristal-1l.png",
   },
@@ -1146,9 +1268,137 @@ const productCatalog = [
     mostrador: 199.00,
     digital: 199.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-vinagre-manzana-pet-2l-v2.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-vinagre-manzana-pet-2l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-vinagre-manzana-pet-2l.png",
+  },
+  {
+    id: "vs004-vinagre-manzana-pet-verde-santo-1l",
+    sku: "VS004-PET",
+    brand: "Verde Santo",
+    product: "VINAGRE DE MANZANA",
+    category: "Vinagre de Manzana",
+    subcategory: "Vinagre Pet",
+    description: "CON MADRE · BOTELLA PET 1 LT",
+    presentation: "PET",
+    variant: "Pet 1 L",
+    // Versión con etiqueta Verde Santo. Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 53.00,
+    unitPrice: 53.00,
+    mayoreo: 150.00,
+    mostrador: 150.00,
+    digital: 150.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs004-vinagre-manzana-pet-verde-santo-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs004-vinagre-manzana-pet-verde-santo-1l.png",
+  },
+  {
+    id: "vs006-vinagre-sidra-manzana-cristal-1l",
+    sku: "VS006",
+    brand: "Verde Santo",
+    product: "VINAGRE DE SIDRA DE MANZANA ORGÁNICO",
+    category: "Vinagre de Sidra",
+    subcategory: "Vinagre de Sidra",
+    description: "CON CULTIVO MADRE · BOTELLA DE CRISTAL 1 LT",
+    presentation: "Cristal",
+    variant: "Manzana",
+    // Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 75.00,
+    unitPrice: 75.00,
+    mayoreo: 199.00,
+    mostrador: 199.00,
+    digital: 199.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs006-vinagre-sidra-manzana-cristal-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs006-vinagre-sidra-manzana-cristal-1l.png",
+  },
+  {
+    id: "vs007-vinagre-sidra-arandano-cristal-1l",
+    sku: "VS007",
+    brand: "Verde Santo",
+    product: "VINAGRE DE SIDRA DE ARÁNDANO ORGÁNICO",
+    category: "Vinagre de Sidra",
+    subcategory: "Vinagre de Sidra",
+    description: "CON CULTIVO MADRE · BOTELLA DE CRISTAL 1 LT",
+    presentation: "Cristal",
+    variant: "Arándano",
+    // Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 75.00,
+    unitPrice: 75.00,
+    mayoreo: 199.00,
+    mostrador: 199.00,
+    digital: 199.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs007-vinagre-sidra-arandano-cristal-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs007-vinagre-sidra-arandano-cristal-1l.png",
+  },
+  {
+    id: "vs008-vinagre-sidra-pina-cristal-1l",
+    sku: "VS008",
+    brand: "Verde Santo",
+    product: "VINAGRE DE SIDRA DE PIÑA ORGÁNICO",
+    category: "Vinagre de Sidra",
+    subcategory: "Vinagre de Sidra",
+    description: "CON CULTIVO MADRE · BOTELLA DE CRISTAL 1 LT",
+    presentation: "Cristal",
+    variant: "Piña",
+    // Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 75.00,
+    unitPrice: 75.00,
+    mayoreo: 199.00,
+    mostrador: 199.00,
+    digital: 199.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs008-vinagre-sidra-pina-cristal-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs008-vinagre-sidra-pina-cristal-1l.png",
+  },
+  {
+    id: "vs029-capsulas-vinagre-manzana-60",
+    sku: "VS029",
+    brand: "Verde Santo",
+    product: "CÁPSULAS DE VINAGRE DE MANZANA",
+    category: "Suplementos",
+    subcategory: "Cápsulas",
+    description: "SUPLEMENTO ALIMENTICIO · FRASCO 60 CÁPSULAS",
+    presentation: "Frasco",
+    variant: "60 cápsulas",
+    // Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 59.00,
+    unitPrice: 59.00,
+    mayoreo: 199.00,
+    mostrador: 199.00,
+    digital: 199.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs029-capsulas-vinagre-manzana-60-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs029-capsulas-vinagre-manzana-60.png",
+    kitVolumenMl: 150,
+  },
+  {
+    id: "vs-curcuma-capsulas-60",
+    sku: "VS-CURCUMA-60",
+    brand: "Verde Santo",
+    product: "CÚRCUMA 100%",
+    category: "Suplementos",
+    subcategory: "Cápsulas",
+    description: "SUPLEMENTO ALIMENTICIO · FRASCO 60 CÁPSULAS",
+    presentation: "Frasco",
+    variant: "60 cápsulas",
+    // Sin precio en la lista NOV26: queda oculto (costo 0) hasta que Diego dé costo y precio.
+    price: 0.00,
+    unitPrice: 0.00,
+    mayoreo: 0.00,
+    mostrador: 0.00,
+    digital: 0.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-curcuma-capsulas-60-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs-curcuma-capsulas-60.png",
+    kitVolumenMl: 150,
   },
 
   // MIEL DE AGAVE
@@ -1168,7 +1418,7 @@ const productCatalog = [
     mostrador: 299.00,
     digital: 299.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs005-miel-agave-cristal-1370kg-v2.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs005-miel-agave-cristal-1370kg-mejorada.jpg",
     // 1.370 kg de miel caben en una botella de 1 L.
     kitVolumenMl: 1000,
     kitImage:
@@ -1190,7 +1440,8 @@ const productCatalog = [
     mayoreo: 299.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-miel-cana-1l.png",
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-miel-cana-1l-mejorada.jpg",
     kitImage: "/assets/verde-santo/productos/vs-miel-cana-1l.png",
     // Misma botella que la Miel de Agave.
     kitVolumenMl: 1000,
@@ -1213,7 +1464,7 @@ const productCatalog = [
     mostrador: 299.00,
     digital: 299.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746042156/jhahox1kdmnhtf3nbcqf_fvwjjn.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs012-inulina-agave-250g-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs012-inulina-agave-250g.png",
   },
@@ -1235,7 +1486,7 @@ const productCatalog = [
     mostrador: 299.00,
     digital: 299.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746042137/hfllchkcgvnhnzeyvfpv_clwjrf.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs013-aceite-oregano-30ml-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs013-aceite-oregano-30ml.png",
   },
@@ -1255,7 +1506,7 @@ const productCatalog = [
     mostrador: 999.00,
     digital: 999.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746042122/thvq3hnjpidgqblsmlvt_trc4j6.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs014-aceite-oregano-250ml-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs014-aceite-oregano-250ml.png",
   },
@@ -1275,7 +1526,7 @@ const productCatalog = [
     mostrador: 1799.00,
     digital: 1799.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746042133/qrdkyzbnpksjinqjou2e_xfims3.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs015-aceite-oregano-500ml-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs015-aceite-oregano-500ml.png",
   },
@@ -1295,7 +1546,7 @@ const productCatalog = [
     mostrador: 3199.00,
     digital: 3199.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1746042114/ikglq5tvakkzzthl0hpk_womiqx.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs016-aceite-oregano-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs016-aceite-oregano-1l.png",
   },
@@ -1317,7 +1568,7 @@ const productCatalog = [
     mostrador: 299.00,
     digital: 299.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1748914950/kftglr5dlor9fku7z2ji_k2ooxe.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs021-jugo-arandano-organico-cristal-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs021-jugo-arandano-organico-cristal-1l.png",
   },
@@ -1356,7 +1607,7 @@ const productCatalog = [
     mostrador: 299.00,
     digital: 299.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/v1792186487/verde-santo/vs025-jugo-noni-organico-cristal-1l.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs025-jugo-noni-organico-cristal-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs025-jugo-noni-organico-cristal-1l.png",
   },
@@ -1376,9 +1627,51 @@ const productCatalog = [
     mostrador: 299.00,
     digital: 299.00,
     image:
-      "https://res.cloudinary.com/dhldooapx/image/upload/f_auto,q_auto,w_400/v1748914951/qivwtf6ivjskutsywteo_srjnpt.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-jugo-guanabana-organico-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-jugo-guanabana-organico-1l.png",
+  },
+  {
+    id: "vs034-jugo-aloe-vera-organico-cristal-1l",
+    sku: "VS034",
+    brand: "Verde Santo",
+    product: "JUGO DE ALOE VERA ORGÁNICO",
+    category: "Jugo Orgánico",
+    subcategory: "Jugo de Aloe Vera",
+    description: "BOTELLA DE CRISTAL 1 LT",
+    presentation: "Cristal",
+    variant: "Aloe Vera",
+    // Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 120.00,
+    unitPrice: 120.00,
+    mayoreo: 299.00,
+    mostrador: 299.00,
+    digital: 299.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs034-jugo-aloe-vera-organico-cristal-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs034-jugo-aloe-vera-organico-cristal-1l.png",
+  },
+  {
+    id: "vs041-prostaverde-cristal-1l",
+    sku: "VS041",
+    brand: "Verde Santo",
+    product: "PROSTAVERDE",
+    category: "Jugo Orgánico",
+    subcategory: "Prostaverde",
+    description: "BOTELLA DE CRISTAL 1 LT",
+    presentation: "Cristal",
+    variant: "Prostaverde",
+    // Costo = Macro de la lista Verde Santo NOV26 de Diego; Mayoreo = Digital hasta que Diego lo dé.
+    price: 120.00,
+    unitPrice: 120.00,
+    mayoreo: 299.00,
+    mostrador: 299.00,
+    digital: 299.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs041-prostaverde-cristal-1l-mejorada.jpg",
+    kitImage:
+      "/assets/verde-santo/productos/vs041-prostaverde-cristal-1l.png",
   },
 
   // ALIMENTO PARA COLIBRÍ
@@ -1398,7 +1691,7 @@ const productCatalog = [
     mostrador: 65.00,
     digital: 65.00,
     image:
-      "https://res.cloudinary.com/diefezach/image/upload/f_auto,q_auto,w_400/v1756932692/gmy4mm5wa9se8qkh9i7f_o4q9qf.webp",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-nectar-colibri-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-nectar-colibri-1l.png",
   },
@@ -1419,7 +1712,7 @@ const productCatalog = [
     mostrador: 169.00,
     digital: 169.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-nectar-colibri-4l-v2.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-nectar-colibri-4l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-nectar-colibri-4l.png",
   },
@@ -1443,7 +1736,7 @@ const productCatalog = [
     mostrador: 199.00,
     digital: 199.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-bebida-sabila-1l-v2.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-bebida-sabila-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-bebida-sabila-1l.png",
   },
@@ -1465,7 +1758,7 @@ const productCatalog = [
     mostrador: 199.00,
     digital: 199.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-bebida-sabila-nopal-1l-v2.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-bebida-sabila-nopal-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-bebida-sabila-nopal-1l.png",
   },
@@ -1487,7 +1780,7 @@ const productCatalog = [
     mostrador: 199.00,
     digital: 199.00,
     image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-bebida-sabila-nopal-cuachalalate-1l-v2.png",
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs-bebida-sabila-nopal-cuachalalate-1l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs-bebida-sabila-nopal-cuachalalate-1l.png",
   },
@@ -1507,7 +1800,8 @@ const productCatalog = [
     mayoreo: 399.00,
     mostrador: 399.00,
     digital: 399.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-apc-citrus-neutro-3-78l.png",
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-apc-citrus-neutro-3-78l-mejorada.jpg",
     kitImage: "/assets/oz-automotriz/productos/oz-apc-citrus-neutro-3-78l.png",
   },
   {
@@ -1524,7 +1818,8 @@ const productCatalog = [
     mayoreo: 199.00,
     mostrador: 199.00,
     digital: 199.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-pintura-llantas-lata.png",
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-pintura-llantas-lata-mejorada.jpg",
     kitImage: "/assets/oz-automotriz/productos/oz-pintura-llantas-lata.png",
   },
   {
@@ -1541,7 +1836,8 @@ const productCatalog = [
     mayoreo: 89.00,
     mostrador: 89.00,
     digital: 89.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-negro-absoluto-180g.png",
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-negro-absoluto-180g-mejorada.jpg",
     kitImage: "/assets/oz-automotriz/productos/oz-negro-absoluto-180g.png",
   },
 
