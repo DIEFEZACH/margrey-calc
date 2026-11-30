@@ -1565,7 +1565,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-plata-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-plata-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-honda-plata-15ml.png",
   },
   {
@@ -1580,7 +1580,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-rojo-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-honda-rojo-15ml.png",
   },
   {
@@ -1595,7 +1595,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-blanco-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-blanco-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-honda-blanco-15ml.png",
   },
   {
@@ -1610,7 +1610,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-azul-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-azul-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-honda-azul-15ml.png",
   },
   {
@@ -1625,7 +1625,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-gris-oxford-15ml-v2",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-gris-oxford-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-honda-gris-oxford-15ml.png",
   },
   {
@@ -1640,7 +1640,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-naranja-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-naranja-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-naranja-15ml.png",
   },
   {
@@ -1655,7 +1655,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-plata-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-plata-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-plata-15ml.png",
   },
   {
@@ -1670,7 +1670,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-rojo-15ml-v2",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-rojo-15ml.png",
   },
   {
@@ -1685,7 +1685,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-gris-oxford-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-gris-oxford-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-gris-oxford-15ml.png",
   },
   {
@@ -1700,7 +1700,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-rojo-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-rojo-15ml.png",
   },
   {
@@ -1715,7 +1715,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-blanco-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-blanco-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-blanco-15ml.png",
   },
   {
@@ -1730,7 +1730,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-plata-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-plata-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-plata-15ml.png",
   },
   {
@@ -1745,10 +1745,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-plata-15ml",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.2,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-plata-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-plata-15ml.png",
   },
   {
@@ -1764,10 +1761,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-gris-oxford-15ml-v2",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 16.5,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-gris-oxford-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-gris-oxford-15ml.png",
   },
   {
@@ -1782,10 +1776,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-rojo-15ml",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.4,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-rojo-15ml.png",
   },
   {
@@ -1800,10 +1791,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-magnetic-force-15ml",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 16.0,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-magnetic-force-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-magnetic-force-15ml.png",
   },
   {
@@ -1825,7 +1813,7 @@ const productCatalog = [
     id: "retokcar-bmw-gris-nardo-15ml",
     brand: "RetoKcar",
     product: "ESMALTE RETOCADOR BMW GRIS BROOKLYN METALIZADO",
-    busqueda: "ESMALTE RETOCADOR BMW GRIS NARDO · BMW C4P · BROOKLYN GREY METALLIC",
+    busqueda: "ESMALTE RETOCADOR BMW GRIS NARDO · BMW C4P · BROOKLYN GREY METALLIC · BROOKLYN GRAU",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO C4P",
     price: 52.00,
@@ -1848,7 +1836,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mg-gris-oxford-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mg-gris-oxford-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-mg-gris-oxford-15ml.png",
   },
   {
@@ -1863,7 +1851,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mg-plata-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mg-plata-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-mg-plata-15ml.png",
   },
   {
@@ -1878,7 +1866,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-nardo-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-nardo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-gris-nardo-15ml.png",
   },
   {
@@ -1892,10 +1880,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-oxford-15ml",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.5,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-oxford-15ml-mockup-v2",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-gris-oxford-15ml.png",
   },
   {
@@ -1910,10 +1895,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-azul-15ml",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.3,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-azul-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-kia-azul-15ml.png",
   },
   {
@@ -1928,7 +1910,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-rojo-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-kia-rojo-15ml.png",
   },
   {
@@ -1944,10 +1926,7 @@ const productCatalog = [
     // Este color sale más caro que los demás retocadores.
     mostrador: 399.00,
     digital: 399.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-oxford-15ml-v2",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 15.3,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-oxford-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-gris-oxford-15ml.png",
   },
   {
@@ -1962,7 +1941,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-nardo-polymetal-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-nardo-polymetal-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-gris-nardo-polymetal-15ml.png",
   },
   {
@@ -1979,7 +1958,7 @@ const productCatalog = [
     mayoreo: 208.00,
     mostrador: 499.00,
     digital: 499.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-rojo-15ml.png",
   },
   {
@@ -1995,10 +1974,7 @@ const productCatalog = [
     mayoreo: 208.00,
     mostrador: 499.00,
     digital: 499.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-brillante-15ml",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.4,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-brillante-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-rojo-brillante-15ml.png",
   },
   // Código 2Z2Z confirmado por Diego (2026-11-17).
@@ -2031,7 +2007,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-negro-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-negro-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-negro-15ml.png",
   },
   {
@@ -2061,10 +2037,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-plata-15ml",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 16.0,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-plata-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-plata-15ml.png",
   },
   {
@@ -2079,10 +2052,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-gris-oxford-15ml-v2",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.7,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-gris-oxford-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-gris-oxford-15ml.png",
   },
   {
@@ -2097,10 +2067,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-rojo-15ml",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 16.5,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-rojo-15ml.png",
   },
   {
@@ -2115,7 +2082,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-azul-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-azul-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-azul-15ml.png",
   },
   {
@@ -2148,7 +2115,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-rojo-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-rojo-15ml.png",
   },
   {
@@ -2163,10 +2130,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-plata-15ml",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.6,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-plata-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-plata-15ml.png",
   },
   {
@@ -2181,7 +2145,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-gris-oxford-perla-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-gris-oxford-perla-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-kia-gris-oxford-perla-15ml.png",
   },
   {
@@ -2195,7 +2159,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-byd-mercury-blue-15ml",
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-byd-mercury-blue-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-byd-mercury-blue-15ml.png",
   },
   {
@@ -2210,10 +2174,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-tesla-steel-grey-15ml",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 15.9,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-tesla-steel-grey-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-tesla-steel-grey-15ml.png",
   },
   {
@@ -2246,10 +2207,7 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-suzuki-rojo-15ml",
-    // La foto sale un poco más angosta que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 14.1,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-suzuki-rojo-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-suzuki-rojo-15ml.png",
   },
   // Dúos: dos retocadores del mismo color (base y perla) que se venden
@@ -2268,8 +2226,8 @@ const productCatalog = [
     mayoreo: 204.00,
     mostrador: 499.00,
     digital: 499.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-blanco-perla-duo-15ml",
-    kitVolumenMl: 65.2,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-blanco-perla-duo-15ml-mockup",
+    kitVolumenMl: 68.2,
     kitImage: "/assets/retokcar/productos/retokcar-nissan-blanco-perla-duo-15ml.png",
   },
   {
@@ -2284,8 +2242,8 @@ const productCatalog = [
     mayoreo: 204.00,
     mostrador: 499.00,
     digital: 499.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-blanco-perla-duo-15ml-v2",
-    kitVolumenMl: 59.9,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-blanco-perla-duo-15ml-mockup",
+    kitVolumenMl: 68.2,
     kitImage: "/assets/retokcar/productos/retokcar-kia-blanco-perla-duo-15ml.png",
   },
   // SORELLA · Cremas para peinar.
