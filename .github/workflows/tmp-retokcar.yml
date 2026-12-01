@@ -1,0 +1,33 @@
+name: tmp-retokcar-audi
+on:
+  push:
+    branches: [claude/project-thread-2oq776]
+    paths: ['.github/workflows/tmp-retokcar.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          mkdir -p tmp-retokcar /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cat > dump.js <<'JS'
+          const { chromium } = require('playwright'); const fs=require('fs');
+          (async () => {
+            const b = await chromium.launch(); const p = await b.newPage();
+            await p.goto('https://dtup-retokcar-etiquetas.netlify.app/', { waitUntil: 'networkidle' });
+            const t = await p.evaluate(() => { const s=[...document.scripts][0].textContent; const out=[]; const re=/\{id:(\d+),brand:"(Audi|Volkswagen \/ Audi|Seat \/ Cupra|Cupra)",name:"([^"]+)",oem:"([^"]+)"[^]*?hex:"(#[0-9A-Fa-f]{6})"/g; let m; while((m=re.exec(s))&&out.length<200) out.push([m[1],m[2],m[3],m[4],m[5]]); return out; });
+            fs.writeFileSync(process.argv[2]+'/studio-audi.json', JSON.stringify(t,null,1));
+            const sites=['https://dtup-retocadores-zach.netlify.app/main/audi/2z2z-gris-lotus/','https://dtup-retocadores-zach.netlify.app/main/audi/2z2z-oro-shakir/'];
+            let txt='';
+            for (const u of sites){ const r=await p.goto(u,{waitUntil:'networkidle'}).catch(e=>null); txt+='\n=== '+u+' '+(r&&r.status())+'\n'+(await p.evaluate(()=>document.body.innerText.slice(0,3000)))+'\nIMGS '+JSON.stringify(await p.evaluate(()=>[...document.images].map(i=>i.src)))+'\n'; }
+            fs.writeFileSync(process.argv[2]+'/site-audi.txt', txt);
+            await b.close();
+          })();
+          JS
+          node dump.js $GITHUB_WORKSPACE/tmp-retokcar
+          cd $GITHUB_WORKSPACE && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tmp-retokcar && git commit -m "tmp: datos Audi" && git push
