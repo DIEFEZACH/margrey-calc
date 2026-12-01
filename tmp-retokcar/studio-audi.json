@@ -1,0 +1,961 @@
+[
+ [
+  "1",
+  "Audi",
+  "Tamboragrau",
+  "N7N7",
+  "#1F2022"
+ ],
+ [
+  "2",
+  "Audi",
+  "Rojo Granada",
+  "S5S5",
+  "#4F181A"
+ ],
+ [
+  "3",
+  "Audi",
+  "Oro Shakir",
+  "2Z2Z",
+  "#878787"
+ ],
+ [
+  "4",
+  "Audi",
+  "Negro Medianoche",
+  "LY9T",
+  "#232322"
+ ],
+ [
+  "5",
+  "Audi",
+  "Manhattan Gris",
+  "H1H1",
+  "#323334"
+ ],
+ [
+  "6",
+  "Audi",
+  "Ibisweiss",
+  "LY9C",
+  "#FAFDFD"
+ ],
+ [
+  "7",
+  "Audi",
+  "Blanco Nevada",
+  "LS9R",
+  "#F2F8F9"
+ ],
+ [
+  "53",
+  "Cupra",
+  "Rojo Deseo",
+  "L0X1",
+  "#EA525A"
+ ],
+ [
+  "54",
+  "Cupra",
+  "Negro Medianoche",
+  "LY9T",
+  "#4C5158"
+ ],
+ [
+  "55",
+  "Cupra",
+  "Gris Magn\\xE9tico Mate",
+  "LN7H",
+  "#8A96A8"
+ ],
+ [
+  "56",
+  "Cupra",
+  "Gris Grafeno",
+  "LF7C",
+  "#A1A4AD"
+ ],
+ [
+  "57",
+  "Cupra",
+  "Blanco Nevada",
+  "LS9R",
+  "#F6F8F7"
+ ],
+ [
+  "58",
+  "Cupra",
+  "Azul Petr\\xF3leo Mate",
+  "LQ5C",
+  "#2F587B"
+ ],
+ [
+  "275",
+  "Volkswagen / Audi",
+  "PACIFIC BLUE PRL",
+  "LA5J",
+  "#132C43"
+ ],
+ [
+  "276",
+  "Volkswagen / Audi",
+  "REFLEX SILVER MET",
+  "LA7W",
+  "#9EA0A7"
+ ],
+ [
+  "277",
+  "Volkswagen / Audi",
+  "FONTANA RED PRL",
+  "LB3Z",
+  "#5E1A1D"
+ ],
+ [
+  "278",
+  "Volkswagen / Audi",
+  "MISANOROT PRL",
+  "LZ3M",
+  "#9D1616"
+ ],
+ [
+  "279",
+  "Volkswagen / Audi",
+  "AVUS SILBER MET",
+  "LZ17",
+  "#4C6A71"
+ ],
+ [
+  "280",
+  "Volkswagen / Audi",
+  "COOPER BRONZE MET",
+  "LT8T",
+  "#684B38"
+ ],
+ [
+  "281",
+  "Volkswagen / Audi",
+  "GALAXISBLAU MET",
+  "LV5Z",
+  "#080C12"
+ ],
+ [
+  "282",
+  "Volkswagen / Audi",
+  "DEEP BLUE MET PRL",
+  "LB5R",
+  "#0F295D"
+ ],
+ [
+  "283",
+  "Volkswagen / Audi",
+  "CHESTNUT BROWN MET",
+  "LH8W",
+  "#201A17"
+ ],
+ [
+  "284",
+  "Volkswagen / Audi",
+  "BLACK MAGIC PRL",
+  "F9R",
+  "#0D0D0D"
+ ],
+ [
+  "285",
+  "Volkswagen / Audi",
+  "ECLIPSE ORANGE MET",
+  "W2Y",
+  "#953B23"
+ ],
+ [
+  "286",
+  "Volkswagen / Audi",
+  "MAGNETIC TECH GREY MET",
+  "S7H",
+  "#2A2A2B"
+ ],
+ [
+  "287",
+  "Volkswagen / Audi",
+  "BEIGE SAHARA MET",
+  "F8H",
+  "#8E867D"
+ ],
+ [
+  "288",
+  "Volkswagen / Audi",
+  "BLANCO NEVADA PRL",
+  "S9R",
+  "#DEDFE0"
+ ],
+ [
+  "289",
+  "Volkswagen / Audi",
+  "DESIRE RED PRL",
+  "0X1",
+  "#720D1A"
+ ],
+ [
+  "290",
+  "Volkswagen / Audi",
+  "ATLANTIC BLUE MET",
+  "LC5B",
+  "#0E0A21"
+ ],
+ [
+  "291",
+  "Volkswagen / Audi",
+  "CANDY WHITE",
+  "LB9A",
+  "#FFFFFF"
+ ],
+ [
+  "292",
+  "Volkswagen / Audi",
+  "AQUAMARINBLAU MET",
+  "LP5M",
+  "#176E8D"
+ ],
+ [
+  "293",
+  "Volkswagen / Audi",
+  "ANTHRAZIT MET",
+  "LSD6",
+  "#484949"
+ ],
+ [
+  "294",
+  "Volkswagen / Audi",
+  "ANTIGUABLAU MET",
+  "LV5S",
+  "#051A32"
+ ],
+ [
+  "295",
+  "Volkswagen / Audi",
+  "DEEP BLACK",
+  "LC9X",
+  "#080808"
+ ],
+ [
+  "296",
+  "Volkswagen / Audi",
+  "GRANIT GRAU MET",
+  "LYE4",
+  "#191919"
+ ],
+ [
+  "297",
+  "Volkswagen / Audi",
+  "IBIS WHITE",
+  "LY9C",
+  "#FFFFFF"
+ ],
+ [
+  "298",
+  "Volkswagen / Audi",
+  "FLORETT SILVER MET",
+  "LZ7G",
+  "#8F9297"
+ ],
+ [
+  "493",
+  "Volkswagen / Audi",
+  "PYRIT SILVER MET",
+  "LB7S",
+  "#82878A"
+ ],
+ [
+  "494",
+  "Volkswagen / Audi",
+  "ORYX WHITE PRL",
+  "L0K1",
+  "#CDCCCA"
+ ],
+ [
+  "495",
+  "Volkswagen / Audi",
+  "PURE WHITE",
+  "LC9A",
+  "#E7E8E7"
+ ],
+ [
+  "496",
+  "Volkswagen / Audi",
+  "PLATINUM GREY PRL",
+  "LD7X",
+  "#2B2B2C"
+ ],
+ [
+  "497",
+  "Volkswagen / Audi",
+  "BRILLANT BLACK",
+  "LY9B",
+  "#090909"
+ ],
+ [
+  "498",
+  "Volkswagen / Audi",
+  "MYTHOS SCHWARZ PRL",
+  "LY9T",
+  "#0B0B0B"
+ ],
+ [
+  "499",
+  "Volkswagen / Audi",
+  "TANGO RED PRL",
+  "LY3U",
+  "#85101D"
+ ],
+ [
+  "500",
+  "Volkswagen / Audi",
+  "DAYTONA GRAY MET",
+  "LZ7S",
+  "#242526"
+ ],
+ [
+  "501",
+  "Volkswagen / Audi",
+  "CORNFLOWER BLUE",
+  "LD5C",
+  "#005AA0"
+ ],
+ [
+  "502",
+  "Volkswagen / Audi",
+  "STONE BLUE PRL",
+  "LR5Q",
+  "#384345"
+ ],
+ [
+  "503",
+  "Volkswagen / Audi",
+  "PURE GREY",
+  "LH7J",
+  "#515150"
+ ],
+ [
+  "504",
+  "Volkswagen / Audi",
+  "GLACIER WHITE PRL",
+  "LS9R",
+  "#D0D0CE"
+ ],
+ [
+  "505",
+  "Volkswagen / Audi",
+  "TURBO BLUE",
+  "LV5C",
+  "#015D8F"
+ ],
+ [
+  "506",
+  "Volkswagen / Audi",
+  "NAVARRA BLUE PRL",
+  "LX5H",
+  "#0D0B23"
+ ],
+ [
+  "507",
+  "Volkswagen / Audi",
+  "AURORA RED PRL",
+  "L0G3",
+  "#5A1719"
+ ],
+ [
+  "508",
+  "Volkswagen / Audi",
+  "TOURMALINE BLUE MET",
+  "LP5Y",
+  "#0B0C11"
+ ],
+ [
+  "509",
+  "Volkswagen / Audi",
+  "LAPIZ BLUE PRL",
+  "LD5K",
+  "#0D133D"
+ ],
+ [
+  "510",
+  "Volkswagen / Audi",
+  "DISTRICT GREEN PRL",
+  "LX6M",
+  "#343A31"
+ ],
+ [
+  "511",
+  "Volkswagen / Audi",
+  "VESUVIUS GRAY PRL",
+  "LX7J",
+  "#0C0C0C"
+ ],
+ [
+  "512",
+  "Volkswagen / Audi",
+  "DRAGON ORANGE PRL",
+  "LY2Y",
+  "#A96228"
+ ],
+ [
+  "632",
+  "Seat / Cupra",
+  "REFLEX SILVER MET",
+  "A7W",
+  "#A4A5A7"
+ ],
+ [
+  "633",
+  "Seat / Cupra",
+  "BLANCO NEVADA",
+  "S9R",
+  "#CECFCC"
+ ],
+ [
+  "634",
+  "Seat / Cupra",
+  "RODIUM GRAU MET",
+  "LF7Y",
+  "#2D373B"
+ ],
+ [
+  "635",
+  "Seat / Cupra",
+  "MYSTERY BLUE MET",
+  "W5L",
+  "#092D51"
+ ],
+ [
+  "636",
+  "Seat / Cupra",
+  "NEGRO MEDIANOCHE MET",
+  "Y9T",
+  "#0A0A0A"
+ ],
+ [
+  "637",
+  "Seat / Cupra",
+  "MAGNETIC TECH GREY MET",
+  "S7H",
+  "#151516"
+ ],
+ [
+  "638",
+  "Seat / Cupra",
+  "METAL GRAU MET",
+  "F7Y",
+  "#363A3C"
+ ],
+ [
+  "639",
+  "Seat / Cupra",
+  "MYSTIC MAGENTA MET",
+  "S4Y",
+  "#8B8179"
+ ],
+ [
+  "640",
+  "Seat / Cupra",
+  "ROJO EMOCION",
+  "S3H",
+  "#9A1419"
+ ],
+ [
+  "671",
+  "Volkswagen / Audi",
+  "NIGHT BLACK",
+  "L041",
+  "#0A0A0A"
+ ],
+ [
+  "672",
+  "Volkswagen / Audi",
+  "MYSTIC WHITE",
+  "LB9Z",
+  "#B2B2B2"
+ ],
+ [
+  "673",
+  "Volkswagen / Audi",
+  "DARK IRON BLUE",
+  "LD5G",
+  "#101011"
+ ],
+ [
+  "674",
+  "Volkswagen / Audi",
+  "SILK BLUE",
+  "LD5L",
+  "#0E273E"
+ ],
+ [
+  "675",
+  "Volkswagen / Audi",
+  "URANO GRAY",
+  "LI7F",
+  "#1C1C1C"
+ ],
+ [
+  "676",
+  "Volkswagen / Audi",
+  "COSMOS BLUE",
+  "LX5E",
+  "#0D0D0F"
+ ],
+ [
+  "677",
+  "Volkswagen / Audi",
+  "AVALON GREEN",
+  "LX6P",
+  "#182529"
+ ],
+ [
+  "678",
+  "Volkswagen / Audi",
+  "CHRONOS GRAY",
+  "LX7G",
+  "#4C4D4C"
+ ],
+ [
+  "679",
+  "Volkswagen / Audi",
+  "TERRA GRAY",
+  "LX7H",
+  "#3E3D3D"
+ ],
+ [
+  "680",
+  "Volkswagen / Audi",
+  "MANHATTAN GRAY",
+  "LX7L",
+  "#161718"
+ ],
+ [
+  "681",
+  "Volkswagen / Audi",
+  "NANO GRAY",
+  "LX7M",
+  "#2D2D2D"
+ ],
+ [
+  "682",
+  "Volkswagen / Audi",
+  "PULSE ORANGE",
+  "LY2H",
+  "#A94521"
+ ],
+ [
+  "683",
+  "Volkswagen / Audi",
+  "TORNADO RED",
+  "LY3D",
+  "#8F101B"
+ ],
+ [
+  "808",
+  "Volkswagen / Audi",
+  "MANGO GREY PRL",
+  "LB7R",
+  "#151515"
+ ],
+ [
+  "809",
+  "Volkswagen / Audi",
+  "HABANERO ORANGE PRL",
+  "LB2Y",
+  "#A42C1E"
+ ],
+ [
+  "810",
+  "Volkswagen / Audi",
+  "CARDINAL RED PRL",
+  "LA3Q",
+  "#481518"
+ ],
+ [
+  "811",
+  "Volkswagen / Audi",
+  "HUNTING BROWN PRL",
+  "LA8U",
+  "#292725"
+ ],
+ [
+  "812",
+  "Volkswagen / Audi",
+  "TUNGSTEN SILVER MET",
+  "LB7W",
+  "#7D7D7D"
+ ],
+ [
+  "813",
+  "Volkswagen / Audi",
+  "SEVILLE RED PRL",
+  "LZ3C",
+  "#0C0B0B"
+ ],
+ [
+  "814",
+  "Volkswagen / Audi",
+  "CARAT BEIGE MET",
+  "LZ1U",
+  "#545352"
+ ],
+ [
+  "815",
+  "Volkswagen / Audi",
+  "SOHOBRAUN MET",
+  "LY8R",
+  "#4C4B4A"
+ ],
+ [
+  "816",
+  "Volkswagen / Audi",
+  "TRITON BLUE PRL",
+  "LV5X",
+  "#141517"
+ ],
+ [
+  "817",
+  "Volkswagen / Audi",
+  "ARA BLUE CRYSTAL PRL",
+  "LX5J",
+  "#0D4470"
+ ],
+ [
+  "818",
+  "Volkswagen / Audi",
+  "CHILLI RED PRL",
+  "LS3M",
+  "#5E1719"
+ ],
+ [
+  "819",
+  "Volkswagen / Audi",
+  "MONSOON GRAY PRL",
+  "LX7R",
+  "#414244"
+ ],
+ [
+  "951",
+  "Audi",
+  "Azorengruen Effect",
+  "6G",
+  "#0D1311"
+ ],
+ [
+  "952",
+  "Audi",
+  "Daytonagrau Effect",
+  "6Y",
+  "#393A3B"
+ ],
+ [
+  "953",
+  "Audi",
+  "Matadorrot Effect",
+  "LY3S",
+  "#622A28"
+ ],
+ [
+  "954",
+  "Audi",
+  "Mondscheinblau Effect",
+  "LX5R",
+  "#131314"
+ ],
+ [
+  "955",
+  "Audi",
+  "Monsungrau Effect",
+  "0C",
+  "#434546"
+ ],
+ [
+  "956",
+  "Audi",
+  "Mythosschwarz Effect",
+  "0E",
+  "#090909"
+ ],
+ [
+  "957",
+  "Audi",
+  "Navarrablau Effect",
+  "2D",
+  "#161C29"
+ ],
+ [
+  "958",
+  "Audi",
+  "Pantherschwarz Kristall Effect",
+  "H8",
+  "#101010"
+ ],
+ [
+  "959",
+  "Audi",
+  "Quantumgaru",
+  "5J",
+  "#585858"
+ ],
+ [
+  "960",
+  "Audi",
+  "Utopiablau Effect",
+  "D2",
+  "#2F4048"
+ ],
+ [
+  "978",
+  "Audi",
+  "Brillantschwarz",
+  "LY9B",
+  "#090909"
+ ],
+ [
+  "979",
+  "Audi",
+  "Cobra Beige",
+  "LC1Y",
+  "#867F78"
+ ],
+ [
+  "980",
+  "Audi",
+  "Galvanosilber Dark",
+  "L17Q",
+  "#6D6F72"
+ ],
+ [
+  "981",
+  "Audi",
+  "Javabraun",
+  "LY8Z",
+  "#1C1C1C"
+ ],
+ [
+  "982",
+  "Audi",
+  "Kemoragrau",
+  "LX7F",
+  "#525E67"
+ ],
+ [
+  "983",
+  "Audi",
+  "Manhattan Gris",
+  "LX7L",
+  "#262527"
+ ],
+ [
+  "984",
+  "Audi",
+  "Pythongelb",
+  "LX1X",
+  "#C6AD34"
+ ],
+ [
+  "985",
+  "Audi",
+  "Tiomangruen",
+  "LX6B",
+  "#1F4B4F"
+ ],
+ [
+  "986",
+  "Audi",
+  "Vesuvgrau",
+  "LX7J",
+  "#222222"
+ ],
+ [
+  "1124",
+  "Audi",
+  "Tofanaweiss",
+  "L0K1",
+  "#DADADA"
+ ],
+ [
+  "1125",
+  "Audi",
+  "Carraraweiss",
+  "LC9A",
+  "#EBEBEB"
+ ],
+ [
+  "1126",
+  "Audi",
+  "Kosmosblau",
+  "LX5E",
+  "#090C11"
+ ],
+ [
+  "1127",
+  "Audi",
+  "Ascari Blue",
+  "LX5F",
+  "#091B32"
+ ],
+ [
+  "1128",
+  "Audi",
+  "Utopiablau",
+  "LX5L",
+  "#2D3539"
+ ],
+ [
+  "1129",
+  "Audi",
+  "Scuba Blue",
+  "LX5Q",
+  "#192A44"
+ ],
+ [
+  "1130",
+  "Audi",
+  "Camouflagegruen",
+  "LX6U",
+  "#2C2E2D"
+ ],
+ [
+  "1131",
+  "Audi",
+  "Gotlandgruen",
+  "LX6W",
+  "#202322"
+ ],
+ [
+  "1132",
+  "Audi",
+  "Tornado Gray",
+  "LX7P",
+  "#747477"
+ ],
+ [
+  "1133",
+  "Audi",
+  "Monsungrau",
+  "LX7R",
+  "#525354"
+ ],
+ [
+  "1134",
+  "Audi",
+  "Dynamitrot",
+  "LY3N",
+  "#C31C22"
+ ],
+ [
+  "1135",
+  "Audi",
+  "Sepangblau",
+  "LY5Q",
+  "#152752"
+ ],
+ [
+  "1136",
+  "Audi",
+  "Argusbraun",
+  "LY8Q",
+  "#333232"
+ ],
+ [
+  "1137",
+  "Audi",
+  "Karatbeige",
+  "LZ1U",
+  "#787774"
+ ],
+ [
+  "1138",
+  "Audi",
+  "Florett Silver",
+  "LZ7G",
+  "#A3A3A4"
+ ],
+ [
+  "1139",
+  "Audi",
+  "Pantherschwarz",
+  "LZ9Z",
+  "#0C0C0C"
+ ],
+ [
+  "1244",
+  "Audi",
+  "NIGHT BLACK",
+  "Y9B",
+  "#090909"
+ ],
+ [
+  "1245",
+  "Audi",
+  "CUVEE SILVER",
+  "LX1Y",
+  "#969491"
+ ],
+ [
+  "1246",
+  "Audi",
+  "ARABLAU",
+  "K6, LX5J",
+  "#024684"
+ ],
+ [
+  "1247",
+  "Audi",
+  "TANGOROT",
+  "LY3U, Y1",
+  "#A7141E"
+ ],
+ [
+  "1248",
+  "Audi",
+  "NANOGRAU",
+  "LX7M",
+  "#4A4A4A"
+ ],
+ [
+  "1382",
+  "Audi",
+  "Tamboragrau",
+  "LZ7C",
+  "#252527"
+ ],
+ [
+  "1383",
+  "Audi",
+  "Oro Shakir",
+  "LX1V",
+  "#A68A63"
+ ],
+ [
+  "1384",
+  "Audi",
+  "Rojo Granada",
+  "LU3H",
+  "#381F1E"
+ ],
+ [
+  "1385",
+  "Audi",
+  "Distriktgrun",
+  "LX6M",
+  "#3B3D35"
+ ],
+ [
+  "1386",
+  "Audi",
+  "Daytongrau",
+  "LZ7S",
+  "#4E4D4E"
+ ],
+ [
+  "1387",
+  "Audi",
+  "Ultrablau",
+  "LG5C",
+  "#32386C"
+ ]
+]
