@@ -2277,23 +2277,20 @@ const productCatalog = [
     image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-brillante-15ml-mockup",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-rojo-brillante-15ml.png",
   },
-  // Código 2Z2Z confirmado por Diego (2026-11-17).
   {
     id: "retokcar-audi-gris-nardo-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR AUDI GRIS NARDO",
+    product: "ESMALTE RETOCADOR AUDI GRIS LOTUS",
     category: "RetoKcar",
-    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 2Z2Z",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 2Z2Z · REF. VS4 · EDICIÓN 2025",
+    busqueda: "AUDI GRIS LOTUS 2Z2Z VS4 AUDI GRIS NARDO",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 299.00,
     digital: 299.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-audi-gris-nardo-15ml",
-    // La foto sale un poco más ancha que la de los demás
-    // retoques; con esto el kit lo dibuja de la misma altura.
-    kitVolumenMl: 16.0,
-    kitImage: "/assets/retokcar/productos/retokcar-audi-gris-nardo-15ml.png",
+    image: "/assets/retokcar/productos/retokcar-audi-2z2z-gris-lotus-15ml.png",
+    kitImage: "/assets/retokcar/productos/retokcar-audi-2z2z-gris-lotus-15ml.png",
   },
   {
     id: "retokcar-volkswagen-negro-15ml",

@@ -30,6 +30,9 @@ export function idDetalleProducto(marca, producto) {
   if (id === "retokcar--esmalte-retocador-bmw-gris-brooklyn-metalizado") {
     return "retokcar--esmalte-retocador-bmw-gris-nardo";
   }
+  if (id === "retokcar--esmalte-retocador-audi-gris-lotus") {
+    return "retokcar--esmalte-retocador-audi-gris-nardo";
+  }
   return id;
 }
 
