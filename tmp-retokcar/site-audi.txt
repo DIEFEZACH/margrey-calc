@@ -1,0 +1,193 @@
+n7n7-tamboragrau null -> ?
+s5s5-rojo-granada null -> ?
+2z2z-oro-shakir null -> ?
+ly9t-negro-medianoche null -> ?
+h1h1-manhattan-gris null -> ?
+ly9c-ibisweiss null -> ?
+ls9r-blanco-nevada null -> ?
+{
+ "sel": [
+  [
+   "brand-filter",
+   "",
+   [
+    ":Todas las marcas",
+    "Acura / Honda:Acura / Honda",
+    "Audi:Audi",
+    "BAIC:BAIC",
+    "BMW:BMW",
+    "BMW / Mini:BMW / Mini",
+    "BYD:BYD",
+    "Changan:Changan",
+    "chevroleto:chevroleto",
+    "Chirey:Chirey",
+    "Chrysler:Chrysler",
+    "Chrysler / Fiat:Chrysler / Fiat"
+   ]
+  ],
+  [
+   "year-filter",
+   "",
+   [
+    ":Todos los años",
+    "2026:2026",
+    "2025:2025",
+    "2023:2023",
+    "2022:2022",
+    "2021:2021",
+    "2020:2020",
+    "2019:2019",
+    "2018:2018",
+    "2017:2017"
+   ]
+  ],
+  [
+   "reference-filter",
+   "",
+   [
+    ":Todas las muestras",
+    "matched:Con referencia por código",
+    "pending:Sin referencia confirmada"
+   ]
+  ],
+  [
+   "preview-mode",
+   "mockup",
+   [
+    "label:Etiqueta",
+    "mockup:Mockup de producto",
+    "comparison:Comparación con catálogo impreso"
+   ]
+  ],
+  [
+   "kit-step",
+   "1",
+   [
+    "1:Paso 1 · Base",
+    "2:Paso 2 · Perla"
+   ]
+  ],
+  [
+   "pdf-layout",
+   "tabloid",
+   [
+    "tabloid:Tabloide 11 × 17 pulgadas · 50 por hoja",
+    "banner:Banner 33 × 66 cm · 86 etiquetas con corte",
+    "printer:Banner imprenta · 86 etiquetas · impresión y suaje",
+    "a4:Hoja A4 · 20 etiquetas por hoja",
+    "individual:Una etiqueta por página · 7 × 2.5 cm"
+   ]
+  ],
+  [
+   "comparison-layout",
+   "a4",
+   [
+    "a4:A4 · 15 muestras por hoja",
+    "tabloid:Tabloide · 30 muestras por hoja",
+    "banner:Banner 33 × 66 cm · 54 muestras por hoja"
+   ]
+  ],
+  [
+   "supplier-bulk-amount",
+   "",
+   [
+    ":Elegir cantidad…",
+    "1/16:1/16",
+    "1/8:1/8",
+    "1/4:1/4",
+    "1/2:1/2",
+    "1/1:1/1"
+   ]
+  ],
+  [
+   "sample-year",
+   "2025",
+   [
+    "2025:Edición 2025"
+   ]
+  ],
+  [
+   "cart-layout",
+   "tabloid",
+   [
+    "tabloid:Tabloide 11 × 17 pulgadas · 50 por hoja",
+    "banner:Banner 33 × 66 cm · 86 etiquetas con corte",
+    "printer:Banner imprenta · 86 etiquetas · impresión y suaje",
+    "a4:Hoja A4 · 20 etiquetas por hoja",
+    "individual:Una etiqueta por página · 7 × 2.5 cm"
+   ]
+  ],
+  [
+   "cart-bulk-amount",
+   "",
+   [
+    ":Elegir cantidad…",
+    "1/16:1/16",
+    "1/8:1/8",
+    "1/4:1/4",
+    "1/2:1/2",
+    "1/1:1/1"
+   ]
+  ],
+  [
+   "comparison-review-layout",
+   "a4",
+   [
+    "a4:A4 · 15 por hoja",
+    "tabloid:Tabloide · 30 por hoja",
+    "banner:Banner 33 × 66 cm · 54 por hoja"
+   ]
+  ],
+  [
+   "comparison-view",
+   "included",
+   [
+    "included:Incluidos",
+    "all:Todo el catálogo"
+   ]
+  ]
+ ],
+ "inputs": [
+  [
+   "edit-indicator",
+   null,
+   null
+  ],
+  [
+   "edit-form",
+   null,
+   null
+  ],
+  [
+   "edit-brand",
+   "text",
+   "Audi"
+  ],
+  [
+   "edit-year",
+   "text",
+   "2025"
+  ],
+  [
+   "edit-oem",
+   "text",
+   "2Z2Z"
+  ],
+  [
+   "edit-name",
+   "text",
+   "Gris Lotus"
+  ],
+  [
+   "edit-color",
+   "color",
+   "#878787"
+  ],
+  [
+   "edit-hex",
+   "text",
+   "#878787"
+  ]
+ ]
+}
+TITLE Audi · Gris Lotus
