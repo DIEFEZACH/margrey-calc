@@ -17,17 +17,20 @@ jobs:
           cat > dump.js <<'JS'
           const { chromium } = require('playwright'); const fs=require('fs');
           (async () => {
-            const b = await chromium.launch(); const p = await b.newPage();
-            await p.goto('https://dtup-retokcar-etiquetas.netlify.app/', { waitUntil: 'networkidle' });
-            const t = await p.evaluate(() => { const s=[...document.scripts][0].textContent; const out=[]; const re=/\{id:(\d+),brand:"(Audi|Volkswagen \/ Audi|Seat \/ Cupra|Cupra)",name:"([^"]+)",oem:"([^"]+)"[^]*?hex:"(#[0-9A-Fa-f]{6})"/g; let m; while((m=re.exec(s))&&out.length<200) out.push([m[1],m[2],m[3],m[4],m[5]]); return out; });
-            fs.writeFileSync(process.argv[2]+'/studio-audi.json', JSON.stringify(t,null,1));
-            const sites=['https://dtup-retocadores-zach.netlify.app/main/audi/2z2z-gris-lotus/','https://dtup-retocadores-zach.netlify.app/main/audi/2z2z-oro-shakir/'];
+            const b = await chromium.launch(); const p = await b.newPage({ acceptDownloads: true });
+            const out=process.argv[2];
             let txt='';
-            for (const u of sites){ const r=await p.goto(u,{waitUntil:'networkidle'}).catch(e=>null); txt+='\n=== '+u+' '+(r&&r.status())+'\n'+(await p.evaluate(()=>document.body.innerText.slice(0,3000)))+'\nIMGS '+JSON.stringify(await p.evaluate(()=>[...document.images].map(i=>i.src)))+'\n'; }
-            fs.writeFileSync(process.argv[2]+'/site-audi.txt', txt);
-            await b.close();
+            for (const u of ['n7n7-tamboragrau','s5s5-rojo-granada','2z2z-oro-shakir','ly9t-negro-medianoche','h1h1-manhattan-gris','ly9c-ibisweiss','ls9r-blanco-nevada']){ const r=await p.goto('https://dtup-retocadores-zach.netlify.app/main/audi/'+u+'/',{waitUntil:'networkidle'}).catch(e=>null); const t=await p.evaluate(()=>document.body.innerText); const m=t.match(/COLECCIÓN DE COLOR AUDI\s*\n\s*Audi\s*\n([^\n]+)/); txt+=u+' '+(r&&r.status())+' -> '+(m?m[1]:'?')+'\n'; }
+            fs.writeFileSync(out+'/site-audi.txt', txt);
+            await p.goto('https://dtup-retokcar-etiquetas.netlify.app/?vista=mockup&ficha=3', { waitUntil: 'networkidle' });
+            await p.waitForTimeout(3000);
+            await p.fill('#edit-name', 'Gris Lotus'); await p.dispatchEvent('#edit-name','input'); await p.dispatchEvent('#edit-name','change');
+            await p.waitForTimeout(2500);
+            fs.appendFileSync(out+'/site-audi.txt', 'TITLE '+await p.textContent('#current-title')+'\n');
+            const [d] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.click('#export-mockup')]);
+            await d.saveAs(out+'/audi-gris-lotus.png'); await b.close();
           })();
           JS
           node dump.js $GITHUB_WORKSPACE/tmp-retokcar
           cd $GITHUB_WORKSPACE && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add tmp-retokcar && git commit -m "tmp: datos Audi" && git push
+          git add tmp-retokcar && git commit -m "tmp: mockup Audi Gris Lotus" && git push
