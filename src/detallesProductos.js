@@ -34,6 +34,10 @@ export function idDetalleProducto(marca, producto) {
   ) {
     return "retokcar--esmalte-retocador-bmw-gris-nardo";
   }
+  // El Audi 2Z2Z se llama Gris Lotus en el catálogo de color; conserva su ficha.
+  if (id === "retokcar--esmalte-retocador-audi-gris-lotus-gris-nardo") {
+    return "retokcar--esmalte-retocador-audi-gris-nardo";
+  }
   return id;
 }
 
