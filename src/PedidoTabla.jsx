@@ -2917,6 +2917,40 @@ const productCatalog = [
     image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/dtup/dtup-acox-acido-oxalico-1kg",
     kitImage: "/assets/dtup/productos/dtup-acox-acido-oxalico-1kg.png",
   },
+
+  // ACCESORIOS (fotos y precios de Diego, 2026-12-02).
+  // Sin costo todavía: Costo y Mayoreo van iguales al precio Digital.
+  {
+    id: "accesorios-estopa-50g",
+    brand: "Accesorios",
+    product: "ESTOPA",
+    category: "Accesorios",
+    description: "BULTO APROX. 50 G",
+    price: 5.00,
+    unitPrice: 5.00,
+    mayoreo: 5.00,
+    mostrador: 5.00,
+    digital: 5.00,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/accesorios/accesorios-estopa-50g",
+    kitImage: "/assets/accesorios/productos/estopa-50g.png",
+    kitAlturaCm: 9,
+  },
+  {
+    id: "accesorios-esponja-huesito",
+    brand: "Accesorios",
+    product: "ESPONJA HUESITO PARA LAVAR",
+    category: "Accesorios",
+    description: "PIEZA",
+    busqueda: "esponja huesito hueso lavar auto",
+    price: 10.00,
+    unitPrice: 10.00,
+    mayoreo: 10.00,
+    mostrador: 10.00,
+    digital: 10.00,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/accesorios/accesorios-esponja-huesito",
+    kitImage: "/assets/accesorios/productos/esponja-huesito.png",
+    kitAlturaCm: 18,
+  },
 ];
 
 const ML_PRODUCTOS = {
@@ -3289,6 +3323,7 @@ const MARCAS_PRECIO_FIJO = [
   "magníficos de la limpieza",
   "dtup",
   "oz automotriz",
+  "accesorios",
 ];
 
 function esMarcaPrecioFijo(brand = "") {
@@ -3498,6 +3533,7 @@ const MARCAS_PUBLICAN_DIGITAL_EN_ML = [
   "magníficos de la limpieza",
   "dtup",
   "oz automotriz",
+  "accesorios",
 ];
 
 function publicaDigitalEnML(item = {}) {
