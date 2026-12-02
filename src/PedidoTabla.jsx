@@ -1834,7 +1834,7 @@ const productCatalog = [
     brand: "OZ Automotriz",
     product: "GEL DARK",
     category: "OZ Automotriz",
-    description: "ABRILLANTADOR DE LLANTAS Y VINIL · FRASCO 250 ML",
+    description: "GEL PARA LLANTAS Y VINIL · FRASCO 250 ML",
     variant: "250 ml",
     // Foto de Diego (2026-12-01). Sin precio todavía: queda oculto (costo 0) hasta que Diego dé costo y precio.
     price: 0.00,
