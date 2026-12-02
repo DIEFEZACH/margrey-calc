@@ -1170,6 +1170,26 @@ function obtenerPiezasKit({
   };
 }
 
+/*
+ * Marca de agua: logo DTUP del encabezado, sin el fondo
+ * blanco (Cloudinary e_make_transparent), al 10% sobre el
+ * centro del kit. Si no carga, el kit sale sin ella.
+ */
+const MARCA_AGUA_URL =
+  "https://res.cloudinary.com/dl2s0vpwb/image/upload/e_make_transparent:12,c_crop,g_center,w_0.86,h_0.86/w_900/f_png/Margrey_2025_atwtf1";
+const MARCA_AGUA_OPACIDAD = 0.1;
+const MARCA_AGUA_ANCHO = 0.6;
+
+function cargarMarcaAgua() {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+    image.src = MARCA_AGUA_URL;
+  });
+}
+
 export async function generarImagenKitCanvas({
   cart,
   microfibras = 0,
@@ -1311,6 +1331,30 @@ export async function generarImagenKitCanvas({
 
     ctx.restore();
   });
+
+  const marcaAgua = await Promise.race([
+    cargarMarcaAgua(),
+    new Promise((resolve) =>
+      setTimeout(() => resolve(null), 8000)
+    ),
+  ]);
+
+  if (marcaAgua) {
+    const ancho = KIT_SIZE * MARCA_AGUA_ANCHO;
+    const alto =
+      ancho * (marcaAgua.naturalHeight / marcaAgua.naturalWidth);
+
+    ctx.save();
+    ctx.globalAlpha = MARCA_AGUA_OPACIDAD;
+    ctx.drawImage(
+      marcaAgua,
+      (KIT_SIZE - ancho) / 2,
+      (KIT_SIZE - alto) / 2,
+      ancho,
+      alto
+    );
+    ctx.restore();
+  }
 
   const productosMostrados = cargadas.filter(
     (pieza) => pieza.capa === "producto"
