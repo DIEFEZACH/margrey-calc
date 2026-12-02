@@ -6723,6 +6723,7 @@ function VistaCotizador({
                     <div className="bg-white border rounded-xl p-2">
                       <img
                         src={imagenKit}
+                        data-permitir-guardar
                         alt="Vista previa del kit"
                         className="w-full aspect-square object-contain rounded-lg bg-white"
                       />

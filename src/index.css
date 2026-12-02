@@ -11,3 +11,16 @@
     font-size: 16px;
   }
 }
+
+/*
+ * Protección básica de las fotos de producto: sin arrastrar, sin
+ * seleccionar y sin el menú "Guardar imagen" al dejar presionado en
+ * el celular. La imagen del kit (data-permitir-guardar) sí se puede
+ * guardar. Solo frena el guardado casual; no evita capturas de pantalla.
+ */
+img:not([data-permitir-guardar]) {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
