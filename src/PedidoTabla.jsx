@@ -1836,12 +1836,12 @@ const productCatalog = [
     category: "OZ Automotriz",
     description: "GEL PARA LLANTAS Y VINIL · FRASCO 250 ML",
     variant: "250 ml",
-    // Foto de Diego (2026-12-01). Sin precio todavía: queda oculto (costo 0) hasta que Diego dé costo y precio.
-    price: 0.00,
-    unitPrice: 0.00,
-    mayoreo: 0.00,
-    mostrador: 0.00,
-    digital: 0.00,
+    // $95 público (Diego, 2026-12-02). Costo y Mayoreo = Digital hasta que Diego los dé.
+    price: 95.00,
+    unitPrice: 95.00,
+    mayoreo: 95.00,
+    mostrador: 95.00,
+    digital: 95.00,
     image:
       "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-gel-dark-250ml-mejorada.jpg",
     kitImage: "/assets/oz-automotriz/productos/oz-gel-dark-250ml.png",
