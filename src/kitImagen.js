@@ -1103,6 +1103,7 @@ function obtenerPiezasKit({
         image: imagen,
         volumenMl: getVolumenPresentacionMl(item),
         alturaCm:
+          item.kitAlturaCm ||
           ALTURA_FIJA_KIT_CM[
             String(item.sku || "").trim().toUpperCase()
           ],
