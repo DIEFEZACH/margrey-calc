@@ -1209,7 +1209,9 @@ const productCatalog = [
     mayoreo: 680.00,
     mostrador: 997.00,
     digital: 997.00,
-    image: "",
+    // Foto de Diego (2026-12-01): cubeta; la etiqueta del mockup dice 1L.
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/verde-santo/vs009-green-multipolish-4l-mejorada.jpg",
     kitImage:
       "/assets/verde-santo/productos/vs009-green-multipolish-4l.png",
   },
@@ -1807,6 +1809,42 @@ const productCatalog = [
     image:
       "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-apc-citrus-neutro-3-78l-mejorada.jpg",
     kitImage: "/assets/oz-automotriz/productos/oz-apc-citrus-neutro-3-78l.png",
+  },
+  {
+    id: "oz-apc-citrus-neutro-1l",
+    sku: "OZ-APC-CITRUS-1000",
+    brand: "OZ Automotriz",
+    product: "APC CITRUS NEUTRO",
+    category: "OZ Automotriz",
+    description: "LIMPIADOR CONCENTRADO MULTIUSOS RINDE 1:20 · BOTELLA 1 LT",
+    variant: "1 L",
+    // Lista Magno "PRECIOS 2026": APC Citrus Neutro 1 LT macro $99.50, público $199. Mayoreo = Digital hasta que Diego lo dé.
+    price: 99.50,
+    unitPrice: 99.50,
+    mayoreo: 199.00,
+    mostrador: 199.00,
+    digital: 199.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-apc-citrus-neutro-1l-mejorada.jpg",
+    kitImage: "/assets/oz-automotriz/productos/oz-apc-citrus-neutro-1l.png",
+  },
+  {
+    id: "oz-gel-dark-250ml",
+    sku: "OZ-GEL-DARK-250",
+    brand: "OZ Automotriz",
+    product: "GEL DARK",
+    category: "OZ Automotriz",
+    description: "GEL PARA LLANTAS Y VINIL · FRASCO 250 ML",
+    variant: "250 ml",
+    // Foto de Diego (2026-12-01). Sin precio todavía: queda oculto (costo 0) hasta que Diego dé costo y precio.
+    price: 0.00,
+    unitPrice: 0.00,
+    mayoreo: 0.00,
+    mostrador: 0.00,
+    digital: 0.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-gel-dark-250ml-mejorada.jpg",
+    kitImage: "/assets/oz-automotriz/productos/oz-gel-dark-250ml.png",
   },
   {
     id: "oz-pintura-llantas-lata",
