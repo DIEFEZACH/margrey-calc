@@ -4050,6 +4050,16 @@ export default function PedidoTabla() {
   const [descuentoPercent, setDescuentoPercent] = useState(0);
   const [imagenKit, setImagenKit] = useState("");
   const [generandoImagenKit, setGenerandoImagenKit] = useState(false);
+  // Marca de agua DTUP en la imagen del kit: opcional, porque la
+  // página también se usa para otras administraciones. Se recuerda
+  // en este navegador; por defecto va con marca de agua.
+  const [kitConMarcaAgua, setKitConMarcaAgua] = useState(() => {
+    try {
+      return localStorage.getItem(KIT_MARCA_AGUA_KEY) !== "0";
+    } catch {
+      return true;
+    }
+  });
   const [generandoComboAleatorio, setGenerandoComboAleatorio,] = useState(false);
   const [faltantesImagenKit, setFaltantesImagenKit] = useState([]);
   const [confirmComboAleatorio, setConfirmComboAleatorio] = useState(false);
@@ -4984,7 +4994,28 @@ ${peso(total)}
     }
   }
 
-  async function generarImagenKit() {
+  function cambiarKitConMarcaAgua(valor) {
+    setKitConMarcaAgua(valor);
+
+    try {
+      localStorage.setItem(KIT_MARCA_AGUA_KEY, valor ? "1" : "0");
+    } catch {
+      // Sin acceso a localStorage: la opción no se recuerda.
+    }
+
+    // Si ya hay una imagen, se vuelve a generar con la nueva opción.
+    if (imagenKit && !generandoImagenKit) {
+      generarImagenKit({ conMarcaAgua: valor, sinAvisos: true });
+    }
+  }
+
+  async function generarImagenKit(opciones = {}) {
+  const conMarcaAgua =
+    typeof opciones.conMarcaAgua === "boolean"
+      ? opciones.conMarcaAgua
+      : kitConMarcaAgua;
+  const sinAvisos = opciones.sinAvisos === true;
+
   if (
     !cart.length &&
     microfibras === 0 &&
@@ -5015,6 +5046,7 @@ ${peso(total)}
     Number(atomizadores || 0);
 
   if (
+    !sinAvisos &&
     cantidadProductos >
     MAX_KIT_PRODUCTS
   ) {
@@ -5029,6 +5061,7 @@ ${peso(total)}
   }
 
   if (
+    !sinAvisos &&
     cantidadAccesorios >
     MAX_KIT_ACCESSORIES
   ) {
@@ -5054,6 +5087,7 @@ ${peso(total)}
         microfibrasGrandes,
         cubetas,
         atomizadores,
+        conMarcaAgua,
       });
 
     setImagenKit(
@@ -5800,6 +5834,8 @@ function descargarImagenKit() {
           generarImagenKit={
             generarImagenKit
           }
+          kitConMarcaAgua={kitConMarcaAgua}
+          cambiarKitConMarcaAgua={cambiarKitConMarcaAgua}
           descargarImagenKit={
             descargarImagenKit
           }
@@ -6084,6 +6120,8 @@ function VistaCotizador({
   generandoImagenKit,
   faltantesImagenKit,
   generarImagenKit,
+  kitConMarcaAgua = true,
+  cambiarKitConMarcaAgua,
   descargarImagenKit,
   generarComboAleatorioMargrey,
   generandoComboAleatorio,
@@ -6839,10 +6877,23 @@ function VistaCotizador({
                     </div>
                   )}
 
+                  <label className="flex items-center gap-2 text-sm text-gray-700 select-none cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4 accent-purple-600"
+                      checked={kitConMarcaAgua}
+                      disabled={generandoImagenKit}
+                      onChange={(e) =>
+                        cambiarKitConMarcaAgua?.(e.target.checked)
+                      }
+                    />
+                    Marca de agua DTUP
+                  </label>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={generarImagenKit}
+                      onClick={() => generarImagenKit()}
                       disabled={
                         generandoImagenKit ||
                         (!cart.length &&
@@ -9600,6 +9651,7 @@ const VISTAS_LISTA_MOVIL = [
 ];
 
 const VISTA_LISTA_MOVIL_KEY = "cotizador_vista_lista_movil";
+const KIT_MARCA_AGUA_KEY = "cotizador_kit_marca_agua";
 
 function useEsPantallaChica() {
   const [chica, setChica] = useState(
