@@ -3281,6 +3281,107 @@ const productCatalog = [
       "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/zach-beauty/zach-beauty-enjuague-frutal-4l",
     kitImage: "/assets/zach-beauty/productos/zach-beauty-enjuague-frutal-4l.png",
   },
+  // PUREZA DIVINA. Fotos y precios de Diego, 2026-12-08 (precio actual en
+  // Mercado Libre = Digital). Sin costo todavía: Costo y Mayoreo iguales al Digital.
+  {
+    id: "pureza-divina-jugo-maguey-puro-premium-1l",
+    brand: "Pureza Divina",
+    product: "JUGO DE MAGUEY PURO PREMIUM",
+    category: "Pureza Divina",
+    description: "100% PURO · ETIQUETA CLARA · BOTELLA PET 1 LT",
+    busqueda: "pureza divina natural jugo maguey premium amarillo",
+    price: 149.00,
+    unitPrice: 149.00,
+    mayoreo: 149.00,
+    mostrador: 149.00,
+    digital: 149.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/pureza-divina/pureza-divina-jugo-maguey-puro-premium-1l",
+    kitImage: "/assets/pureza-divina/productos/pureza-divina-jugo-maguey-puro-premium-1l.png",
+  },
+  {
+    id: "pureza-divina-jugo-maguey-puro-amarillo-1l",
+    brand: "Pureza Divina",
+    product: "JUGO DE MAGUEY PURO",
+    category: "Pureza Divina",
+    description: "100% PURO · BOTELLA PET 1 LT",
+    busqueda: "pureza divina natural jugo maguey amarillo",
+    price: 149.00,
+    unitPrice: 149.00,
+    mayoreo: 149.00,
+    mostrador: 149.00,
+    digital: 149.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/pureza-divina/pureza-divina-jugo-maguey-puro-amarillo-1l",
+    kitImage: "/assets/pureza-divina/productos/pureza-divina-jugo-maguey-puro-amarillo-1l.png",
+  },
+  {
+    id: "pureza-divina-jugo-maguey-10-plantas-1l",
+    brand: "Pureza Divina",
+    product: "JUGO DE MAGUEY 10 PLANTAS",
+    category: "Pureza Divina",
+    description: "CON UNA SABIA SELECCIÓN DE PLANTAS · BOTELLA PET 1 LT",
+    busqueda: "pureza divina natural jugo maguey negro premium plantas",
+    price: 149.00,
+    unitPrice: 149.00,
+    mayoreo: 149.00,
+    mostrador: 149.00,
+    digital: 149.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/pureza-divina/pureza-divina-jugo-maguey-10-plantas-1l",
+    kitImage: "/assets/pureza-divina/productos/pureza-divina-jugo-maguey-10-plantas-1l.png",
+  },
+  {
+    id: "pureza-divina-vinagre-sidra-manzana-2l",
+    brand: "Pureza Divina",
+    product: "VINAGRE DE SIDRA DE MANZANA",
+    category: "Pureza Divina",
+    description: "ORGÁNICO · CON CULTIVO MADRE · GARRAFA 2 LT",
+    busqueda: "pureza divina natural vinagre manzana sidra madre",
+    price: 219.00,
+    unitPrice: 219.00,
+    mayoreo: 219.00,
+    mostrador: 219.00,
+    digital: 219.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/pureza-divina/pureza-divina-vinagre-sidra-manzana-2l",
+    kitImage: "/assets/pureza-divina/productos/pureza-divina-vinagre-sidra-manzana-2l.png",
+  },
+  {
+    id: "pureza-divina-aceite-coco-extra-virgen-480ml",
+    brand: "Pureza Divina",
+    product: "ACEITE DE COCO EXTRA VIRGEN",
+    category: "Pureza Divina",
+    description: "COMESTIBLE · USO CULINARIO · FRASCO 480 ML",
+    busqueda: "pureza divina natural aceite coco",
+    price: 198.00,
+    unitPrice: 198.00,
+    mayoreo: 198.00,
+    mostrador: 198.00,
+    digital: 198.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/pureza-divina/pureza-divina-aceite-coco-extra-virgen-480ml",
+    kitImage: "/assets/pureza-divina/productos/pureza-divina-aceite-coco-extra-virgen-480ml.png",
+  },
+  {
+    id: "pureza-divina-carbon-activado-40g",
+    brand: "Pureza Divina",
+    product: "CARBÓN ACTIVADO",
+    category: "Pureza Divina",
+    description: "ABSORCIÓN TOTAL · BOTE 40 G",
+    busqueda: "pureza divina natural carbon activado",
+    price: 75.00,
+    unitPrice: 75.00,
+    mayoreo: 75.00,
+    mostrador: 75.00,
+    digital: 75.00,
+    image:
+      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/pureza-divina/pureza-divina-carbon-activado-40g",
+    kitImage: "/assets/pureza-divina/productos/pureza-divina-carbon-activado-40g.png",
+    // 40 g de polvo llenan un bote mucho más grande que 40 mL.
+    kitAlturaCm: 9,
+  },
+
 ];
 
 const ML_PRODUCTOS = {
@@ -3655,6 +3756,7 @@ const MARCAS_PRECIO_FIJO = [
   "oz automotriz",
   "accesorios",
   "zach beauty",
+  "pureza divina",
 ];
 
 function esMarcaPrecioFijo(brand = "") {
@@ -3866,6 +3968,7 @@ const MARCAS_PUBLICAN_DIGITAL_EN_ML = [
   "oz automotriz",
   "accesorios",
   "zach beauty",
+  "pureza divina",
 ];
 
 function publicaDigitalEnML(item = {}) {
