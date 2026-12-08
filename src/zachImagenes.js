@@ -2,7 +2,8 @@
 // Los Aromas de 1 L, Solvex N6 1 L, Aqua Zach Alcalina y el Repelente de
 // Mosquitos vienen de las fotos que Diego envió aparte, igual que los aromas
 // Kiwi y Cereza de BiotechX y del Eliminador de Olores Mascota (2026-10-16)
-// y la línea Zach Automotriz (2026-10-30 y 2026-11-02).
+// y la línea Zach Automotriz (2026-10-30 y 2026-11-02) y las melazas
+// Zach Food 1 kg (2026-12-08).
 // Los aromas Aqua y Ralph Magno quedan listos para cuando entren al catálogo.
 // Por cada id del catálogo hay:
 // - una foto para el cotizador en Cloudinary (nube dl2s0vpwb, public id zach/<id>)
@@ -76,6 +77,11 @@ export const ZACH_IDS_CON_IMAGEN = new Set([
   "zach-enjuague-final-coco-4l",
   "zach-enjuague-final-menta-1l",
   "zach-enjuague-final-menta-4l",
+  "zach-food-melaza-agricola-1kg",
+  "zach-food-melaza-agroecologica-1kg",
+  "zach-food-melaza-ganadera-1kg",
+  "zach-food-melaza-blackstrap-1kg",
+  "zach-food-melaza-activador-composta-1kg",
   "zach-food-vinagre-arroz-350ml",
   "zach-gel-azul-abrillantador-llantas-300g",
   "zach-gel-desmanchador-textiles-500ml",
