@@ -2957,6 +2957,23 @@ const productCatalog = [
     kitImage: "/assets/accesorios/productos/esponja-huesito.png",
     kitAlturaCm: 18,
   },
+  // Foto y precio de Diego, 2026-12-08: "sale en $2.5" (por guante).
+  {
+    id: "accesorios-guante-nitrilo-negro",
+    brand: "Accesorios",
+    product: "GUANTE DE NITRILO NEGRO",
+    category: "Accesorios",
+    description: "PIEZA",
+    busqueda: "guante guantes nitrilo negro negros desechable",
+    price: 2.50,
+    unitPrice: 2.50,
+    mayoreo: 2.50,
+    mostrador: 2.50,
+    digital: 2.50,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/accesorios/accesorios-guantes-nitrilo-negro",
+    kitImage: "/assets/accesorios/productos/guantes-nitrilo-negro.png",
+    kitAlturaCm: 20,
+  },
 
   // ZACH BEAUTY (Personal Care). Fotos de Diego, 2026-12-06: "Todo a $299".
   // Sin costo todavía: Costo y Mayoreo van iguales al precio Digital.
