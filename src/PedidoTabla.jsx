@@ -426,10 +426,6 @@ const productCatalog = [
   { brand: "Magno Clean", product: "AMOXI ULTRA", category: "Magno", code: "APCAMUG", description: "3.78 L", price: 239.40, unitPrice: 239.40, mayoreo: 319.20, mostrador: 399.00, digital: 399.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869209/b97cb75145ac0fbe1e516e8c73389d36548ec627d8f84e0391ee66c3c4630f1f_u59tff.webp"},
   { brand: "Magno Clean", product: "AMOXI ULTRA", category: "Magno", code: "APCAMU5", description: "5 LTS", price: 299.40, unitPrice: 299.40, mayoreo: 399.20, mostrador: 499.00, digital: 499.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784785457/6_ob8odc.webp"},
   { brand: "Magno Clean", product: "AMOXI ULTRA", category: "Magno", code: "APCAM20", description: "20 LTS", price: 959.40, unitPrice: 959.40, mayoreo: 1279.20, mostrador: 1599.00, digital: 1599.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784785455/7_sqxulc.webp"},
-  { brand: "Magno Clean", product: "APC CITRUS NEUTRO", category: "Magno", code: "APCCN1", description: "1 LT", price: 119.40, unitPrice: 119.40, mayoreo: 159.20, mostrador: 199.00, digital: 199.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869244/487a0916d56527e2c9c5522c78df6ecf428f4743c6c041f28de1be93d65c831d_iquhox.webp"},
-  { brand: "Magno Clean", product: "APC CITRUS NEUTRO", category: "Magno", code: "APCCNG", description: "3.78 L", price: 239.40, unitPrice: 239.40, mayoreo: 319.20, mostrador: 399.00, digital: 399.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869248/34d48e02a079835d5d261080e6beb12b4a4adc6aeb4a845d859eadd1a932a17e_xwigne.webp"},
-  { brand: "Magno Clean", product: "APC CITRUS NEUTRO", category: "Magno", code: "APCCN5", description: "5 LTS", price: 299.40, unitPrice: 299.40, mayoreo: 399.20, mostrador: 499.00, digital: 499.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869241/42e74e7e28ece09162144da627b7deb365a5c3db1da79b2fe66963cea89f832b_w7xi4d.webp"},
-  { brand: "Magno Clean", product: "APC CITRUS NEUTRO", category: "Magno", code: "APCCN20", description: "20 LTS", price: 959.40, unitPrice: 959.40, mayoreo: 1279.20, mostrador: 1599.00, digital: 1599.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869251/69c5aef7c61bc67b4dc30c4f8321c6399ac78681cb402e5aad6337d14388faa2_sdsuxt.webp"},
   { brand: "Magno Clean", product: "MAGBOOSTER", category: "Magno", code: "ABS2", description: "2 KG", price: 411.46, unitPrice: 411.46, mayoreo: 548.62, mostrador: 685.77, digital: 685.77 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784785462/1_gzcc5o.webp"},
   { brand: "Magno Clean", product: "MATA OLORES ENZIMATICO", category: "Magno", code: "COME1", description: "1 LT", price: 119.40, unitPrice: 119.40, mayoreo: 159.20, mostrador: 199.00, digital: 199.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784785449/lrxqzfvp46wncww6r9vo_id6rwz.webp"},
   { brand: "Magno Clean", product: "MATA OLORES ENZIMATICO", category: "Magno", code: "COMEG", description: "3.78 L", price: 239.40, unitPrice: 239.40, mayoreo: 319.20, mostrador: 399.00, digital: 399.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869307/c534750d2a95ed861f0368f5f44ab82aa70d7cc414652af9e09987e7a67425a8_oanxvo.webp"},
@@ -1804,42 +1800,12 @@ const productCatalog = [
   },
 
   // OZ AUTOMOTRIZ (fotos de Diego, 2026-11-24)
-  {
-    id: "oz-apc-citrus-neutro-3-78l",
-    sku: "OZ-APC-CITRUS-3780",
-    brand: "OZ Automotriz",
-    product: "APC CITRUS NEUTRO",
-    category: "OZ Automotriz",
-    description: "LIMPIADOR CONCENTRADO MULTIUSOS RINDE 1:20 · GALÓN 3.78 LT",
-    variant: "Galón",
-    // Lista Magno "PRECIOS 2026": APC Citrus Neutro GLN macro $199.50, público $399. Mayoreo = Digital hasta que Diego lo dé.
-    price: 199.50,
-    unitPrice: 199.50,
-    mayoreo: 399.00,
-    mostrador: 399.00,
-    digital: 399.00,
-    image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-apc-citrus-neutro-3-78l-mejorada.jpg",
-    kitImage: "/assets/oz-automotriz/productos/oz-apc-citrus-neutro-3-78l.png",
-  },
-  {
-    id: "oz-apc-citrus-neutro-1l",
-    sku: "OZ-APC-CITRUS-1000",
-    brand: "OZ Automotriz",
-    product: "APC CITRUS NEUTRO",
-    category: "OZ Automotriz",
-    description: "LIMPIADOR CONCENTRADO MULTIUSOS RINDE 1:20 · BOTELLA 1 LT",
-    variant: "1 L",
-    // Lista Magno "PRECIOS 2026": APC Citrus Neutro 1 LT macro $99.50, público $199. Mayoreo = Digital hasta que Diego lo dé.
-    price: 99.50,
-    unitPrice: 99.50,
-    mayoreo: 199.00,
-    mostrador: 199.00,
-    digital: 199.00,
-    image:
-      "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/oz-automotriz/oz-apc-citrus-neutro-1l-mejorada.jpg",
-    kitImage: "/assets/oz-automotriz/productos/oz-apc-citrus-neutro-1l.png",
-  },
+  // APC Citrus Neutro: antes estaba duplicado en Magno Clean y OZ (Diego, 2026-12-09).
+  // Quedan los datos de Magno Clean bajo OZ. Mayoreo = costo × 1.5, lo que ya mostraba como Magno.
+  { brand: "OZ Automotriz", product: "APC CITRUS NEUTRO", category: "OZ Automotriz", code: "APCCN1", kitImage: "/assets/magno-clean/productos/apccn1.png", description: "1 LT", price: 119.40, unitPrice: 119.40, mayoreo: 179.10, mostrador: 199.00, digital: 199.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869244/487a0916d56527e2c9c5522c78df6ecf428f4743c6c041f28de1be93d65c831d_iquhox.webp"},
+  { brand: "OZ Automotriz", product: "APC CITRUS NEUTRO", category: "OZ Automotriz", code: "APCCNG", kitImage: "/assets/magno-clean/productos/apccng.png", description: "3.78 L", price: 239.40, unitPrice: 239.40, mayoreo: 359.10, mostrador: 399.00, digital: 399.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869248/34d48e02a079835d5d261080e6beb12b4a4adc6aeb4a845d859eadd1a932a17e_xwigne.webp"},
+  { brand: "OZ Automotriz", product: "APC CITRUS NEUTRO", category: "OZ Automotriz", code: "APCCN5", kitImage: "/assets/magno-clean/productos/apccn5.png", description: "5 LTS", price: 299.40, unitPrice: 299.40, mayoreo: 449.10, mostrador: 499.00, digital: 499.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869241/42e74e7e28ece09162144da627b7deb365a5c3db1da79b2fe66963cea89f832b_w7xi4d.webp"},
+  { brand: "OZ Automotriz", product: "APC CITRUS NEUTRO", category: "OZ Automotriz", code: "APCCN20", kitImage: "/assets/magno-clean/productos/apccn20.png", description: "20 LTS", price: 959.40, unitPrice: 959.40, mayoreo: 1439.10, mostrador: 1599.00, digital: 1599.00 , image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/v1784869251/69c5aef7c61bc67b4dc30c4f8321c6399ac78681cb402e5aad6337d14388faa2_sdsuxt.webp"},
   {
     id: "oz-gel-dark-250ml",
     sku: "OZ-GEL-DARK-250",
