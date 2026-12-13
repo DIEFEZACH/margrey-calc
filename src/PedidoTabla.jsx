@@ -2920,18 +2920,23 @@ const productCatalog = [
     category: "Accesorios",
     description: "PIEZA",
     busqueda: "esponja huesito hueso lavar auto",
-    price: 10.00,
-    unitPrice: 10.00,
-    mayoreo: 10.00,
-    mostrador: 10.00,
-    digital: 10.00,
+    // Diego, 2026-12-13: "Sube el precio de la esponja huesito a $26 costo".
+    price: 26.00,
+    unitPrice: 26.00,
+    mayoreo: 26.00,
+    mostrador: 26.00,
+    digital: 26.00,
     image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/accesorios/accesorios-esponja-huesito",
     kitImage: "/assets/accesorios/productos/esponja-huesito.png",
     kitAlturaCm: 18,
   },
   // Foto y precio de Diego, 2026-12-08: "sale en $2.5" (por guante).
+  // Diego, 2026-12-13: los guantes van en el carrito, no en la lista
+  // principal (soloEnCarrito: se agregan desde "Guantes de nitrilo").
   {
     id: "accesorios-guante-nitrilo-negro",
+    soloEnCarrito: true,
+    etiquetaCarrito: "Guantes de nitrilo negro",
     brand: "Accesorios",
     product: "GUANTE DE NITRILO NEGRO",
     category: "Accesorios",
@@ -4644,6 +4649,20 @@ export default function PedidoTabla() {
       });
   }, [q, brand, category, unidadFiltro]);
 
+  /*
+   * Productos que no salen en la lista principal del cotizador:
+   * se agregan con su contador en el carrito (guantes de nitrilo).
+   */
+  const productosSoloCarrito = useMemo(
+    () => products.filter((p) => p.soloEnCarrito && (p.price || p.unitPrice)),
+    []
+  );
+
+  const filteredCotizador = useMemo(
+    () => filtered.filter((p) => !p.soloEnCarrito),
+    [filtered]
+  );
+
   const productosPublicacion = useMemo(() => {
     return filtered.map((p) => ({
       ...p,
@@ -4852,6 +4871,29 @@ export default function PedidoTabla() {
       }
 
       return [...prev, nuevaLinea];
+    });
+  }
+
+  /*
+   * Contador del carrito para productos soloEnCarrito: pone la
+   * cantidad exacta de su línea (0 la quita).
+   */
+  function setCantidadSoloCarrito(item, qty) {
+    const n = Math.max(0, parseInt(qty, 10) || 0);
+
+    setCart((prev) => {
+      const existente = prev.find((l) => l.id === item.id);
+
+      if (!existente) {
+        if (n <= 0) return prev;
+        const mode = getModoInicial(calcularPreciosProducto(item, tipoPrecio));
+        const linea = crearLineaCarrito(item, mode, n);
+        return linea ? [...prev, linea] : prev;
+      }
+
+      if (n <= 0) return prev.filter((l) => l.id !== item.id);
+
+      return prev.map((l) => (l.id === item.id ? { ...l, qty: n } : l));
     });
   }
 
@@ -6181,7 +6223,9 @@ function descargarImagenKit() {
             setConfirmVaciar(false);
             setConfirmComboAleatorio(false);
           }}
-          filtered={filtered}
+          filtered={filteredCotizador}
+          productosSoloCarrito={productosSoloCarrito}
+          setCantidadSoloCarrito={setCantidadSoloCarrito}
           tipoPrecio={tipoPrecio}
           add={add}
           cart={cart}
@@ -6482,6 +6526,8 @@ function getCategoriaMLCarrito(cart = [], tipo = "clasica") {
 
 function VistaCotizador({
   filtered,
+  productosSoloCarrito = [],
+  setCantidadSoloCarrito,
   tipoPrecio,
   add,
   cart,
@@ -7187,6 +7233,43 @@ function VistaCotizador({
                   {peso(atomizadores * PRECIO_ATOMIZADOR)}
                 </span>
               </div>
+
+              {productosSoloCarrito.map((p) => {
+                const linea = cart.find((l) => l.id === p.id);
+                const cantidad = Number(linea?.qty || 0);
+                const precioUnitario = Number(
+                  linea?.unitPrice ||
+                    getPrecioModo(
+                      calcularPreciosProducto(p, tipoPrecio),
+                      getModoInicial(calcularPreciosProducto(p, tipoPrecio))
+                    ) ||
+                    0
+                );
+
+                return (
+                  <div
+                    key={p.id}
+                    className="grid grid-cols-[minmax(0,1fr)_auto_5.5rem] items-center gap-2"
+                  >
+                    <span className="leading-tight">
+                      {p.etiquetaCarrito || p.product}
+                      <span className="block text-xs text-gray-500">
+                        {peso(precioUnitario)} c/u
+                      </span>
+                    </span>
+
+                    <Qty
+                      value={cantidad}
+                      onChange={(n) => setCantidadSoloCarrito?.(p, n)}
+                      min={0}
+                    />
+
+                    <span className="text-right whitespace-nowrap">
+                      {peso(cantidad * precioUnitario)}
+                    </span>
+                  </div>
+                );
+              })}
 
               <div className="flex items-center justify-between text-base border-t pt-3">
                 <span className="font-semibold">Total</span>
