@@ -2900,6 +2900,9 @@ const productCatalog = [
   // Sin costo todavía: Costo y Mayoreo van iguales al precio Digital.
   {
     id: "accesorios-estopa-50g",
+    // Diego, 2026-12-13: la estopa también va solo en el carrito.
+    soloEnCarrito: true,
+    etiquetaCarrito: "Estopa (bulto aprox. 50 g)",
     brand: "Accesorios",
     product: "ESTOPA",
     category: "Accesorios",
