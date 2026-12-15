@@ -5,11 +5,44 @@
 // y la línea Zach Automotriz (2026-10-30 y 2026-11-02) y las melazas
 // Zach Food 1 kg (2026-12-08) y las presentaciones de 20 L (2026-12-15).
 // Los aromas Aqua y Ralph Magno quedan listos para cuando entren al catálogo.
-// Por cada id del catálogo hay:
+// Para los IDs de ZACH_IDS_CON_IMAGEN se registran:
 // - una foto para el cotizador en Cloudinary (nube dl2s0vpwb, public id zach/<id>)
 // - un PNG sin fondo para el generador de imagen en /assets/zach/productos/<id>.png
 const CLOUDINARY_ZACH =
   "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/zach";
+
+// Copias WebP de las fotos de ficha, alojadas junto al cotizador.
+const ZACH_FOTOS_LOCALES = new Set([
+  "zach-anticongelante-concentrado-4l",
+  "zach-apc-orange-neutro-20l",
+  "zach-aroma-finalizador-aqua-20l",
+  "zach-aroma-finalizador-canela-20l",
+  "zach-aroma-finalizador-cherry-20l",
+  "zach-aroma-finalizador-drakar-20l",
+  "zach-aroma-finalizador-eterno-20l",
+  "zach-aroma-finalizador-ferra-magno-20l",
+  "zach-aroma-finalizador-fresh-20l",
+  "zach-aroma-finalizador-hugo-magno-20l",
+  "zach-aroma-finalizador-menta-20l",
+  "zach-aroma-finalizador-petalos-20l",
+  "zach-aroma-finalizador-ralph-magno-20l",
+  "zach-aroma-finalizador-vainilla-20l",
+  "zach-beauty-enjuague-miel-4l",
+  "zach-beauty-shampoo-neutro-4l",
+  "zach-beauty-shampoo-romero-4l",
+  "zach-beauty-shampoo-sabila-4l",
+  "zach-biotechx-cereza-20l",
+  "zach-biotechx-kiwi-20l",
+  "zach-calmapiel-pro-crema",
+  "zach-desodorante-calzado-20l",
+  "zach-detergente-acaros-20l",
+  "zach-detergente-limpiador-colchones-20l",
+  "zach-food-melaza-agricola-1kg",
+  "zach-food-melaza-blackstrap-1kg",
+  "zach-limpiador-rines-500ml",
+  "zach-shampoo-con-cera-rosa-1l",
+  "zach-solvex-n6-20l",
+]);
 
 export const ZACH_IDS_CON_IMAGEN = new Set([
   "aqua-zach-agua-alcalina-1l",
@@ -150,9 +183,14 @@ export const ZACH_IDS_CON_IMAGEN = new Set([
 ]);
 
 export function imagenesZach(product) {
-  if (!ZACH_IDS_CON_IMAGEN.has(product.id)) return {};
+  const fotoLocal = ZACH_FOTOS_LOCALES.has(product.id)
+    ? `/assets/zach/catalogo/${product.id}.webp`
+    : null;
+  if (!ZACH_IDS_CON_IMAGEN.has(product.id)) {
+    return fotoLocal ? { image: fotoLocal } : {};
+  }
   return {
-    image: product.image || `${CLOUDINARY_ZACH}/${product.id}`,
+    image: fotoLocal || product.image || `${CLOUDINARY_ZACH}/${product.id}`,
     kitImage:
       product.kitImage || `/assets/zach/productos/${product.id}.png`,
   };
