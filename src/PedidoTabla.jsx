@@ -340,6 +340,7 @@ const productCatalog = [
   // Repelente: Diego lo dio a $89 (2026-10-13); no está en la hoja de costos.
   // Costo y Mayoreo van iguales al Digital hasta que Diego dé el costo.
   { id: "zach-repelente-mosquitos-130ml", brand: "Zach Chemical", product: "REPELENTE DE MOSQUITOS CUIDADO FAMILIAR", category: "Zach Chemical", description: "SPRAY 130 ML", price: 89.00, unitPrice: 89.00, mayoreo: 89.00, mostrador: 71.20, digital: 89.00, image: "" },
+  { id: "zach-calmapiel-pro-crema", brand: "Zach Chemical", product: "CALMAPIEL PRO CREMA DERMATOLÓGICA REPARACIÓN INTENSIVA", category: "Zach Chemical", description: "BOTE · PIEL IRRITADA Y DAÑADA", busqueda: "calma piel calmapiel crema dermatologica pantenol aloe vera", price: 79.00, unitPrice: 79.00, distribuidor: 79.00, mayoreo: 79.00, mostrador: 63.20, digital: 79.00, kitVolumenMl: 250, image: "" },
   // Zach Automotriz: sublínea con marca propia (Diego, 2026-11-02). Precio Digital de Diego (2026-11-02);
   // su costo es la mitad del Digital y el Mayoreo es costo + 50% (regla de Zach).
   { id: "zach-cera-suave-300g", brand: "Zach Automotriz", product: "CERA SUAVE", category: "Zach Automotriz", description: "TARRO 300 GR · PARA PINTURA AUTOMOTRIZ", price: 39.50, unitPrice: 39.50, distribuidor: 51.00, mayoreo: 65.00, mostrador: 63.20, digital: 79.00, image: "" },
