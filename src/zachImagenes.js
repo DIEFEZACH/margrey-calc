@@ -56,6 +56,7 @@ export const ZACH_IDS_CON_IMAGEN = new Set([
   "zach-aroma-finalizador-vainilla-4l",
   "zach-biotechx-1l",
   "zach-biotechx-20l",
+  "zach-calmapiel-pro-crema",
   "zach-biotechx-4l",
   "zach-biotechx-cereza-1l",
   "zach-biotechx-cereza-20l",
