@@ -2795,9 +2795,9 @@ const productCatalog = [
     kitImage: "/assets/magnificos/productos/magnificos-quita-olores-golden-essence-500ml.png",
   },
 
-  // Desodorante sanitario "Úsese en caso de emergencia" 125 mL, 12 aromas
+  // Desodorante sanitario "Úsese en caso de emergencia" 125 mL, 14 aromas
   // a $75 (Diego, 2026-12-17). Costo y Mayoreo pendientes de Diego:
-  // mientras tanto van iguales al precio público. Los 12 PNG del kit
+  // mientras tanto van iguales al precio público. Los 14 PNG del kit
   // comparten silueta (152x640) para salir de la misma altura.
   {
     id: "magnificos-desodorante-sanitario-limon-125ml",
@@ -2966,6 +2966,34 @@ const productCatalog = [
     digital: 75.00,
     image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/magnificos/magnificos-desodorante-sanitario-petalos-de-rosa-125ml",
     kitImage: "/assets/magnificos/productos/magnificos-desodorante-sanitario-petalos-de-rosa-125ml.png",
+  },
+  {
+    id: "magnificos-desodorante-sanitario-kiwi-125ml",
+    brand: "Magníficos de la Limpieza",
+    product: "DESODORANTE SANITARIO AROMA KIWI",
+    category: "Magníficos de la Limpieza",
+    description: "ATOMIZADOR 125 ML · ÚSESE EN CASO DE EMERGENCIA",
+    price: 75.00,
+    unitPrice: 75.00,
+    mayoreo: 75.00,
+    mostrador: 75.00,
+    digital: 75.00,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/magnificos/magnificos-desodorante-sanitario-kiwi-125ml",
+    kitImage: "/assets/magnificos/productos/magnificos-desodorante-sanitario-kiwi-125ml.png",
+  },
+  {
+    id: "magnificos-desodorante-sanitario-algodon-125ml",
+    brand: "Magníficos de la Limpieza",
+    product: "DESODORANTE SANITARIO AROMA ALGODÓN",
+    category: "Magníficos de la Limpieza",
+    description: "ATOMIZADOR 125 ML · ÚSESE EN CASO DE EMERGENCIA",
+    price: 75.00,
+    unitPrice: 75.00,
+    mayoreo: 75.00,
+    mostrador: 75.00,
+    digital: 75.00,
+    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/magnificos/magnificos-desodorante-sanitario-algodon-125ml",
+    kitImage: "/assets/magnificos/productos/magnificos-desodorante-sanitario-algodon-125ml.png",
   },
 
   // Cero Olor Enzimático en galón. Costo y Mayoreo pendientes de Diego:
