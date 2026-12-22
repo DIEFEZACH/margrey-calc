@@ -15,11 +15,21 @@ import {
   MAX_KIT_PRODUCTS,
 } from "./kitImagen";
 import {
+  CATEGORIAS_ML,
+  PESO_MAXIMO_ML,
+  PRECIO_MINIMO_ML,
+  REPUTACIONES_ML,
+  TARIFAS_ML_VIGENTES,
+  UMBRAL_ENVIO_GRATIS,
   comision,
+  comisionPorValidar,
   desglose,
   pesoFacturable,
   precioParaRecibir,
+  rangoEnvio,
+  zonaMuerta,
 } from "./mlCostos";
+import { categoriaMLSugerida } from "./mlCategorias";
 import { imagenesZach } from "./zachImagenes";
 import VistaDetalles from "./VistaDetalles";
 import { idDetalleProducto } from "./detallesProductos";
@@ -3854,13 +3864,27 @@ const ML_PRODUCTOS = {
   "1007-01-206": ["limpiaparabrisas", [9, 9, 26], 1.15],
 };
 
+// Margrey: otras presentaciones del mismo producto (porrones, cubetas,
+// tambores) toman la categoría ML de la que sí está en ML_PRODUCTOS.
+const CATEGORIA_ML_POR_PRODUCTO = productCatalog.reduce((acc, p) => {
+  const datos = ML_PRODUCTOS[p.sku];
+  if (datos && !acc[p.product]) acc[p.product] = datos[0];
+  return acc;
+}, {});
+
 const products = productCatalog.map((catalogProduct) => {
   const product = {
     ...catalogProduct,
     ...imagenesZach(catalogProduct),
   };
   const datosML = ML_PRODUCTOS[product.sku];
-  if (!datosML) return product;
+  if (!datosML) {
+    // Sin medidas declaradas: el peso se estima de la descripción.
+    const categoria =
+      (!product.brand && CATEGORIA_ML_POR_PRODUCTO[product.product]) ||
+      categoriaMLSugerida(product);
+    return categoria ? { ...product, categoria } : product;
+  }
   return {
     ...product,
     categoria: datosML[0],
@@ -5211,6 +5235,8 @@ export default function PedidoTabla() {
       sku: item.sku || "",
       code: item.code ?? null,
       categoria: item.categoria,
+      // Costo de lo que sale en esta línea (pieza o caja), para la ganancia en ML.
+      costoUnitario: Number(costoBase || 0),
       dim: item.dim,
       pesoUnitarioKg: item.pesoUnitarioKg,
 
@@ -6948,13 +6974,41 @@ function calcularPaqueteMLCarrito(cart = [], microfibras = 0, esponjas = 0, micr
   };
 }
 
+// Categoría sugerida para la publicación: la más cara de las del carrito.
+// Sin categoría regresa null (antes caía en abrillantadores 9%).
 function getCategoriaMLCarrito(cart = [], tipo = "clasica") {
+  const pct = (categoria) => {
+    try {
+      return comision(categoria, tipo);
+    } catch {
+      return CATEGORIAS_ML[categoria]?.bajo149 ?? -1;
+    }
+  };
   const categorias = cart.map((item) => item.categoria).filter(Boolean);
-  if (!categorias.length) return "abrillantadores";
+  if (!categorias.length) return null;
   return categorias.reduce((mayor, actual) =>
-    comision(actual, tipo) > comision(mayor, tipo) ? actual : mayor
+    pct(actual) > pct(mayor) ? actual : mayor
   );
 }
+
+function intentarML(fn) {
+  try {
+    return { ok: fn() };
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+const REPUTACION_ML_STORAGE_KEY = "cotizador_ml_reputacion";
+
+// Almacenamiento Full por unidad por día desde el 14-sep-2026 (fuente de
+// terceros, por confirmar en la cuenta). El stock antiguo paga aparte.
+const COSTO_FULL_DIA_ML = {
+  chico: 0.01,
+  mediano: 0.06,
+  grande: 0.17,
+  extragrande: 0.5,
+};
 
 function VistaCotizador({
   filtered,
@@ -7045,12 +7099,49 @@ function VistaCotizador({
   useEffect(() => {
     setPesoPaqueteKg(pesoEstimadoKg);
   }, [pesoEstimadoKg]);
-  const categoriaML = getCategoriaMLCarrito(cart, tipoPublicacionML);
+  // Calculadora ML (tarifas vigentes al 1-dic-2026).
+  const [categoriaMLElegida, setCategoriaMLElegida] = useState("");
+  const [comisionRealML, setComisionRealML] = useState("");
+  const [ofrecerEnvioGratisML, setOfrecerEnvioGratisML] = useState(false);
+  const [reputacionML, setReputacionML] = useState(() => {
+    try {
+      return localStorage.getItem(REPUTACION_ML_STORAGE_KEY) || "verde";
+    } catch {
+      return "verde";
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(REPUTACION_ML_STORAGE_KEY, reputacionML);
+    } catch {
+      // Sin acceso a localStorage: la reputación no se recuerda.
+    }
+  }, [reputacionML]);
+  const [ivaML, setIvaML] = useState("auto");
+  const [precioManualML, setPrecioManualML] = useState("");
+  const [costoManualML, setCostoManualML] = useState("");
+  const [costosVentaML, setCostosVentaML] = useState({
+    publicidad: "",
+    empaque: "",
+    devoluciones: "",
+    fullTamano: "chico",
+    fullDias: "",
+  });
+
+  const categoriaSugeridaML = getCategoriaMLCarrito(cart, tipoPublicacionML);
+  const categoriaML = categoriaMLElegida || categoriaSugeridaML;
+  const comisionRealNumML =
+    comisionRealML !== "" && Number.isFinite(Number(comisionRealML))
+      ? Number(comisionRealML)
+      : undefined;
   const opcionesML = {
     categoria: categoriaML,
     tipo: tipoPublicacionML,
     pesoKg: pesoPaqueteKg,
-    envioGratis: true,
+    envioGratis: ofrecerEnvioGratisML,
+    reputacion: reputacionML,
+    ivaCero: ivaML === "auto" ? undefined : ivaML === "0",
+    comisionPct: comisionRealNumML,
   };
   const extrasML =
     microfibras * PRECIO_MICRO + esponjas * PRECIO_ESPONJA;
@@ -7078,40 +7169,104 @@ function VistaCotizador({
    * - Margrey y demás: Digital − 25% por línea, aunque la línea
    *   se haya agregado con otro tipo de precio.
    * - Zach en un combo mixto: lo que ML deja al venderla sola
-   *   a su precio Digital.
+   *   a su precio Digital, con su propia categoría.
    */
-  const netoObjetivoML = Number(
-    (
-      cart.reduce((acc, item) => {
-        if (item.precioMLDirecto) {
+  const netoObjetivoCalcML = intentarML(() =>
+    Number(
+      (
+        cart.reduce((acc, item) => {
+          if (item.precioMLDirecto) {
+            try {
+              return (
+                acc +
+                desglose(item.precioMLDirecto * Number(item.qty || 0), {
+                  ...opcionesML,
+                  categoria: item.categoria,
+                  ivaCero: undefined,
+                  comisionPct: undefined,
+                  pesoKg: calcularPaqueteMLCarrito([item]).kg,
+                }).recibes
+              );
+            } catch (e) {
+              throw new Error(`${item.product}: ${e.message}`);
+            }
+          }
+
           return (
             acc +
-            desglose(item.precioMLDirecto * Number(item.qty || 0), {
-              categoria: getCategoriaMLCarrito([item], tipoPublicacionML),
-              tipo: tipoPublicacionML,
-              pesoKg: calcularPaqueteMLCarrito([item]).kg,
-              envioGratis: true,
-            }).recibes
+            Number(item.netoMLUnitario ?? item.unitPrice * 0.75) *
+              Number(item.qty || 0)
           );
-        }
+        }, 0) + extrasML
+      ).toFixed(2)
+    )
+  );
+  const netoObjetivoML = netoObjetivoCalcML.ok ?? 0;
+  const productosSinCategoriaML = cart
+    .filter((item) => !item.categoria)
+    .map((item) => item.product);
+  const productosSinMedidasML = cart
+    .filter((item) => !item.dim)
+    .map((item) => item.product);
 
-        return (
-          acc +
-          Number(item.netoMLUnitario ?? item.unitPrice * 0.75) *
-            Number(item.qty || 0)
-        );
-      }, 0) + extrasML
+  const modoPrecioManualML =
+    precioManualML !== "" && Number(precioManualML) > 0;
+  const calculoML = intentarML(() => {
+    if (!categoriaML && comisionRealNumML == null) {
+      throw new Error("Falta categoría ML");
+    }
+    if (modoPrecioManualML) {
+      return desglose(Number(precioManualML), opcionesML);
+    }
+    if (soloPrecioDirectoML) {
+      return desglose(precioDigitalListaML, opcionesML);
+    }
+    if (netoObjetivoCalcML.error) throw new Error(netoObjetivoCalcML.error);
+    const d = precioParaRecibir(netoObjetivoML, opcionesML);
+    if (!d) throw new Error("No hay precio que deje ese neto");
+    return d;
+  });
+  const recomendacionML = calculoML.ok || null;
+  const errorML = calculoML.error || null;
+  const rangoEnvioML = recomendacionML
+    ? rangoEnvio(pesoPaqueteKg, recomendacionML.precio, ofrecerEnvioGratisML)
+    : null;
+  const zonaMuertaML = recomendacionML
+    ? zonaMuerta(recomendacionML.precio, opcionesML)
+    : null;
+  const comisionSinValidarML =
+    recomendacionML &&
+    comisionRealNumML == null &&
+    comisionPorValidar(categoriaML, tipoPublicacionML, recomendacionML.precio);
+
+  const costoCarritoML = Number(
+    cart
+      .reduce(
+        (acc, item) =>
+          acc + Number(item.costoUnitario || 0) * Number(item.qty || 0),
+        0
+      )
+      .toFixed(2)
+  );
+  const costoProductoML =
+    costoManualML !== "" ? Number(costoManualML) || 0 : costoCarritoML;
+  const tarifaFullDiaML =
+    COSTO_FULL_DIA_ML[costosVentaML.fullTamano] ?? 0;
+  const costosAparteML = Number(
+    (
+      Number(costosVentaML.publicidad || 0) +
+      Number(costosVentaML.empaque || 0) +
+      Number(costosVentaML.devoluciones || 0) +
+      tarifaFullDiaML * Number(costosVentaML.fullDias || 0)
     ).toFixed(2)
   );
-  const productosSinDatosML = cart
-    .filter((item) => !item.categoria || !item.dim)
-    .map((item) => item.product);
-  const precioObjetivoML = soloPrecioDirectoML
-    ? { precio: Math.round(precioDigitalListaML) }
-    : precioParaRecibir(netoObjetivoML, opcionesML);
-  const recomendacionML = precioObjetivoML
-    ? desglose(precioObjetivoML.precio, opcionesML)
-    : null;
+  const gananciaML = recomendacionML
+    ? Number((recomendacionML.recibes - costoProductoML - costosAparteML).toFixed(2))
+    : 0;
+  const margenML =
+    recomendacionML?.precio > 0
+      ? (gananciaML / recomendacionML.precio) * 100
+      : 0;
 
   function generarPDF() {
     generarPDFPedido({
@@ -7454,7 +7609,35 @@ function VistaCotizador({
 
                   {descuentoPercent === 25 && (
                     <div className="rounded-xl border border-yellow-300 bg-yellow-50 p-3 space-y-3">
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-yellow-800">
+                        <span className="font-semibold">Calculadora Mercado Libre</span>
+                        <span>Tarifas ML vigentes al {TARIFAS_ML_VIGENTES}</span>
+                      </div>
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
+                        <label className="block sm:col-span-2">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            Categoría ML de la publicación
+                          </span>
+                          <select
+                            value={categoriaMLElegida}
+                            onChange={(e) => setCategoriaMLElegida(e.target.value)}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          >
+                            <option value="">
+                              {categoriaSugeridaML
+                                ? `Sugerida: ${CATEGORIAS_ML[categoriaSugeridaML].nombre}`
+                                : "Falta categoría ML (elige una)"}
+                            </option>
+                            {Object.entries(CATEGORIAS_ML).map(([clave, c]) => (
+                              <option key={clave} value={clave}>
+                                {c.nombre} · Clásica {c.clasica ?? "?"}% · Premium {c.premium ?? "?"}%
+                                {c.bajo149 != null ? ` · <$149 ${c.bajo149}%` : ""}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+
                         <label className="block">
                           <span className="text-xs font-semibold text-yellow-900">
                             Tipo de publicación
@@ -7471,7 +7654,68 @@ function VistaCotizador({
 
                         <label className="block">
                           <span className="text-xs font-semibold text-yellow-900">
-                            Peso total del paquete (kg)
+                            Comisión real % (opcional)
+                          </span>
+                          <input
+                            type="number"
+                            min="0"
+                            max="40"
+                            step="0.1"
+                            inputMode="decimal"
+                            placeholder="Según la tabla"
+                            value={comisionRealML}
+                            onChange={(e) => setComisionRealML(e.target.value)}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          />
+                        </label>
+
+                        <label className="block">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            Envío
+                          </span>
+                          <select
+                            value={ofrecerEnvioGratisML ? "si" : "no"}
+                            onChange={(e) => setOfrecerEnvioGratisML(e.target.value === "si")}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          >
+                            <option value="no">A cargo del comprador (abajo de ${UMBRAL_ENVIO_GRATIS})</option>
+                            <option value="si">Ofrecer envío gratis</option>
+                          </select>
+                        </label>
+
+                        <label className="block">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            Reputación de la cuenta
+                          </span>
+                          <select
+                            value={reputacionML}
+                            onChange={(e) => setReputacionML(e.target.value)}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          >
+                            {REPUTACIONES_ML.map(([valor, texto]) => (
+                              <option key={valor} value={valor}>{texto}</option>
+                            ))}
+                          </select>
+                        </label>
+
+                        <label className="block">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            IVA del producto
+                          </span>
+                          <select
+                            value={ivaML}
+                            onChange={(e) => setIvaML(e.target.value)}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          >
+                            <option value="auto">Según la categoría</option>
+                            <option value="16">16%</option>
+                            <option value="0">0% (alimentos y agua)</option>
+                          </select>
+                        </label>
+
+                        <label className="block">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            Peso facturable del paquete (kg)
                           </span>
                           <input
                             type="number"
@@ -7494,6 +7738,22 @@ function VistaCotizador({
                         >
                           Usar estimado {pesoEstimadoKg} kg
                         </button>
+
+                        <label className="block sm:col-span-2">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            Tengo precio: ¿cuánto recibo? (vacío = calcular el precio para recibir el neto)
+                          </span>
+                          <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            inputMode="decimal"
+                            placeholder={soloPrecioDirectoML ? `Precio Digital ${precioDigitalListaML}` : "Precio a publicar"}
+                            value={precioManualML}
+                            onChange={(e) => setPrecioManualML(e.target.value)}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          />
+                        </label>
                       </div>
 
                       <div className="rounded-lg border border-yellow-300 bg-white p-3 space-y-2 text-xs text-yellow-950">
@@ -7511,26 +7771,32 @@ function VistaCotizador({
                             {paqueteMLEstimado.fisico.toFixed(2)} kg
                           </span>
 
-                          <span>Peso volumétrico</span>
+                          <span>Peso volumétrico (L × A × H ÷ 5000)</span>
                           <span className="text-right font-semibold">
                             {paqueteMLEstimado.volumetrico.toFixed(2)} kg
                           </span>
 
-                          <span>Peso facturable</span>
+                          <span>Peso facturable estimado</span>
                           <span className="text-right font-bold text-yellow-900">
-                            {paqueteMLEstimado.kg.toFixed(2)} kg ({paqueteMLEstimado.manda})
+                            {paqueteMLEstimado.kg.toFixed(2)} kg (manda el {paqueteMLEstimado.manda})
                           </span>
                         </div>
                         <div className="text-[11px] leading-tight text-yellow-700">
-                          Incluye aproximadamente 2 cm extra en cada medida, 150 g de empaque y 0.5 kg de colchón. En combos se calcula una caja compacta con todos los artículos agregados.
+                          Incluye aproximadamente 2 cm extra en cada medida, 150 g de empaque y 0.5 kg de colchón. Si ya tienes la medida declarada en ML, escribe su peso facturable arriba. En combos se calcula una caja compacta con todos los artículos.
                         </div>
                       </div>
+
+                      {errorML && (
+                        <div className="rounded-lg border border-red-300 bg-red-50 p-2 text-xs font-semibold text-red-800">
+                          {errorML}. No se calcula hasta resolverlo.
+                        </div>
+                      )}
 
                       {recomendacionML?.precio > 0 && (
                         <>
                           <div className="flex items-center justify-between gap-3 border-t border-yellow-300 pt-3">
                             <span className="font-semibold text-yellow-900">
-                              Recomendación publicar en ML
+                              {modoPrecioManualML ? "Precio a publicar en ML" : "Recomendación publicar en ML"}
                             </span>
                             <span className="text-xl font-bold text-yellow-900">
                               {peso(recomendacionML.precio)}
@@ -7539,23 +7805,31 @@ function VistaCotizador({
 
                           <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-yellow-900">
                             <span>
-                              Cargo por venta ({recomendacionML.comisionPct}%)
+                              Cargo por venta ({recomendacionML.comisionPct}%
+                              {comisionRealNumML != null ? ", real" : ""})
                             </span>
                             <span className="text-right">
                               - {peso(recomendacionML.cargoPorVenta)}
                             </span>
 
-                            <span>Costo por envío</span>
+                            <span>
+                              Envío {recomendacionML.envioGratis ? "gratis" : "(lo paga el comprador; ML igual lo descuenta)"}
+                              {rangoEnvioML && (
+                                <span className="block text-[11px] text-yellow-700">
+                                  Rango {rangoEnvioML.desdeKg}–{rangoEnvioML.hastaKg} kg, precio {rangoEnvioML.rangoPrecio}. Te quedan {(rangoEnvioML.hastaKg - pesoPaqueteKg).toFixed(2)} kg antes del siguiente rango.
+                                </span>
+                              )}
+                            </span>
                             <span className="text-right">
                               - {peso(recomendacionML.costoEnvio)}
                             </span>
 
-                            <span>ISR (2.5%)</span>
+                            <span>Retención ISR (al SAT, acreditable)</span>
                             <span className="text-right">
                               - {peso(recomendacionML.isr)}
                             </span>
 
-                            <span>IVA (8%)</span>
+                            <span>Retención IVA (al SAT, acreditable)</span>
                             <span className="text-right">
                               - {peso(recomendacionML.ivaRetenido)}
                             </span>
@@ -7573,23 +7847,134 @@ function VistaCotizador({
                               <span>Precio Digital de lista (se publica a este precio)</span>
                               <span className="font-semibold">{peso(precioDigitalListaML)}</span>
                             </div>
-                          ) : (
+                          ) : netoObjetivoCalcML.ok != null ? (
                             <div className="flex items-center justify-between text-xs text-yellow-900">
                               <span>Neto objetivo ML</span>
                               <span className="font-semibold">{peso(netoObjetivoML)}</span>
                             </div>
-                          )}
+                          ) : null}
 
-                          <div className="text-[11px] leading-tight text-yellow-700">
-                            Categoría aplicada: {categoriaML}. Envío gratis calculado con {Number(pesoPaqueteKg).toFixed(2)} kg facturables e incluye los extras del carrito en el neto objetivo.
+                          <div className="rounded-lg border border-yellow-300 bg-white p-2 space-y-1 text-xs text-yellow-950">
+                            <label className="grid grid-cols-[1fr_7rem] items-center gap-2">
+                              <span>Costo del producto</span>
+                              <input
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                inputMode="decimal"
+                                placeholder={costoCarritoML.toFixed(2)}
+                                value={costoManualML}
+                                onChange={(e) => setCostoManualML(e.target.value)}
+                                className="border border-yellow-300 rounded px-2 py-1 text-right"
+                              />
+                            </label>
+                            {[
+                              ["publicidad", "Publicidad por venta"],
+                              ["empaque", "Empaque"],
+                              ["devoluciones", "Devoluciones (promedio)"],
+                            ].map(([campo, texto]) => (
+                              <label key={campo} className="grid grid-cols-[1fr_7rem] items-center gap-2">
+                                <span>{texto}</span>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  step="0.01"
+                                  inputMode="decimal"
+                                  placeholder="0"
+                                  value={costosVentaML[campo]}
+                                  onChange={(e) =>
+                                    setCostosVentaML((prev) => ({ ...prev, [campo]: e.target.value }))
+                                  }
+                                  className="border border-yellow-300 rounded px-2 py-1 text-right"
+                                />
+                              </label>
+                            ))}
+                            <div className="grid grid-cols-[1fr_auto_4rem] items-center gap-2">
+                              <span>Almacenamiento Full (días)</span>
+                              <select
+                                value={costosVentaML.fullTamano}
+                                onChange={(e) =>
+                                  setCostosVentaML((prev) => ({ ...prev, fullTamano: e.target.value }))
+                                }
+                                className="border border-yellow-300 rounded px-1 py-1 bg-white"
+                              >
+                                <option value="chico">Chico $0.01/día</option>
+                                <option value="mediano">Mediano $0.06/día</option>
+                                <option value="grande">Grande $0.17/día</option>
+                                <option value="extragrande">Extragrande $0.50/día</option>
+                              </select>
+                              <input
+                                type="number"
+                                min="0"
+                                step="1"
+                                placeholder="0"
+                                value={costosVentaML.fullDias}
+                                onChange={(e) =>
+                                  setCostosVentaML((prev) => ({ ...prev, fullDias: e.target.value }))
+                                }
+                                className="border border-yellow-300 rounded px-2 py-1 text-right"
+                              />
+                            </div>
+                            <div className="flex items-center justify-between border-t border-yellow-200 pt-1 text-sm">
+                              <span>Ganancia</span>
+                              <span className={`font-bold ${gananciaML < 0 ? "text-red-700" : "text-green-700"}`}>
+                                {peso(gananciaML)} ({margenML.toFixed(1)}%)
+                              </span>
+                            </div>
+                            <div className="text-[11px] leading-tight text-yellow-700">
+                              Estos costos no salen en el "Recibes" de ML. Full: tarifa de terceros por confirmar; el stock antiguo paga un cargo extra que aquí no se calcula.
+                            </div>
                           </div>
 
-                          {productosSinDatosML.length > 0 && (
+                          {recomendacionML.precio < PRECIO_MINIMO_ML && (
+                            <div className="rounded-lg border border-red-300 bg-red-50 p-2 text-[11px] leading-tight text-red-800">
+                              ML no deja publicar abajo de ${PRECIO_MINIMO_ML}.
+                            </div>
+                          )}
+
+                          {gananciaML < 0 && (
+                            <div className="rounded-lg border border-red-300 bg-red-50 p-2 text-[11px] leading-tight text-red-800">
+                              A este precio pierdes {peso(-gananciaML)} por venta.
+                            </div>
+                          )}
+
+                          {zonaMuertaML && (
+                            <div className="rounded-lg border border-red-300 bg-red-50 p-2 text-[11px] leading-tight text-red-800">
+                              Zona muerta: a {peso(zonaMuertaML.precioMejor)} recibes {peso(zonaMuertaML.recibesMejor)}, más que a {peso(recomendacionML.precio)} ({peso(zonaMuertaML.recibes)}).
+                              {zonaMuertaML.recuperaEn
+                                ? ` Pasando los $${zonaMuertaML.corte} no lo recuperas hasta ${peso(zonaMuertaML.recuperaEn)}.`
+                                : ""}
+                            </div>
+                          )}
+
+                          {comisionSinValidarML && (
                             <div className="rounded-lg border border-orange-300 bg-orange-50 p-2 text-[11px] leading-tight text-orange-800">
-                              Sin datos de ML: {productosSinDatosML.join(", ")}. Su comisión y peso son estimados; revisa el precio antes de publicar.
+                              Comisión por validar en ML: {recomendacionML.precio < 149 ? "abajo de $149 esta categoría puede tener otra comisión; se usó la normal" : "el porcentaje viene de una tabla de terceros"}. Si ya la viste en tu cuenta, escríbela en "Comisión real %".
+                            </div>
+                          )}
+
+                          {recomendacionML.precio >= UMBRAL_ENVIO_GRATIS && !ofrecerEnvioGratisML && (
+                            <div className="text-[11px] leading-tight text-yellow-700">
+                              Desde ${UMBRAL_ENVIO_GRATIS} el envío gratis es obligatorio y lo paga el vendedor.
                             </div>
                           )}
                         </>
+                      )}
+
+                      <div className="text-[11px] leading-tight text-yellow-700">
+                        Categoría aplicada: {categoriaML ? CATEGORIAS_ML[categoriaML]?.nombre : "ninguna"}. {pesoPaqueteKg > PESO_MAXIMO_ML ? `Más de ${PESO_MAXIMO_ML} kg: cotízalo en el simulador de ML. ` : ""}El neto objetivo incluye los extras del carrito.
+                      </div>
+
+                      {productosSinCategoriaML.length > 0 && (
+                        <div className="rounded-lg border border-orange-300 bg-orange-50 p-2 text-[11px] leading-tight text-orange-800">
+                          Sin categoría ML: {productosSinCategoriaML.join(", ")}. {cart.length > 1 ? "Para el combo manda la categoría elegida arriba." : "Elige la categoría donde lo publicas."}
+                        </div>
+                      )}
+
+                      {productosSinMedidasML.length > 0 && (
+                        <div className="rounded-lg border border-orange-300 bg-orange-50 p-2 text-[11px] leading-tight text-orange-800">
+                          Sin medidas declaradas: {productosSinMedidasML.join(", ")}. Su peso se estima de la descripción; revisa el peso facturable antes de publicar.
+                        </div>
                       )}
                     </div>
                   )}

@@ -9,7 +9,8 @@
     "build": "vite build",
     "base-productos": "node scripts/generar-base-productos.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:ml": "node scripts/probar-ml.mjs"
   },
   "dependencies": {
     "html2canvas": "^1.4.1",
