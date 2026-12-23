@@ -2654,10 +2654,10 @@ const productCatalog = [
   {
     id: "retokcar-volkswagen-azul-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR VOLKSWAGEN SILK BLUE (AZUL)",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN BLUE SILK (AZUL)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO LD5L",
-    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN AZUL",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN AZUL · SILK BLUE LD5L",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
