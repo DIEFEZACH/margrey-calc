@@ -2746,10 +2746,10 @@ const productCatalog = [
   {
     id: "retokcar-tesla-steel-grey-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR TESLA STEEL GREY (GRIS OXFORD)",
+    product: "ESMALTE RETOCADOR TESLA MIDNIGHT SILVER METALLIC (GRIS OSCURO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO PMNG · REF. VS7",
-    busqueda: "ESMALTE RETOCADOR TESLA GRIS OXFORD",
+    busqueda: "ESMALTE RETOCADOR TESLA GRIS OXFORD · STEEL GREY PMNG",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
