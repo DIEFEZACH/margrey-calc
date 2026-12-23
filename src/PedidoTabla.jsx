@@ -37,6 +37,115 @@ import { idDetalleProducto } from "./detallesProductos";
 /* Abre la ficha de un producto en la pestaña Detalles. */
 const VerFichaContext = createContext(() => {});
 
+/* Abre las fotos de un producto (portada y secundaria) en grande. */
+const GaleriaContext = createContext(() => {});
+
+/* Portada y, si la hay, imagen secundaria (`imagenSecundaria`). */
+function fotosDeProducto(p = {}) {
+  return [
+    p.image && { src: p.image, etiqueta: "Portada" },
+    p.imagenSecundaria && { src: p.imagenSecundaria, etiqueta: "Secundaria" },
+  ].filter(Boolean);
+}
+
+/*
+ * Botón sobre la miniatura cuando el producto tiene más de una foto.
+ * Es un botón, así que tocarlo no marca la tarjeta.
+ */
+function BotonMasFotos({ p }) {
+  const abrirGaleria = useContext(GaleriaContext);
+  const fotos = fotosDeProducto(p);
+  if (fotos.length < 2) return null;
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        abrirGaleria(p);
+      }}
+      title="Ver fotos"
+      aria-label={`Ver las ${fotos.length} fotos de ${p.product}`}
+      className="absolute bottom-0.5 right-0.5 min-w-6 h-6 px-1 rounded-full bg-black/70 text-white text-[10px] font-semibold flex items-center justify-center gap-0.5 hover:bg-black"
+    >
+      <i className="fas fa-images" aria-hidden="true" />
+      {fotos.length}
+    </button>
+  );
+}
+
+/* Visor de fotos en la página (sin ventanas nativas). Esc o fondo cierran. */
+function ModalGaleria({ producto, onCerrar }) {
+  const fotos = fotosDeProducto(producto || {});
+  const [indice, setIndice] = useState(0);
+
+  useEffect(() => {
+    setIndice(0);
+  }, [producto]);
+
+  useEffect(() => {
+    if (!producto) return undefined;
+    function tecla(e) {
+      if (e.key === "Escape") onCerrar();
+      if (e.key === "ArrowRight") setIndice((i) => Math.min(i + 1, fotos.length - 1));
+      if (e.key === "ArrowLeft") setIndice((i) => Math.max(i - 1, 0));
+    }
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  }, [producto, fotos.length, onCerrar]);
+
+  if (!producto || fotos.length === 0) return null;
+  const foto = fotos[Math.min(indice, fotos.length - 1)];
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Fotos de ${producto.product}`}
+      className="fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4"
+      onClick={onCerrar}
+    >
+      <div
+        className="relative w-full max-w-lg rounded-2xl bg-white p-4 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onCerrar}
+          aria-label="Cerrar"
+          className="absolute top-2 right-2 w-9 h-9 rounded-full bg-gray-100 text-gray-700 text-xl leading-none hover:bg-gray-200"
+        >
+          ×
+        </button>
+        <p className="pr-10 text-sm font-semibold text-gray-900 leading-tight">
+          {producto.product}
+        </p>
+        <p className="text-xs text-gray-500 mb-3">{foto.etiqueta}</p>
+        <img
+          src={foto.src}
+          alt={`${producto.product} · ${foto.etiqueta}`}
+          className="w-full aspect-square object-contain bg-white rounded-xl"
+        />
+        <div className="mt-3 flex justify-center gap-2">
+          {fotos.map((f, i) => (
+            <button
+              key={f.src}
+              type="button"
+              onClick={() => setIndice(i)}
+              aria-label={f.etiqueta}
+              aria-pressed={i === indice}
+              className={`w-16 h-16 rounded-lg border-2 overflow-hidden bg-white ${
+                i === indice ? "border-[#FF1419]" : "border-gray-200"
+              }`}
+            >
+              <img src={f.src} alt="" className="w-full h-full object-contain" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** =======================
  *  Base de productos
  *  ======================= */
@@ -2017,16 +2126,17 @@ const productCatalog = [
   {
     id: "retokcar-honda-plata-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR HONDA URBAN GRAY (PLATA)",
+    product: "ESMALTE RETOCADOR HONDA URBAN GRAY (GRIS)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO NH912P · REF. VS5",
-    busqueda: "ESMALTE RETOCADOR HONDA PLATA",
+    busqueda: "ESMALTE RETOCADOR HONDA PLATA · GRIS URBAN GRAY NH912P",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-plata-15ml.png",
   },
   {
@@ -2041,7 +2151,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-rojo-15ml.png",
   },
   {
@@ -2056,7 +2167,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-blanco-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-blanco-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-blanco-15ml.png",
   },
   {
@@ -2071,7 +2183,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-azul-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-azul-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-azul-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-azul-15ml.png",
   },
   {
@@ -2086,22 +2199,24 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-gris-oxford-15ml.png",
   },
   {
     id: "retokcar-nissan-naranja-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR NISSAN SUNSET DRIFT PEARL (NARANJA)",
+    product: "ESMALTE RETOCADOR NISSAN SUNSET DRIFT PEARL (NARANJA COBRE)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO EBL",
-    busqueda: "ESMALTE RETOCADOR NISSAN NARANJA",
+    busqueda: "ESMALTE RETOCADOR NISSAN NARANJA COBRE EBL",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-naranja-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-nissan-naranja-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-naranja-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-naranja-15ml.png",
   },
   {
@@ -2116,7 +2231,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-nissan-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-plata-15ml.png",
   },
   {
@@ -2131,7 +2247,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-nissan-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-rojo-15ml.png",
   },
   {
@@ -2146,7 +2263,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-nissan-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-nissan-gris-oxford-15ml.png",
   },
   {
@@ -2161,7 +2279,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-rojo-15ml.png",
   },
   {
@@ -2176,7 +2295,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-blanco-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-blanco-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-blanco-15ml.png",
   },
   {
@@ -2191,7 +2311,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-chevrolet-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-plata-15ml.png",
   },
   {
@@ -2206,7 +2327,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-plata-15ml.png",
   },
   {
@@ -2222,22 +2344,24 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-gris-oxford-15ml.png",
   },
   {
     id: "retokcar-hyundai-rojo-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR HYUNDAI FIERY RED (ROJO)",
+    product: "ESMALTE RETOCADOR HYUNDAI POMEGRANATE RED PEARL (ROJO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO R4R · REF. VS4",
-    busqueda: "ESMALTE RETOCADOR HYUNDAI ROJO",
+    busqueda: "ESMALTE RETOCADOR HYUNDAI ROJO · FIERY RED R4R",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-rojo-15ml.png",
   },
   {
@@ -2252,7 +2376,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-magnetic-force-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-magnetic-force-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-magnetic-force-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-magnetic-force-15ml.png",
   },
   {
@@ -2267,7 +2392,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-blanco-15ml",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-blanco-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-blanco-15ml.png",
   },
   {
@@ -2282,7 +2408,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-bmw-gris-nardo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-bmw-gris-nardo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-bmw-gris-nardo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-bmw-gris-nardo-15ml.png",
   },
   {
@@ -2297,7 +2424,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mg-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mg-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mg-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mg-gris-oxford-15ml.png",
   },
   {
@@ -2312,7 +2440,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mg-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mg-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mg-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mg-plata-15ml.png",
   },
   {
@@ -2327,7 +2456,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-nardo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-toyota-gris-nardo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-gris-nardo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-gris-nardo-15ml.png",
   },
   {
@@ -2341,7 +2471,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-gris-oxford-15ml-mockup-v2",
+    image: "/assets/retokcar/catalogo/retokcar-toyota-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-gris-oxford-15ml.png",
   },
   {
@@ -2356,7 +2487,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-azul-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-kia-azul-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-azul-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-kia-azul-15ml.png",
   },
   {
@@ -2371,7 +2503,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-kia-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-kia-rojo-15ml.png",
   },
   {
@@ -2387,7 +2520,8 @@ const productCatalog = [
     // Este color sale más caro que los demás retocadores.
     mostrador: 449.00,
     digital: 449.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-gris-oxford-15ml.png",
   },
   {
@@ -2402,7 +2536,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-nardo-polymetal-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-gris-nardo-polymetal-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-gris-nardo-polymetal-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-gris-nardo-polymetal-15ml.png",
   },
   {
@@ -2419,23 +2554,25 @@ const productCatalog = [
     mayoreo: 208.00,
     mostrador: 549.00,
     digital: 549.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-rojo-15ml.png",
   },
   {
     id: "retokcar-mazda-rojo-brillante-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR MAZDA ROJO BRILLANTE PRL (ROJO)",
+    product: "ESMALTE RETOCADOR MAZDA SOUL RED METALLIC (ROJO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO 41V · REF. VS4",
-    busqueda: "ESMALTE RETOCADOR MAZDA ROJO BRILLANTE",
-    // Mismos precios que el Mazda Red Soul Crystal (46V): $499.
+    busqueda: "ESMALTE RETOCADOR MAZDA ROJO BRILLANTE PRL",
+    // Mismos precios que el Mazda Red Soul Crystal (46V): $549.
     price: 104.00,
     unitPrice: 104.00,
     mayoreo: 208.00,
     mostrador: 549.00,
     digital: 549.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-brillante-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-rojo-brillante-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-rojo-brillante-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-rojo-brillante-15ml.png",
   },
   {
@@ -2465,7 +2602,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-negro-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-negro-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-negro-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-negro-15ml.png",
   },
   {
@@ -2474,28 +2612,30 @@ const productCatalog = [
     product: "ESMALTE RETOCADOR UNIVERSAL NEGRO PIANO",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL",
-    busqueda: "ESMALTE RETOCADOR NEGRO PIANO UNIVERSAL",
+    busqueda: "ESMALTE RETOCADOR NEGRO PIANO UNIVERSAL 702501205",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-universal-negro-piano-15ml",
+    image: "/assets/retokcar/catalogo/retokcar-universal-negro-piano-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-universal-negro-piano-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-universal-negro-piano-15ml.png",
   },
   {
     id: "retokcar-volkswagen-plata-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR VOLKSWAGEN PLATINUM GREY (PLATA)",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN PLATINUM GREY (GRIS)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO LD7X · REF. VS7",
-    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN PLATA",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN PLATA · GRIS PLATINUM GRAY LD7X",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-plata-15ml.png",
   },
   {
@@ -2510,7 +2650,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-gris-oxford-15ml.png",
   },
   {
@@ -2531,16 +2672,17 @@ const productCatalog = [
   {
     id: "retokcar-volkswagen-azul-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR VOLKSWAGEN SILK BLUE (AZUL)",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN BLUE SILK (AZUL)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO LD5L",
-    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN AZUL",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN AZUL · SILK BLUE LD5L",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-azul-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-azul-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-azul-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-azul-15ml.png",
   },
   {
@@ -2573,22 +2715,24 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-toyota-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-rojo-15ml.png",
   },
   {
     id: "retokcar-toyota-plata-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR TOYOTA ULTRA SILVER (PLATA)",
+    product: "ESMALTE RETOCADOR TOYOTA CLASSIC SILVER (PLATA)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO 1F7 · REF. VS3",
-    busqueda: "ESMALTE RETOCADOR TOYOTA PLATA",
+    busqueda: "ESMALTE RETOCADOR TOYOTA PLATA · ULTRA SILVER 1F7",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-toyota-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-toyota-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-toyota-plata-15ml.png",
   },
   {
@@ -2603,7 +2747,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-gris-oxford-perla-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-kia-gris-oxford-perla-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-gris-oxford-perla-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-kia-gris-oxford-perla-15ml.png",
   },
   {
@@ -2623,16 +2768,17 @@ const productCatalog = [
   {
     id: "retokcar-tesla-steel-grey-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR TESLA STEEL GREY (GRIS OXFORD)",
+    product: "ESMALTE RETOCADOR TESLA MIDNIGHT SILVER METALLIC (GRIS OSCURO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO PMNG · REF. VS7",
-    busqueda: "ESMALTE RETOCADOR TESLA GRIS OXFORD",
+    busqueda: "ESMALTE RETOCADOR TESLA GRIS OXFORD · STEEL GREY PMNG",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-tesla-steel-grey-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-tesla-steel-grey-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-tesla-steel-grey-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-tesla-steel-grey-15ml.png",
   },
   {
@@ -2647,7 +2793,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-jeep-blanco-15ml",
+    image: "/assets/retokcar/catalogo/retokcar-jeep-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-jeep-blanco-15ml-secundaria.webp",
     // La foto sale un poco más angosta que la de los demás
     // retoques; con esto el kit lo dibuja de la misma altura.
     kitVolumenMl: 14.5,
@@ -2665,7 +2812,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-suzuki-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-suzuki-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-suzuki-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-suzuki-rojo-15ml.png",
   },
   {
@@ -2680,7 +2828,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-dodge-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-dodge-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-dodge-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-dodge-plata-15ml.png",
   },
   // Dúos: dos retocadores del mismo color (base y perla) que se venden
@@ -2699,7 +2848,8 @@ const productCatalog = [
     mayoreo: 204.00,
     mostrador: 549.00,
     digital: 549.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-nissan-blanco-perla-duo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-nissan-blanco-perla-duo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-blanco-perla-duo-15ml-secundaria.webp",
     kitVolumenMl: 68.2,
     kitImage: "/assets/retokcar/productos/retokcar-nissan-blanco-perla-duo-15ml.png",
   },
@@ -2715,9 +2865,590 @@ const productCatalog = [
     mayoreo: 204.00,
     mostrador: 549.00,
     digital: 549.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-kia-blanco-perla-duo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-kia-blanco-perla-duo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-blanco-perla-duo-15ml-secundaria.webp",
     kitVolumenMl: 68.2,
     kitImage: "/assets/retokcar/productos/retokcar-kia-blanco-perla-duo-15ml.png",
+  },
+  // Colores del inventario RETOKCAR 2026 de Diego que faltaban (2026-12-23).
+  // Sin foto hasta tener su render 3D; sin REF. VS (no se pudo consultar la página).
+  {
+    id: "retokcar-chevrolet-gae-drift-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR CHEVROLET DRIFT (AZUL GRISÁCEO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO GAE",
+    busqueda: "ESMALTE RETOCADOR CHEVROLET AZUL GRISÁCEO GAE DRIFT",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gae-drift-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gae-drift-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gae-drift-15ml.png",
+  },
+  {
+    id: "retokcar-chevrolet-gag-habanero-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR CHEVROLET HABANERO (NARANJA ROJIZO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO GAG",
+    busqueda: "ESMALTE RETOCADOR CHEVROLET NARANJA ROJIZO GAG HABANERO",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gag-habanero-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gag-habanero-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gag-habanero-15ml.png",
+  },
+  {
+    id: "retokcar-chevrolet-gai-nagini-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR CHEVROLET NAGINI (AZUL GRISÁCEO OSCURO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO GAI",
+    busqueda: "ESMALTE RETOCADOR CHEVROLET AZUL GRISÁCEO OSCURO GAI NAGINI",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gai-nagini-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gai-nagini-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gai-nagini-15ml.png",
+  },
+  {
+    id: "retokcar-chevrolet-gal-reef-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR CHEVROLET REEF BLUE (AZUL)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO GAL",
+    busqueda: "ESMALTE RETOCADOR CHEVROLET AZUL GAL REEF BLUE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gal-reef-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gal-reef-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gal-reef-15ml.png",
+  },
+  {
+    id: "retokcar-chevrolet-gas-apex-red-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR CHEVROLET APEX RED (ROJO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO GAS",
+    busqueda: "ESMALTE RETOCADOR CHEVROLET ROJO GAS APEX RED",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gas-apex-red-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gas-apex-red-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gas-apex-red-15ml.png",
+  },
+  {
+    id: "retokcar-chevrolet-gxl-hysteria-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR CHEVROLET HYSTERIA (AZUL MARINO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO GXL",
+    busqueda: "ESMALTE RETOCADOR CHEVROLET AZUL MARINO GXL HYSTERIA",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gxl-hysteria-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gxl-hysteria-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gxl-hysteria-15ml.png",
+  },
+  {
+    id: "retokcar-kia-4ss-silky-silver-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR KIA SILKY SILVER (PLATA)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 4SS",
+    busqueda: "ESMALTE RETOCADOR KIA PLATA 4SS SILKY SILVER",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-kia-4ss-silky-silver-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-4ss-silky-silver-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-kia-4ss-silky-silver-15ml.png",
+  },
+  {
+    id: "retokcar-kia-abp-aurora-black-prl-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR KIA AURORA BLACK PRL (NEGRO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO ABP",
+    busqueda: "ESMALTE RETOCADOR KIA NEGRO ABP AURORA BLACK PRL",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-kia-abp-aurora-black-prl-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-abp-aurora-black-prl-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-kia-abp-aurora-black-prl-15ml.png",
+  },
+  {
+    id: "retokcar-kia-ag9-interstellar-gray-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR KIA INTERSTELLAR GRAY (GRIS)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO AG9",
+    busqueda: "ESMALTE RETOCADOR KIA GRIS AG9 INTERSTELLAR GRAY",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-kia-ag9-interstellar-gray-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-ag9-interstellar-gray-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-kia-ag9-interstellar-gray-15ml.png",
+  },
+  {
+    id: "retokcar-kia-ebb-frost-blue-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR KIA FROST BLUE (AZUL)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO EBB",
+    busqueda: "ESMALTE RETOCADOR KIA AZUL EBB FROST BLUE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-kia-ebb-frost-blue-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-ebb-frost-blue-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-kia-ebb-frost-blue-15ml.png",
+  },
+  {
+    id: "retokcar-kia-klg-steel-gray-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR KIA STEEL GRAY (GRIS)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO KLG",
+    busqueda: "ESMALTE RETOCADOR KIA GRIS KLG STEEL GRAY",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-kia-klg-steel-gray-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-klg-steel-gray-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-kia-klg-steel-gray-15ml.png",
+  },
+  {
+    id: "retokcar-kia-ud-clear-white-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR KIA CLEAR WHITE (BLANCO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO UD",
+    busqueda: "ESMALTE RETOCADOR KIA BLANCO UD CLEAR WHITE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-kia-ud-clear-white-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-kia-ud-clear-white-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-kia-ud-clear-white-15ml.png",
+  },
+  {
+    id: "retokcar-mg-rsj-flaming-red-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR MG FLAMING RED (ROJO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO RSJ",
+    busqueda: "ESMALTE RETOCADOR MG ROJO RSJ FLAMING RED",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-mg-rsj-flaming-red-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mg-rsj-flaming-red-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-mg-rsj-flaming-red-15ml.png",
+  },
+  {
+    id: "retokcar-nissan-cbf-cafe-pecano-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR NISSAN CAFÉ PECANO (CAFÉ BRONCE)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO CBF",
+    busqueda: "ESMALTE RETOCADOR NISSAN CBF CAFÉ PECANO BRONCE CANYON BRONZE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-nissan-cbf-cafe-pecano-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-cbf-cafe-pecano-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-nissan-cbf-cafe-pecano-15ml.png",
+  },
+  {
+    id: "retokcar-nissan-kh3-super-black-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR NISSAN SUPER BLACK (NEGRO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO KH3",
+    busqueda: "ESMALTE RETOCADOR NISSAN NEGRO KH3 SUPER BLACK",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-nissan-kh3-super-black-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-kh3-super-black-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-nissan-kh3-super-black-15ml.png",
+  },
+  {
+    id: "retokcar-nissan-nbl-scarlet-ember-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR NISSAN SCARLET EMBER (ROJO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO NBL",
+    busqueda: "ESMALTE RETOCADOR NISSAN ROJO NBL SCARLET EMBER",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-nissan-nbl-scarlet-ember-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-nbl-scarlet-ember-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-nissan-nbl-scarlet-ember-15ml.png",
+  },
+  {
+    id: "retokcar-nissan-qm1-blanco-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR NISSAN BLANCO",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO QM1",
+    busqueda: "ESMALTE RETOCADOR NISSAN QM1 BLANCO",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-nissan-qm1-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-qm1-blanco-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-nissan-qm1-blanco-15ml.png",
+  },
+  {
+    id: "retokcar-nissan-rca-vivid-blue-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR NISSAN VIVID BLUE (AZUL)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO RCA",
+    busqueda: "ESMALTE RETOCADOR NISSAN AZUL RCA VIVID BLUE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-nissan-rca-vivid-blue-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-rca-vivid-blue-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-nissan-rca-vivid-blue-15ml.png",
+  },
+  {
+    id: "retokcar-nissan-rcj-grand-blue-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR NISSAN GRAND BLUE (AZUL)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO RCJ",
+    busqueda: "ESMALTE RETOCADOR NISSAN AZUL RCJ GRAND BLUE DEEP OCEAN BLUE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-nissan-rcj-grand-blue-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-rcj-grand-blue-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-nissan-rcj-grand-blue-15ml.png",
+  },
+  {
+    id: "retokcar-nissan-rcn-azul-acero-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR NISSAN AZUL ACERO",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO RCN",
+    busqueda: "ESMALTE RETOCADOR NISSAN RCN AZUL ACERO ARCTIC ICE BLUE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-nissan-rcn-azul-acero-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-nissan-rcn-azul-acero-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-nissan-rcn-azul-acero-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-1d6-silver-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA SILVER (PLATA)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 1D6",
+    busqueda: "ESMALTE RETOCADOR TOYOTA PLATA 1D6 SILVER",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-1d6-silver-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-1d6-silver-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-1d6-silver-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-1l0-silver-me-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA SILVER ME (PLATA)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 1L0",
+    busqueda: "ESMALTE RETOCADOR TOYOTA PLATA 1L0 SILVER ME",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-1l0-silver-me-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-1l0-silver-me-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-1l0-silver-me-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-3r3-barcelona-red-prl-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA BARCELONA RED PRL (ROJO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 3R3",
+    busqueda: "ESMALTE RETOCADOR TOYOTA ROJO 3R3 BARCELONA RED PRL",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-3r3-barcelona-red-prl-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-3r3-barcelona-red-prl-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-3r3-barcelona-red-prl-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-3t3-ruby-red-flare-met-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA RUBY RED FLARE MET (ROJO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 3T3",
+    busqueda: "ESMALTE RETOCADOR TOYOTA ROJO 3T3 RUBY RED FLARE MET",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-3t3-ruby-red-flare-met-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-3t3-ruby-red-flare-met-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-3t3-ruby-red-flare-met-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-040-super-white-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA SUPER WHITE (BLANCO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 040",
+    busqueda: "ESMALTE RETOCADOR TOYOTA BLANCO 040 SUPER WHITE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-040-super-white-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-040-super-white-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-040-super-white-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-070-white-crystal-shine-duo-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA WHITE CRYSTAL SHINE (BLANCO PERLA, DÚO)",
+    category: "RetoKcar",
+    description: "DÚO · 2 FRASCOS DE 15 ML CON PINCEL (BASE Y PERLA) · CÓDIGO 070",
+    busqueda: "ESMALTE RETOCADOR TOYOTA BLANCO PERLA 070 WHITE CRYSTAL SHINE (DÚO)",
+    price: 112.00,
+    unitPrice: 112.00,
+    mayoreo: 204.00,
+    mostrador: 549.00,
+    digital: 549.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-070-white-crystal-shine-duo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-070-white-crystal-shine-duo-15ml-secundaria.webp",
+    kitVolumenMl: 68.2,
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-070-white-crystal-shine-duo-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-089-platinum-white-pearl-duo-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA PLATINUM WHITE PEARL (BLANCO PERLA, DÚO)",
+    category: "RetoKcar",
+    description: "DÚO · 2 FRASCOS DE 15 ML CON PINCEL (BASE Y PERLA) · CÓDIGO 089",
+    busqueda: "ESMALTE RETOCADOR TOYOTA BLANCO PERLA 089 PLATINUM WHITE PEARL (DÚO)",
+    price: 112.00,
+    unitPrice: 112.00,
+    mayoreo: 204.00,
+    mostrador: 549.00,
+    digital: 549.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-089-platinum-white-pearl-duo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-089-platinum-white-pearl-duo-15ml-secundaria.webp",
+    kitVolumenMl: 68.2,
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-089-platinum-white-pearl-duo-15ml.png",
+  },
+  {
+    id: "retokcar-toyota-202-black-onyx-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR TOYOTA BLACK (NEGRO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO 202",
+    busqueda: "ESMALTE RETOCADOR TOYOTA NEGRO 202 BLACK ONYX",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-toyota-202-black-onyx-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-toyota-202-black-onyx-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-toyota-202-black-onyx-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-l0k1-orix-white-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN ORYX WHITE (BLANCO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO L0K1",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN BLANCO L0K1 ORYX WHITE ORIX WHITE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-orix-white-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-orix-white-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-l0k1-orix-white-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-la7a-ascotgrau-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN ASCOT GRAY (GRIS)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO LA7A",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN GRIS LA7A ASCOT GRAY ASCOTGRAU",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-la7a-ascotgrau-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-la7a-ascotgrau-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-la7a-ascotgrau-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-lb7s-pyrit-silver-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN PYRIT SILVER (PLATA)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO LB7S",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN PLATA LB7S PYRIT SILVER",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lb7s-pyrit-silver-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lb7s-pyrit-silver-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lb7s-pyrit-silver-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-lc3j-kings-red-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN KINGS RED (ROJO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO LC3J",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN ROJO LC3J KINGS RED",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lc3j-kings-red-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lc3j-kings-red-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lc3j-kings-red-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-lc9a-pure-white-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN PURE WHITE (BLANCO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO LC9A",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN BLANCO LC9A PURE WHITE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9a-pure-white-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9a-pure-white-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lc9a-pure-white-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-lc9x-deep-black-pearl-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN DEEP BLACK PEARL LC9X (NEGRO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO LC9X",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN NEGRO LC9X DEEP BLACK PEARL",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9x-deep-black-pearl-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9x-deep-black-pearl-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lc9x-deep-black-pearl-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-ld5c-cornflower-blue-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN CORNFLOWER BLUE (AZUL)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO LD5C",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN AZUL LD5C CORNFLOWER BLUE",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-ld5c-cornflower-blue-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-ld5c-cornflower-blue-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-ld5c-cornflower-blue-15ml.png",
+  },
+  {
+    id: "retokcar-volkswagen-li6s-avocado-green-15ml",
+    brand: "RetoKcar",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN AVOCADO GREEN (VERDE OLIVO)",
+    category: "RetoKcar",
+    description: "FRASCO 15 ML CON PINCEL · CÓDIGO LI6S",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN VERDE OLIVO LI6S AVOCADO GREEN",
+    price: 52.00,
+    unitPrice: 52.00,
+    mayoreo: 104.00,
+    mostrador: 349.00,
+    digital: 349.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-li6s-avocado-green-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-li6s-avocado-green-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-li6s-avocado-green-15ml.png",
   },
   // SORELLA · Cremas para peinar.
   {
@@ -4888,6 +5619,8 @@ async function generarPDFPedido({
 
 export default function PedidoTabla() {
   const [modo, setModo] = useState("cotizador");
+  const [productoGaleria, setProductoGaleria] = useState(null);
+  const cerrarGaleria = useCallback(() => setProductoGaleria(null), []);
   const [fichaSolicitada, setFichaSolicitada] = useState(null);
   const verFicha = useCallback((p) => {
     setFichaSolicitada({
@@ -6662,6 +7395,8 @@ function descargarImagenKit() {
         </div>
       </header>
 
+      <ModalGaleria producto={productoGaleria} onCerrar={cerrarGaleria} />
+
             {modo === "detalles" ? (
         <VistaDetalles
           fichaSolicitada={fichaSolicitada}
@@ -6670,6 +7405,7 @@ function descargarImagenKit() {
         />
       ) : modo === "cotizador" || !PUBLICACIONES_HABILITADAS ? (
         <VerFichaContext.Provider value={verFicha}>
+        <GaleriaContext.Provider value={setProductoGaleria}>
         <VistaCotizador
           lineKeyFor={makeLineKey}
           carritoMovilAbierto={carritoMovilAbierto}
@@ -6743,6 +7479,7 @@ function descargarImagenKit() {
             descargarImagenKit
           }
         />
+        </GaleriaContext.Provider>
         </VerFichaContext.Provider>
       ) : (
         <VistaPublicacionesML
@@ -10617,11 +11354,14 @@ function FilaProducto({ p, onAdd, tipoPrecio, seleccion }) {
           />
 
           {p.image ? (
-            <img
-              src={p.image}
-              alt={p.product}
-              className="w-12 h-12 object-cover rounded"
-            />
+            <span className="relative shrink-0">
+              <img
+                src={p.image}
+                alt={p.product}
+                className="w-12 h-12 object-cover rounded"
+              />
+              <BotonMasFotos p={p} />
+            </span>
           ) : (
             <div className="w-12 h-12 rounded bg-gray-100 grid place-content-center text-[10px] text-gray-500">
               Sin foto
@@ -11039,7 +11779,7 @@ function FotoProductoMovil({ p, className = "" }) {
     );
   }
 
-  return (
+  const foto = (
     <img
       src={p.image}
       alt={p.product}
@@ -11047,6 +11787,21 @@ function FotoProductoMovil({ p, className = "" }) {
       decoding="async"
       className={`rounded-lg bg-white object-contain shrink-0 ${className}`}
     />
+  );
+
+  if (!p.imagenSecundaria) return foto;
+
+  return (
+    <span className={`relative block shrink-0 ${className}`}>
+      <img
+        src={p.image}
+        alt={p.product}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full rounded-lg bg-white object-contain"
+      />
+      <BotonMasFotos p={p} />
+    </span>
   );
 }
 
