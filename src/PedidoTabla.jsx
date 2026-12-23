@@ -37,6 +37,115 @@ import { idDetalleProducto } from "./detallesProductos";
 /* Abre la ficha de un producto en la pestaña Detalles. */
 const VerFichaContext = createContext(() => {});
 
+/* Abre las fotos de un producto (portada y secundaria) en grande. */
+const GaleriaContext = createContext(() => {});
+
+/* Portada y, si la hay, imagen secundaria (`imagenSecundaria`). */
+function fotosDeProducto(p = {}) {
+  return [
+    p.image && { src: p.image, etiqueta: "Portada" },
+    p.imagenSecundaria && { src: p.imagenSecundaria, etiqueta: "Secundaria" },
+  ].filter(Boolean);
+}
+
+/*
+ * Botón sobre la miniatura cuando el producto tiene más de una foto.
+ * Es un botón, así que tocarlo no marca la tarjeta.
+ */
+function BotonMasFotos({ p }) {
+  const abrirGaleria = useContext(GaleriaContext);
+  const fotos = fotosDeProducto(p);
+  if (fotos.length < 2) return null;
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        abrirGaleria(p);
+      }}
+      title="Ver fotos"
+      aria-label={`Ver las ${fotos.length} fotos de ${p.product}`}
+      className="absolute bottom-0.5 right-0.5 min-w-6 h-6 px-1 rounded-full bg-black/70 text-white text-[10px] font-semibold flex items-center justify-center gap-0.5 hover:bg-black"
+    >
+      <i className="fas fa-images" aria-hidden="true" />
+      {fotos.length}
+    </button>
+  );
+}
+
+/* Visor de fotos en la página (sin ventanas nativas). Esc o fondo cierran. */
+function ModalGaleria({ producto, onCerrar }) {
+  const fotos = fotosDeProducto(producto || {});
+  const [indice, setIndice] = useState(0);
+
+  useEffect(() => {
+    setIndice(0);
+  }, [producto]);
+
+  useEffect(() => {
+    if (!producto) return undefined;
+    function tecla(e) {
+      if (e.key === "Escape") onCerrar();
+      if (e.key === "ArrowRight") setIndice((i) => Math.min(i + 1, fotos.length - 1));
+      if (e.key === "ArrowLeft") setIndice((i) => Math.max(i - 1, 0));
+    }
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  }, [producto, fotos.length, onCerrar]);
+
+  if (!producto || fotos.length === 0) return null;
+  const foto = fotos[Math.min(indice, fotos.length - 1)];
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Fotos de ${producto.product}`}
+      className="fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4"
+      onClick={onCerrar}
+    >
+      <div
+        className="relative w-full max-w-lg rounded-2xl bg-white p-4 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onCerrar}
+          aria-label="Cerrar"
+          className="absolute top-2 right-2 w-9 h-9 rounded-full bg-gray-100 text-gray-700 text-xl leading-none hover:bg-gray-200"
+        >
+          ×
+        </button>
+        <p className="pr-10 text-sm font-semibold text-gray-900 leading-tight">
+          {producto.product}
+        </p>
+        <p className="text-xs text-gray-500 mb-3">{foto.etiqueta}</p>
+        <img
+          src={foto.src}
+          alt={`${producto.product} · ${foto.etiqueta}`}
+          className="w-full aspect-square object-contain bg-white rounded-xl"
+        />
+        <div className="mt-3 flex justify-center gap-2">
+          {fotos.map((f, i) => (
+            <button
+              key={f.src}
+              type="button"
+              onClick={() => setIndice(i)}
+              aria-label={f.etiqueta}
+              aria-pressed={i === indice}
+              className={`w-16 h-16 rounded-lg border-2 overflow-hidden bg-white ${
+                i === indice ? "border-[#FF1419]" : "border-gray-200"
+              }`}
+            >
+              <img src={f.src} alt="" className="w-full h-full object-contain" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** =======================
  *  Base de productos
  *  ======================= */
@@ -2731,8 +2840,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2745,8 +2854,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2759,8 +2868,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2773,8 +2882,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2787,8 +2896,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2801,8 +2910,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2815,8 +2924,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2829,8 +2938,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2843,8 +2952,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2857,8 +2966,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2871,8 +2980,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2885,8 +2994,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2899,8 +3008,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2913,8 +3022,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2927,8 +3036,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2941,8 +3050,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2955,8 +3064,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2969,8 +3078,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2983,8 +3092,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -2997,8 +3106,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3011,8 +3120,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3025,8 +3134,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3039,8 +3148,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3053,8 +3162,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3067,8 +3176,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3081,8 +3190,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3095,8 +3204,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3109,8 +3218,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3123,8 +3232,8 @@ const productCatalog = [
     price: 112.00,
     unitPrice: 112.00,
     mayoreo: 204.00,
-    mostrador: 499.00,
-    digital: 499.00,
+    mostrador: 549.00,
+    digital: 549.00,
     image: "",
     kitVolumenMl: 68.2,
   },
@@ -3138,8 +3247,8 @@ const productCatalog = [
     price: 112.00,
     unitPrice: 112.00,
     mayoreo: 204.00,
-    mostrador: 499.00,
-    digital: 499.00,
+    mostrador: 549.00,
+    digital: 549.00,
     image: "",
     kitVolumenMl: 68.2,
   },
@@ -3153,8 +3262,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3167,8 +3276,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3181,8 +3290,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3195,8 +3304,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3209,8 +3318,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3223,8 +3332,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3237,8 +3346,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3251,8 +3360,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   {
@@ -3265,8 +3374,8 @@ const productCatalog = [
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
-    mostrador: 299.00,
-    digital: 299.00,
+    mostrador: 349.00,
+    digital: 349.00,
     image: "",
   },
   // SORELLA · Cremas para peinar.
@@ -5438,6 +5547,8 @@ async function generarPDFPedido({
 
 export default function PedidoTabla() {
   const [modo, setModo] = useState("cotizador");
+  const [productoGaleria, setProductoGaleria] = useState(null);
+  const cerrarGaleria = useCallback(() => setProductoGaleria(null), []);
   const [fichaSolicitada, setFichaSolicitada] = useState(null);
   const verFicha = useCallback((p) => {
     setFichaSolicitada({
@@ -7212,6 +7323,8 @@ function descargarImagenKit() {
         </div>
       </header>
 
+      <ModalGaleria producto={productoGaleria} onCerrar={cerrarGaleria} />
+
             {modo === "detalles" ? (
         <VistaDetalles
           fichaSolicitada={fichaSolicitada}
@@ -7220,6 +7333,7 @@ function descargarImagenKit() {
         />
       ) : modo === "cotizador" || !PUBLICACIONES_HABILITADAS ? (
         <VerFichaContext.Provider value={verFicha}>
+        <GaleriaContext.Provider value={setProductoGaleria}>
         <VistaCotizador
           lineKeyFor={makeLineKey}
           carritoMovilAbierto={carritoMovilAbierto}
@@ -7293,6 +7407,7 @@ function descargarImagenKit() {
             descargarImagenKit
           }
         />
+        </GaleriaContext.Provider>
         </VerFichaContext.Provider>
       ) : (
         <VistaPublicacionesML
@@ -11167,11 +11282,14 @@ function FilaProducto({ p, onAdd, tipoPrecio, seleccion }) {
           />
 
           {p.image ? (
-            <img
-              src={p.image}
-              alt={p.product}
-              className="w-12 h-12 object-cover rounded"
-            />
+            <span className="relative shrink-0">
+              <img
+                src={p.image}
+                alt={p.product}
+                className="w-12 h-12 object-cover rounded"
+              />
+              <BotonMasFotos p={p} />
+            </span>
           ) : (
             <div className="w-12 h-12 rounded bg-gray-100 grid place-content-center text-[10px] text-gray-500">
               Sin foto
@@ -11589,7 +11707,7 @@ function FotoProductoMovil({ p, className = "" }) {
     );
   }
 
-  return (
+  const foto = (
     <img
       src={p.image}
       alt={p.product}
@@ -11597,6 +11715,21 @@ function FotoProductoMovil({ p, className = "" }) {
       decoding="async"
       className={`rounded-lg bg-white object-contain shrink-0 ${className}`}
     />
+  );
+
+  if (!p.imagenSecundaria) return foto;
+
+  return (
+    <span className={`relative block shrink-0 ${className}`}>
+      <img
+        src={p.image}
+        alt={p.product}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full rounded-lg bg-white object-contain"
+      />
+      <BotonMasFotos p={p} />
+    </span>
   );
 }
 

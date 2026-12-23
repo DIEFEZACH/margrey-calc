@@ -116,6 +116,14 @@ function TarjetaDetalle({ grupo, abierta, onToggle, avisar }) {
   );
   const estado = ESTADOS[info.estado];
   const imagen = grupo.presentaciones.find((p) => p.imagen)?.imagen;
+  const fotos = grupo.presentaciones.flatMap((p) =>
+    p.imagenSecundaria
+      ? [
+          { src: p.imagen, etiqueta: "Portada" },
+          { src: p.imagenSecundaria, etiqueta: "Secundaria" },
+        ].filter((f) => f.src)
+      : []
+  );
 
   async function copiar() {
     try {
@@ -170,6 +178,28 @@ function TarjetaDetalle({ grupo, abierta, onToggle, avisar }) {
 
       {abierta && (
         <div className="border-t border-gray-100 p-4 space-y-4">
+          {fotos.length > 0 && (
+            <section>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
+                Fotos
+              </h4>
+              <div className="flex flex-wrap gap-3">
+                {fotos.map((f) => (
+                  <figure key={f.src} className="w-36">
+                    <img
+                      src={f.src}
+                      alt={`${grupo.producto} · ${f.etiqueta}`}
+                      loading="lazy"
+                      className="w-36 h-36 object-contain rounded-xl bg-gray-50"
+                    />
+                    <figcaption className="text-[11px] text-gray-500 mt-1 text-center">
+                      {f.etiqueta}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
           <section>
             <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
               Presentaciones

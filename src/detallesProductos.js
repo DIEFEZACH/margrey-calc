@@ -103,6 +103,12 @@ export function fichaCompleta(datos, marca, producto) {
  * Agrupa filas del catálogo (presentaciones) por marca + producto.
  * Solo usa datos públicos: no incluye costos ni precios.
  */
+function urlAbsoluta(src) {
+  return src?.startsWith("/")
+    ? new URL(src, "https://cotizado-comdtup.netlify.app").href
+    : src || "";
+}
+
 export function agruparPorProducto(filas = []) {
   const grupos = new Map();
   for (const p of filas) {
@@ -116,9 +122,8 @@ export function agruparPorProducto(filas = []) {
       empaque: p.unitDescription ? p.description || "" : "",
       sku: p.sku || "",
       codigoBarras: p.code && p.code !== "-" ? p.code : "",
-      imagen: p.image?.startsWith("/")
-        ? new URL(p.image, "https://cotizado-comdtup.netlify.app").href
-        : p.image || "",
+      imagen: urlAbsoluta(p.image),
+      imagenSecundaria: urlAbsoluta(p.imagenSecundaria),
       link: (p.link || "").replace("comercializadoradtpu", "comercializadoradtup"),
     });
   }
