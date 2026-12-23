@@ -2618,7 +2618,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-universal-negro-piano-15ml",
+    image: "/assets/retokcar/catalogo/retokcar-universal-negro-piano-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-universal-negro-piano-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-universal-negro-piano-15ml.png",
   },
   {
@@ -2827,7 +2828,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-dodge-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-dodge-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-dodge-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-dodge-plata-15ml.png",
   },
   // Dúos: dos retocadores del mismo color (base y perla) que se venden
