@@ -2667,7 +2667,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-rojo-15ml.png",
   },
   {
@@ -2983,7 +2984,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gab-montero-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gab-montero-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gab-montero-15ml.png",
   },
   {
@@ -2998,7 +3000,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gbw-typhoon-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gbw-typhoon-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gbw-typhoon-15ml.png",
   },
   {
@@ -3013,7 +3016,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-chevrolet-gxk-truffle-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-chevrolet-gxk-truffle-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-chevrolet-gxk-truffle-15ml.png",
   },
   {
