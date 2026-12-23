@@ -3116,7 +3116,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-mg-rsj-flaming-red-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mg-rsj-flaming-red-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-mg-rsj-flaming-red-15ml.png",
   },
   {
     id: "retokcar-nissan-cbf-cafe-pecano-15ml",
