@@ -2392,7 +2392,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-blanco-15ml",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-blanco-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-blanco-15ml.png",
   },
   {
@@ -2790,7 +2791,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-jeep-blanco-15ml",
+    image: "/assets/retokcar/catalogo/retokcar-jeep-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-jeep-blanco-15ml-secundaria.webp",
     // La foto sale un poco más angosta que la de los demás
     // retoques; con esto el kit lo dibuja de la misma altura.
     kitVolumenMl: 14.5,
