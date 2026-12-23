@@ -2626,7 +2626,7 @@ const productCatalog = [
   {
     id: "retokcar-volkswagen-plata-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR VOLKSWAGEN PLATINUM GREY (GRIS)",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN PLATINUM GREY (GRIS OSCURO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO LD7X · REF. VS7",
     busqueda: "ESMALTE RETOCADOR VOLKSWAGEN PLATA · GRIS PLATINUM GRAY LD7X",
