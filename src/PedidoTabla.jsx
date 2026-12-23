@@ -2135,7 +2135,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-plata-15ml.png",
   },
   {
@@ -2150,7 +2151,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-rojo-15ml.png",
   },
   {
@@ -2165,7 +2167,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-blanco-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-blanco-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-blanco-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-blanco-15ml.png",
   },
   {
@@ -2180,7 +2183,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-azul-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-azul-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-azul-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-azul-15ml.png",
   },
   {
@@ -2195,7 +2199,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-honda-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-honda-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-honda-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-honda-gris-oxford-15ml.png",
   },
   {
