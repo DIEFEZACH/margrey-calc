@@ -2422,7 +2422,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mg-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mg-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mg-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mg-gris-oxford-15ml.png",
   },
   {
