@@ -2327,7 +2327,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-plata-15ml.png",
   },
   {
@@ -2343,7 +2344,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-gris-oxford-15ml.png",
   },
   {
@@ -2358,7 +2360,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-rojo-15ml.png",
   },
   {
@@ -2373,7 +2376,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-hyundai-magnetic-force-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-hyundai-magnetic-force-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-hyundai-magnetic-force-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-hyundai-magnetic-force-15ml.png",
   },
   {
