@@ -2516,7 +2516,8 @@ const productCatalog = [
     // Este color sale más caro que los demás retocadores.
     mostrador: 449.00,
     digital: 449.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-gris-oxford-15ml.png",
   },
   {
@@ -2531,7 +2532,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-gris-nardo-polymetal-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-gris-nardo-polymetal-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-gris-nardo-polymetal-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-gris-nardo-polymetal-15ml.png",
   },
   {
@@ -2548,7 +2550,8 @@ const productCatalog = [
     mayoreo: 208.00,
     mostrador: 549.00,
     digital: 549.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-rojo-15ml.png",
   },
   {
@@ -2564,7 +2567,8 @@ const productCatalog = [
     mayoreo: 208.00,
     mostrador: 549.00,
     digital: 549.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-mazda-rojo-brillante-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-mazda-rojo-brillante-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-mazda-rojo-brillante-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-mazda-rojo-brillante-15ml.png",
   },
   {
