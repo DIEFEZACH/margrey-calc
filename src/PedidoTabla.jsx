@@ -2561,11 +2561,11 @@ const productCatalog = [
   {
     id: "retokcar-mazda-rojo-brillante-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR MAZDA ROJO BRILLANTE PRL (ROJO)",
+    product: "ESMALTE RETOCADOR MAZDA SOUL RED METALLIC (ROJO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO 41V · REF. VS4",
-    busqueda: "ESMALTE RETOCADOR MAZDA ROJO BRILLANTE",
-    // Mismos precios que el Mazda Red Soul Crystal (46V): $499.
+    busqueda: "ESMALTE RETOCADOR MAZDA ROJO BRILLANTE PRL",
+    // Mismos precios que el Mazda Red Soul Crystal (46V): $549.
     price: 104.00,
     unitPrice: 104.00,
     mayoreo: 208.00,
