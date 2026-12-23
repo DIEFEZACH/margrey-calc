@@ -2585,7 +2585,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-negro-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-negro-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-negro-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-negro-15ml.png",
   },
   {
@@ -2615,7 +2616,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-plata-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-plata-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-plata-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-plata-15ml.png",
   },
   {
@@ -2630,7 +2632,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-gris-oxford-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-gris-oxford-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-gris-oxford-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-gris-oxford-15ml.png",
   },
   {
@@ -2660,7 +2663,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-volkswagen-azul-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-azul-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-azul-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-volkswagen-azul-15ml.png",
   },
   {
@@ -3354,7 +3358,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-orix-white-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-orix-white-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-l0k1-orix-white-15ml.png",
   },
   {
     id: "retokcar-volkswagen-la7a-ascotgrau-15ml",
@@ -3368,7 +3374,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-la7a-ascotgrau-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-la7a-ascotgrau-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-la7a-ascotgrau-15ml.png",
   },
   {
     id: "retokcar-volkswagen-lb7s-pyrit-silver-15ml",
@@ -3382,7 +3390,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lb7s-pyrit-silver-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lb7s-pyrit-silver-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lb7s-pyrit-silver-15ml.png",
   },
   {
     id: "retokcar-volkswagen-lc3j-kings-red-15ml",
@@ -3396,7 +3406,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lc3j-kings-red-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lc3j-kings-red-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lc3j-kings-red-15ml.png",
   },
   {
     id: "retokcar-volkswagen-lc9a-pure-white-15ml",
@@ -3410,7 +3422,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9a-pure-white-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9a-pure-white-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lc9a-pure-white-15ml.png",
   },
   {
     id: "retokcar-volkswagen-lc9x-deep-black-pearl-15ml",
@@ -3424,7 +3438,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9x-deep-black-pearl-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-lc9x-deep-black-pearl-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-lc9x-deep-black-pearl-15ml.png",
   },
   {
     id: "retokcar-volkswagen-ld5c-cornflower-blue-15ml",
@@ -3438,7 +3454,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-ld5c-cornflower-blue-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-ld5c-cornflower-blue-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-ld5c-cornflower-blue-15ml.png",
   },
   {
     id: "retokcar-volkswagen-li6s-avocado-green-15ml",
@@ -3452,7 +3470,9 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "",
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-li6s-avocado-green-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-li6s-avocado-green-15ml-secundaria.webp",
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-li6s-avocado-green-15ml.png",
   },
   // SORELLA · Cremas para peinar.
   {
