@@ -2578,7 +2578,7 @@ const productCatalog = [
   {
     id: "retokcar-audi-gris-nardo-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR AUDI GRIS LOTUS (GRIS OSCURO)",
+    product: "ESMALTE RETOCADOR AUDI GRIS NARDO (GRIS OSCURO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO 2Z2Z · REF. VS4 · EDICIÓN 2025",
     busqueda: "AUDI GRIS LOTUS 2Z2Z VS4 AUDI GRIS NARDO",
