@@ -3457,7 +3457,7 @@ const productCatalog = [
   {
     id: "retokcar-volkswagen-lc9x-deep-black-pearl-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR VOLKSWAGEN DEEP BLACK PEARL LC9X (NEGRO)",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN BLACK PEARL LC9X (NEGRO)",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL · CÓDIGO LC9X",
     busqueda: "ESMALTE RETOCADOR VOLKSWAGEN NEGRO LC9X DEEP BLACK PEARL",
