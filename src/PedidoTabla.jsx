@@ -2407,7 +2407,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-bmw-gris-nardo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-bmw-gris-nardo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-bmw-gris-nardo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-bmw-gris-nardo-15ml.png",
   },
   {
@@ -2609,7 +2610,7 @@ const productCatalog = [
     product: "ESMALTE RETOCADOR UNIVERSAL NEGRO PIANO",
     category: "RetoKcar",
     description: "FRASCO 15 ML CON PINCEL",
-    busqueda: "ESMALTE RETOCADOR NEGRO PIANO UNIVERSAL",
+    busqueda: "ESMALTE RETOCADOR NEGRO PIANO UNIVERSAL 702501205",
     price: 52.00,
     unitPrice: 52.00,
     mayoreo: 104.00,
@@ -2773,7 +2774,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-tesla-steel-grey-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-tesla-steel-grey-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-tesla-steel-grey-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-tesla-steel-grey-15ml.png",
   },
   {
@@ -2806,7 +2808,8 @@ const productCatalog = [
     mayoreo: 104.00,
     mostrador: 349.00,
     digital: 349.00,
-    image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/retokcar/retokcar-suzuki-rojo-15ml-mockup",
+    image: "/assets/retokcar/catalogo/retokcar-suzuki-rojo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-suzuki-rojo-15ml-secundaria.webp",
     kitImage: "/assets/retokcar/productos/retokcar-suzuki-rojo-15ml.png",
   },
   {
