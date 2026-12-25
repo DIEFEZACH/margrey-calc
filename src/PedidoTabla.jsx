@@ -7932,8 +7932,21 @@ function VistaCotizador({
     ivaCero: ivaML === "auto" ? undefined : ivaML === "0",
     comisionPct: comisionRealNumML,
   };
-  const extrasML =
-    microfibras * PRECIO_MICRO + esponjas * PRECIO_ESPONJA;
+  /*
+   * Adicionales del kit (contadores del carrito), una sola vez y
+   * sin descuento: los mismos cinco que suma el total del carrito.
+   * Antes solo entraban microfibra y esponja, y el neto objetivo
+   * quedaba corto por la microfibra grande, la cubeta y el atomizador.
+   */
+  const extrasML = Number(
+    (
+      microfibras * PRECIO_MICRO +
+      esponjas * PRECIO_ESPONJA +
+      microfibrasGrandes * PRECIO_MICRO_GRANDE +
+      cubetas * PRECIO_CUBETA +
+      atomizadores * PRECIO_ATOMIZADOR
+    ).toFixed(2)
+  );
 
   /*
    * Zach se publica a su precio Digital. Si el carrito solo trae
