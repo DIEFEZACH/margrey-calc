@@ -13,6 +13,7 @@ const CLOUDINARY_ZACH =
 
 // Copias WebP de las fotos de ficha, alojadas junto al cotizador.
 const ZACH_FOTOS_LOCALES = new Set([
+  "zach-oxido-cerio-300g",
   "zach-anticongelante-concentrado-4l",
   "zach-apc-orange-neutro-20l",
   "zach-aroma-finalizador-aqua-20l",
@@ -158,6 +159,7 @@ export const ZACH_IDS_CON_IMAGEN = new Set([
   "zach-prelavador-desmanchador-ph12-4l",
   "zach-prelavador-neutro-1l",
   "zach-prelavador-neutro-4l",
+  "zach-oxido-cerio-300g",
   "zach-pulimento-suave-300g",
   "zach-repelente-mosquitos-130ml",
   "zach-rompe-grasas-1l",
