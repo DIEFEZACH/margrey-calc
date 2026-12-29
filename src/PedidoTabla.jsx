@@ -469,8 +469,8 @@ const productCatalog = [
   { id: "zach-gel-azul-abrillantador-llantas-300g", brand: "Zach Automotriz", product: "GEL AZUL ABRILLANTADOR DE LLANTAS", category: "Zach Automotriz", description: "TARRO 300 GR · LLANTAS, HULES Y MOLDURAS EXTERIORES", price: 36.00, unitPrice: 36.00, distribuidor: 47.00, mayoreo: 60.00, mostrador: 57.60, digital: 72.00, image: "" },
   { id: "zach-crema-silicon-300g", brand: "Zach Automotriz", product: "CREMA DE SILICÓN", category: "Zach Automotriz", description: "TARRO 300 GR · HULES, PLÁSTICO, VINIL, PIEL Y MADERA", price: 31.50, unitPrice: 31.50, distribuidor: 41.00, mayoreo: 52.00, mostrador: 50.40, digital: 63.00, image: "" },
   { id: "zach-pulimento-suave-300g", brand: "Zach Automotriz", product: "PULIMENTO SUAVE", category: "Zach Automotriz", description: "TARRO 300 GR · PARA PINTURA AUTOMOTRIZ", price: 32.50, unitPrice: 32.50, distribuidor: 42.00, mayoreo: 54.00, mostrador: 52.00, digital: 65.00, image: "" },
-  // Óxido de Cerio (Diego, 2026-12-27: "Agregalo a $129"). Sin costo todavía: Costo, Distribuidor y Mayoreo iguales al Digital.
-  { id: "zach-oxido-cerio-300g", brand: "Zach Automotriz", product: "ÓXIDO DE CERIO", category: "Zach Automotriz", description: "TARRO 300 GR · PULIMENTO PROFESIONAL PARA VIDRIO", busqueda: "oxido de cerio pulimento vidrio cristal parabrisas ZEA-ODC-300G", price: 129.00, unitPrice: 129.00, distribuidor: 129.00, mayoreo: 129.00, mostrador: 103.20, digital: 129.00, image: "" },
+  // Óxido de Cerio (Diego, 2026-12-27: "Agregalo a $129"). Costo $34 (Diego, 2026-12-29); Distribuidor = costo × 1.30, Mayoreo = punto medio.
+  { id: "zach-oxido-cerio-300g", brand: "Zach Automotriz", product: "ÓXIDO DE CERIO", category: "Zach Automotriz", description: "TARRO 300 GR · PULIMENTO PROFESIONAL PARA VIDRIO", busqueda: "oxido de cerio pulimento vidrio cristal parabrisas ZEA-ODC-300G", price: 34.00, unitPrice: 34.00, distribuidor: 44.00, mayoreo: 87.00, mostrador: 103.20, digital: 129.00, image: "" },
   { id: "zach-anticongelante-concentrado-4l", brand: "Zach Automotriz", product: "ANTICONGELANTE REFRIGERANTE AUTOMOTRIZ CONCENTRADO", category: "Zach Automotriz", description: "4 LT · DILUCIÓN 1:1", price: 118.50, unitPrice: 118.50, distribuidor: 154.00, mayoreo: 196.00, mostrador: 189.60, digital: 237.00, image: "" },
   { id: "zach-gel-desmanchador-textiles-500ml", brand: "Zach Automotriz", product: "GEL DESMANCHADOR DE TEXTILES", category: "Zach Automotriz", description: "500 ML", price: 31.50, unitPrice: 31.50, distribuidor: 41.00, mayoreo: 52.00, mostrador: 50.40, digital: 63.00, image: "" },
   { id: "zach-gel-negro-llantas-500ml", brand: "Zach Automotriz", product: "GEL NEGRO PARA LLANTAS", category: "Zach Automotriz", description: "500 ML", price: 39.50, unitPrice: 39.50, distribuidor: 51.00, mayoreo: 65.00, mostrador: 63.20, digital: 79.00, image: "" },
@@ -4051,17 +4051,18 @@ const productCatalog = [
     kitImage: "/assets/magnificos/productos/magnificos-cero-olor-lavanda-3-78l.png",
   },
 
-  // Atrapa Líquidos. Costo y Mayoreo pendientes de Diego: mientras
-  // tanto van iguales al precio público.
+  // Atrapa Líquidos. Costo $71 (Diego, 2026-12-29); Distribuidor = costo × 1.30,
+  // Mayoreo = punto medio entre Distribuidor y Digital.
   {
     id: "magnificos-atrapa-liquidos-330g",
     brand: "Magníficos de la Limpieza",
     product: "ATRAPA LÍQUIDOS POLVO ABSORBENTE",
     category: "Magníficos de la Limpieza",
     description: "BOTE 330 GR",
-    price: 299.00,
-    unitPrice: 299.00,
-    mayoreo: 299.00,
+    price: 71.00,
+    unitPrice: 71.00,
+    distribuidor: 92.00,
+    mayoreo: 196.00,
     mostrador: 299.00,
     digital: 299.00,
     image: "https://res.cloudinary.com/dl2s0vpwb/image/upload/f_auto,q_auto,w_400/magnificos/magnificos-atrapa-liquidos-330g",
