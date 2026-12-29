@@ -3811,7 +3811,9 @@ const productCatalog = [
     mayoreo: 185.00,
     mostrador: 298.00,
     digital: 298.00,
-    image: "",
+    // Foto de Diego (2026-12-29, "Publica").
+    image: "/assets/magnificos/catalogo/magnificos-vinagre-limpieza-pasta-400g.webp",
+    kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-pasta-400g.png",
   },
   {
     id: "magnificos-quita-olores-menta-500ml",
