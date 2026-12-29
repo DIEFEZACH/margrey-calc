@@ -3709,7 +3709,7 @@ const productCatalog = [
     kitVolumenMl: 3100,
     kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-3-78l.png",
   },
-  // Lista PRECIO PLATAFORMA DIC 2026 (proveedor): sin foto todavía.
+  // Lista PRECIO PLATAFORMA DIC 2026 (proveedor).
   {
     id: "magnificos-vinagre-limpieza-8-1l",
     brand: "Magníficos de la Limpieza",
@@ -3722,7 +3722,9 @@ const productCatalog = [
     mayoreo: 60.00,
     mostrador: 99.00,
     digital: 99.00,
-    image: "",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/magnificos/catalogo/magnificos-vinagre-limpieza-8-1l.webp",
+    kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-8-1l.png",
   },
   {
     id: "magnificos-vinagre-limpieza-8-20l",
@@ -3736,7 +3738,9 @@ const productCatalog = [
     mayoreo: 488.00,
     mostrador: 799.00,
     digital: 799.00,
-    image: "https://res.cloudinary.com/diefezach/image/upload/v1759293845/Margrey_2025_hlhntt.jpg",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/magnificos/catalogo/magnificos-vinagre-limpieza-8-20l.webp",
+    kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-8-20l.png",
   },
   {
     id: "magnificos-vinagre-limpieza-30-gel-1l",
