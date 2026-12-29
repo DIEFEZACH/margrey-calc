@@ -2000,6 +2000,8 @@ const productCatalog = [
   },
   {
     id: "vs-shampoo-extractos-5l",
+    // Diego (2026-12-29): no se venden en línea; oculto del cotizador.
+    oculto: true,
     sku: "VS-SHAMPOO-EXTRACTOS-5L",
     brand: "Verde Santo",
     product: "SHAMPOO EXTRACTOS VARIOS",
@@ -2058,6 +2060,8 @@ const productCatalog = [
   },
   {
     id: "vs-gel-reductivo-250g",
+    // Diego (2026-12-29): no se venden en línea; oculto del cotizador.
+    oculto: true,
     sku: "VS-GEL-REDUCTIVO-250",
     brand: "Verde Santo",
     product: "GEL REDUCTIVO",
@@ -2076,6 +2080,8 @@ const productCatalog = [
   },
   {
     id: "vs-shampoo-vinagre-500ml",
+    // Diego (2026-12-29): no se venden en línea; oculto del cotizador.
+    oculto: true,
     sku: "VS-SHAMPOO-VINAGRE-500",
     brand: "Verde Santo",
     product: "SHAMPOO DE VINAGRE",
@@ -4708,7 +4714,11 @@ const CATEGORIA_ML_POR_PRODUCTO = productCatalog.reduce((acc, p) => {
   return acc;
 }, {});
 
-const products = productCatalog.map((catalogProduct) => {
+// oculto: true saca el producto de todo el cotizador sin borrar sus datos,
+// para poder regresarlo cambiando solo esa línea.
+const products = productCatalog
+  .filter((catalogProduct) => !catalogProduct.oculto)
+  .map((catalogProduct) => {
   const product = {
     ...catalogProduct,
     ...imagenesZach(catalogProduct),

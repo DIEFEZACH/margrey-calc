@@ -21,7 +21,7 @@ try {
   const literal = fuente.slice(inicio + "const productCatalog = ".length, fin + 2);
   const catalogo = new Function(`return ${literal};`)();
   const filas = catalogo
-    .filter((p) => p.price || p.unitPrice)
+    .filter((p) => !p.oculto && (p.price || p.unitPrice))
     .map((p) => ({ ...p, ...imagenesZach(p) }));
 
   const datos = JSON.parse(
