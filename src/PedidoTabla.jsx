@@ -2046,13 +2046,15 @@ const productCatalog = [
     description: "250 GR",
     presentation: "250 GR",
     variant: "250 GR",
-    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor. Sin foto todavía.
+    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor.
     price: 39.90,
     unitPrice: 39.90,
     mayoreo: 39.90,
     mostrador: 90.00,
     digital: 90.00,
-    image: "",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/verde-santo/catalogo/vs-pomada-manzana-250g.webp",
+    kitImage: "/assets/verde-santo/productos/vs-pomada-manzana-250g.png",
   },
   {
     id: "vs-gel-reductivo-250g",
