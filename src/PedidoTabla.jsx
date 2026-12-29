@@ -45,7 +45,42 @@ function fotosDeProducto(p = {}) {
   return [
     p.image && { src: p.image, etiqueta: "Portada" },
     p.imagenSecundaria && { src: p.imagenSecundaria, etiqueta: "Secundaria" },
+    ...(p.fotosExtra || []),
+    p.caja?.image && { src: p.caja.image, etiqueta: `Caja ${p.caja.piezas} pzs` },
   ].filter(Boolean);
+}
+
+/*
+ * Productos de precio por pieza que también se venden en caja
+ * (campo `caja`: piezas, foto y PNG del kit). Regresa el producto
+ * como caja: precios × piezas en cada nivel, su foto y su descripción.
+ */
+function presentacionCaja(p = {}) {
+  const c = p.caja;
+  if (!c) return p;
+  const n = Number(c.piezas || 1);
+  const por = (v) => (v == null ? v : Number((Number(v) * n).toFixed(2)));
+  return {
+    ...p,
+    price: por(p.price),
+    unitPrice: por(p.unitPrice),
+    distribuidor: por(p.distribuidor),
+    mayoreo: por(p.mayoreo),
+    mostrador: por(p.mostrador),
+    digital: por(p.digital),
+    description: `CAJA ${n} PIEZAS · ${p.description || ""}`,
+    image: c.image || p.image,
+    kitImage: c.kitImage || p.kitImage,
+    kitVolumenMl: c.kitVolumenMl || p.kitVolumenMl,
+    imagenSecundaria: undefined,
+    fotosExtra: undefined,
+    caja: undefined,
+  };
+}
+
+/* Con Caja elegida, el producto se muestra con la foto de la caja. */
+function productoSegunModo(p, mode) {
+  return mode === "pack" && p?.caja ? { ...p, image: p.caja.image || p.image } : p;
 }
 
 /*
@@ -470,7 +505,12 @@ const productCatalog = [
   { id: "zach-crema-silicon-300g", brand: "Zach Automotriz", product: "CREMA DE SILICÓN", category: "Zach Automotriz", description: "TARRO 300 GR · HULES, PLÁSTICO, VINIL, PIEL Y MADERA", price: 31.50, unitPrice: 31.50, distribuidor: 41.00, mayoreo: 52.00, mostrador: 50.40, digital: 63.00, image: "" },
   { id: "zach-pulimento-suave-300g", brand: "Zach Automotriz", product: "PULIMENTO SUAVE", category: "Zach Automotriz", description: "TARRO 300 GR · PARA PINTURA AUTOMOTRIZ", price: 32.50, unitPrice: 32.50, distribuidor: 42.00, mayoreo: 54.00, mostrador: 52.00, digital: 65.00, image: "" },
   // Óxido de Cerio (Diego, 2026-12-27: "Agregalo a $129"). Costo $34 (Diego, 2026-12-29); Distribuidor = costo × 1.30, Mayoreo = punto medio.
-  { id: "zach-oxido-cerio-300g", brand: "Zach Automotriz", product: "ÓXIDO DE CERIO", category: "Zach Automotriz", description: "TARRO 300 GR · PULIMENTO PROFESIONAL PARA VIDRIO", busqueda: "oxido de cerio pulimento vidrio cristal parabrisas ZEA-ODC-300G", price: 34.00, unitPrice: 34.00, distribuidor: 44.00, mayoreo: 87.00, mostrador: 103.20, digital: 129.00, image: "" },
+  { id: "zach-oxido-cerio-300g", brand: "Zach Automotriz", product: "ÓXIDO DE CERIO", category: "Zach Automotriz", description: "TARRO 300 GR · PULIMENTO PROFESIONAL PARA VIDRIO", busqueda: "oxido de cerio pulimento vidrio cristal parabrisas ZEA-ODC-300G", price: 34.00, unitPrice: 34.00, distribuidor: 44.00, mayoreo: 87.00, mostrador: 103.20, digital: 129.00, image: "",
+    // Fotos afinadas de Diego (2026-12-29): reverso de la etiqueta y caja de 6 emplayada.
+    imagenSecundaria: "/assets/zach/catalogo/zach-oxido-cerio-300g-reverso.webp",
+    fotosExtra: [{ src: "/assets/zach/catalogo/zach-oxido-cerio-300g-reverso-2.webp", etiqueta: "Reverso" }],
+    // Opción Caja (Diego, 2026-12-29). 6 piezas según la foto; precio = 6 × pieza en cada nivel hasta que Diego dé uno.
+    caja: { piezas: 6, image: "/assets/zach/catalogo/zach-oxido-cerio-300g-caja.webp", kitImage: "/assets/zach/productos/zach-oxido-cerio-300g-caja.png", kitVolumenMl: 2100 } },
   { id: "zach-anticongelante-concentrado-4l", brand: "Zach Automotriz", product: "ANTICONGELANTE REFRIGERANTE AUTOMOTRIZ CONCENTRADO", category: "Zach Automotriz", description: "4 LT · DILUCIÓN 1:1", price: 118.50, unitPrice: 118.50, distribuidor: 154.00, mayoreo: 196.00, mostrador: 189.60, digital: 237.00, image: "" },
   { id: "zach-gel-desmanchador-textiles-500ml", brand: "Zach Automotriz", product: "GEL DESMANCHADOR DE TEXTILES", category: "Zach Automotriz", description: "500 ML", price: 31.50, unitPrice: 31.50, distribuidor: 41.00, mayoreo: 52.00, mostrador: 50.40, digital: 63.00, image: "" },
   { id: "zach-gel-negro-llantas-500ml", brand: "Zach Automotriz", product: "GEL NEGRO PARA LLANTAS", category: "Zach Automotriz", description: "500 ML", price: 39.50, unitPrice: 39.50, distribuidor: 51.00, mayoreo: 65.00, mostrador: 63.20, digital: 79.00, image: "" },
@@ -5992,7 +6032,12 @@ export default function PedidoTabla() {
    * Arma una línea del carrito. La usan el botón Agregar
    * y el combo aleatorio, para que ambas guarden los mismos datos.
    */
-  function crearLineaCarrito(item, mode, qty) {
+  function crearLineaCarrito(itemBase, mode, qty) {
+    const item =
+      mode === "pack" && itemBase.caja
+        ? presentacionCaja(itemBase)
+        : itemBase;
+
     const costoBase =
       mode === "unit"
         ? item.unitPrice
@@ -6007,7 +6052,7 @@ export default function PedidoTabla() {
     if (!unitPrice) return null;
 
     return {
-      key: makeLineKey(item, mode),
+      key: makeLineKey(itemBase, mode),
       id: item.id || "",
 
       /*
@@ -11278,6 +11323,8 @@ function VistaPublicacionesML({
  * Los usan la tabla de escritorio y las vistas de celular.
  */
 function calcularPreciosProducto(p, tipoPrecio) {
+  if (p.caja) return calcularPreciosConCaja(p, tipoPrecio);
+
   const unitOnly = isUnitOnly(p);
   const litros = getLitros(p);
   const brand = getBrand(p);
@@ -11335,6 +11382,25 @@ function calcularPreciosProducto(p, tipoPrecio) {
   };
 }
 
+/* Pieza y Caja de un producto con campo `caja` (precio directo por pieza). */
+function calcularPreciosConCaja(p, tipoPrecio) {
+  const unitPrice = precioPublico(p.unitPrice ?? p.price, p, tipoPrecio) || undefined;
+  const caja = presentacionCaja(p);
+  const packPrice = precioPublico(caja.price, caja, tipoPrecio) || undefined;
+
+  return {
+    unitOnly: false,
+    brand: getBrand(p),
+    unitPrice,
+    packPrice,
+    pricePerLtInfo: undefined,
+    hasUnit: !!unitPrice,
+    hasPack: !!packPrice,
+    esPrecioDirecto: false,
+    etiquetaPack: `Caja ${p.caja.piezas} pzs`,
+  };
+}
+
 function BotonVerFicha({ p }) {
   const verFicha = useContext(VerFichaContext);
   return (
@@ -11361,11 +11427,14 @@ function FilaProducto({ p, onAdd, tipoPrecio, seleccion }) {
     hasUnit,
     hasPack,
     esPrecioDirecto,
+    etiquetaPack,
   } = calcularPreciosProducto(p, tipoPrecio);
 
   const [mode, setMode] = useState(
     unitOnly ? "pack" : "unit"
   );
+
+  const fotoFila = productoSegunModo(p, mode).image;
 
   const [qty, setQty] = useState(1);
 
@@ -11408,10 +11477,10 @@ function FilaProducto({ p, onAdd, tipoPrecio, seleccion }) {
             nombre={p.product}
           />
 
-          {p.image ? (
+          {fotoFila ? (
             <span className="relative shrink-0">
               <img
-                src={p.image}
+                src={fotoFila}
                 alt={p.product}
                 className="w-12 h-12 object-cover rounded"
               />
@@ -11508,7 +11577,7 @@ function FilaProducto({ p, onAdd, tipoPrecio, seleccion }) {
             </div>
 
             <div className="text-xs text-gray-500 mt-1">
-              Caja/Paquete
+              {etiquetaPack || "Caja/Paquete"}
             </div>
 
             <div className="font-medium">
@@ -11543,9 +11612,10 @@ function FilaProducto({ p, onAdd, tipoPrecio, seleccion }) {
               value="pack"
               disabled={!hasPack}
             >
-              {unitOnly
-                ? "Envase completo"
-                : "Caja/Paquete"}{" "}
+              {etiquetaPack ||
+                (unitOnly
+                  ? "Envase completo"
+                  : "Caja/Paquete")}{" "}
               {hasPack
                 ? `(${peso(packPrice)})`
                 : "(—)"}
@@ -11800,6 +11870,7 @@ function getPrecioModo(precios, mode) {
  */
 function getEtiquetaModo(precios, mode, tipoPrecio) {
   if (mode === "unit") return "Pieza/Litro";
+  if (precios.etiquetaPack) return precios.etiquetaPack;
   if (precios.esPrecioDirecto) return getTipoPrecioLabel(tipoPrecio);
   return precios.unitOnly ? "Envase completo" : "Caja/Paquete";
 }
@@ -12033,7 +12104,7 @@ function TarjetaProductoMovil({ p, onAdd, tipoPrecio, seleccion }) {
       }`}
     >
       <div className="flex gap-3">
-        <FotoProductoMovil p={p} className="w-16 h-16" />
+        <FotoProductoMovil p={productoSegunModo(p, mode)} className="w-16 h-16" />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-2">
@@ -12241,7 +12312,7 @@ function HojaProductoMovil({ p, onAdd, tipoPrecio, onCerrar, seleccion }) {
         className="w-full bg-white rounded-t-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-4 max-h-[85dvh] overflow-y-auto overscroll-contain"
       >
         <div className="flex gap-3">
-          <FotoProductoMovil p={p} className="w-20 h-20" />
+          <FotoProductoMovil p={productoSegunModo(p, mode)} className="w-20 h-20" />
 
           <div className="min-w-0 flex-1">
             <div className="font-semibold leading-tight">{p.product}</div>
@@ -12338,7 +12409,7 @@ function CeldaProductoMovil({
       }`}
     >
       <div className="relative">
-        <FotoProductoMovil p={p} className="w-full aspect-square" />
+        <FotoProductoMovil p={productoSegunModo(p, mode)} className="w-full aspect-square" />
 
         <span className="absolute top-1 left-1 rounded-md bg-white/90 p-0.5 grid place-content-center">
           <CasillaSeleccion
