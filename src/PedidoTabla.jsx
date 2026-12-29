@@ -511,6 +511,12 @@ const productCatalog = [
     fotosExtra: [{ src: "/assets/zach/catalogo/zach-oxido-cerio-300g-reverso-2.webp", etiqueta: "Reverso" }],
     // Opción Caja (Diego, 2026-12-29). 6 piezas según la foto; precio = 6 × pieza en cada nivel hasta que Diego dé uno.
     caja: { piezas: 6, image: "/assets/zach/catalogo/zach-oxido-cerio-300g-caja.webp", kitImage: "/assets/zach/productos/zach-oxido-cerio-300g-caja.png", kitVolumenMl: 2100 } },
+  // Pasta Quitagotas (Diego, 2026-12-29: "Publica este nuevo, $30 mi costo"; Digital "$98"). Distribuidor = costo × 1.30, Mayoreo = punto medio.
+  { id: "zach-pasta-quitagotas-400g", brand: "Zach Automotriz", product: "PASTA QUITAGOTAS", category: "Zach Automotriz", description: "TARRO 400 GR · REMUEVE MARCAS DE AGUA Y DEPÓSITOS MINERALES EN CRISTALES", busqueda: "pasta quitagotas quita gotas sarro marcas de agua cristal parabrisas ZCHE-PQG-400G", price: 30.00, unitPrice: 30.00, distribuidor: 39.00, mayoreo: 69.00, mostrador: 78.40, digital: 98.00, image: "",
+    imagenSecundaria: "/assets/zach/catalogo/zach-pasta-quitagotas-400g-reverso.webp",
+    fotosExtra: [{ src: "/assets/zach/catalogo/zach-pasta-quitagotas-400g-reverso-2.webp", etiqueta: "Reverso" }],
+    // Opción Caja de 6 emplayada (Diego, 2026-12-29: "el similar para la quita gotas"); precio = 6 × pieza en cada nivel.
+    caja: { piezas: 6, image: "/assets/zach/catalogo/zach-pasta-quitagotas-400g-caja.webp", kitImage: "/assets/zach/productos/zach-pasta-quitagotas-400g-caja.png", kitVolumenMl: 2100 } },
   { id: "zach-anticongelante-concentrado-4l", brand: "Zach Automotriz", product: "ANTICONGELANTE REFRIGERANTE AUTOMOTRIZ CONCENTRADO", category: "Zach Automotriz", description: "4 LT · DILUCIÓN 1:1", price: 118.50, unitPrice: 118.50, distribuidor: 154.00, mayoreo: 196.00, mostrador: 189.60, digital: 237.00, image: "" },
   { id: "zach-gel-desmanchador-textiles-500ml", brand: "Zach Automotriz", product: "GEL DESMANCHADOR DE TEXTILES", category: "Zach Automotriz", description: "500 ML", price: 31.50, unitPrice: 31.50, distribuidor: 41.00, mayoreo: 52.00, mostrador: 50.40, digital: 63.00, image: "" },
   { id: "zach-gel-negro-llantas-500ml", brand: "Zach Automotriz", product: "GEL NEGRO PARA LLANTAS", category: "Zach Automotriz", description: "500 ML", price: 39.50, unitPrice: 39.50, distribuidor: 51.00, mayoreo: 65.00, mostrador: 63.20, digital: 79.00, image: "" },
