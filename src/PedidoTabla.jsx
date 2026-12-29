@@ -3750,7 +3750,9 @@ const productCatalog = [
     mayoreo: 120.00,
     mostrador: 199.00,
     digital: 199.00,
-    image: "",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/magnificos/catalogo/magnificos-vinagre-limpieza-30-gel-1l.webp",
+    kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-30-gel-1l.png",
   },
   {
     id: "magnificos-vinagre-limpieza-30-gel-4l",
@@ -3764,7 +3766,9 @@ const productCatalog = [
     mayoreo: 314.00,
     mostrador: 499.00,
     digital: 499.00,
-    image: "",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/magnificos/catalogo/magnificos-vinagre-limpieza-30-gel-4l.webp",
+    kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-30-gel-4l.png",
   },
   {
     id: "magnificos-vinagre-limpieza-30-gel-20l",
