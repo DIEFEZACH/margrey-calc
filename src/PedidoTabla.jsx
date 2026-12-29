@@ -1965,13 +1965,15 @@ const productCatalog = [
     description: "500 ML",
     presentation: "500 ML",
     variant: "500 ML",
-    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor. Sin foto todavía.
+    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor.
     price: 132.00,
     unitPrice: 132.00,
     mayoreo: 175.00,
     mostrador: 250.00,
     digital: 250.00,
-    image: "",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/verde-santo/catalogo/vs-plata-coloidal-500ml.webp",
+    kitImage: "/assets/verde-santo/productos/vs-plata-coloidal-500ml.png",
   },
   {
     id: "vs-capsulas-jugo-maguey-60",
@@ -1983,13 +1985,18 @@ const productCatalog = [
     description: "SUPLEMENTO ALIMENTICIO · FRASCO 60 CÁPSULAS",
     presentation: "60 PZA",
     variant: "60 PZA",
-    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor. Sin foto todavía.
+    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor.
     price: 59.00,
     unitPrice: 59.00,
     mayoreo: 99.00,
     mostrador: 199.00,
     digital: 199.00,
-    image: "",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/verde-santo/catalogo/vs-capsulas-jugo-maguey-60.webp",
+    kitImage: "/assets/verde-santo/productos/vs-capsulas-jugo-maguey-60.png",
+    // Mismo frasco que las cápsulas de vinagre y cúrcuma (150): la foto es más ancha,
+    // así que 180 lo deja a la misma altura en el kit.
+    kitVolumenMl: 180,
   },
   {
     id: "vs-shampoo-extractos-5l",
