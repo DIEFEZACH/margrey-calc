@@ -2026,13 +2026,15 @@ const productCatalog = [
     description: "130 GR",
     presentation: "130 GR",
     variant: "130 GR",
-    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor. Sin foto todavía.
+    // Lista Verde Santo DIC26 (Diego, 2026-12-18): costo = Macro, Mayoreo = Distribuidor.
     price: 39.90,
     unitPrice: 39.90,
     mayoreo: 39.90,
     mostrador: 90.00,
     digital: 90.00,
-    image: "",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/verde-santo/catalogo/vs-gel-ajo-negro-130g.webp",
+    kitImage: "/assets/verde-santo/productos/vs-gel-ajo-negro-130g.png",
   },
   {
     id: "vs-pomada-manzana-250g",
