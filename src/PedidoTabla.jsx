@@ -3786,7 +3786,9 @@ const productCatalog = [
     mayoreo: 979.00,
     mostrador: 1399.00,
     digital: 1399.00,
-    image: "https://res.cloudinary.com/diefezach/image/upload/v1759293845/Margrey_2025_hlhntt.jpg",
+    // Foto de Diego (2026-12-29).
+    image: "/assets/magnificos/catalogo/magnificos-vinagre-limpieza-30-gel-20l.webp",
+    kitImage: "/assets/magnificos/productos/magnificos-vinagre-limpieza-30-gel-20l.png",
   },
   {
     id: "magnificos-vinagre-limpieza-pasta-400g",
