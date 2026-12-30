@@ -3559,20 +3559,22 @@ const productCatalog = [
     kitImage: "/assets/retokcar/productos/retokcar-toyota-202-black-onyx-15ml.png",
   },
   {
-    id: "retokcar-volkswagen-l0k1-orix-white-15ml",
+    // Diego, 2026-12-29: el L0K1 es dúo (base blanca y perla).
+    id: "retokcar-volkswagen-l0k1-oryx-white-duo-15ml",
     brand: "RetoKcar",
-    product: "ESMALTE RETOCADOR VOLKSWAGEN ORYX WHITE (BLANCO)",
+    product: "ESMALTE RETOCADOR VOLKSWAGEN ORYX WHITE (BLANCO PERLA, DÚO)",
     category: "RetoKcar",
-    description: "FRASCO 15 ML CON PINCEL · CÓDIGO L0K1",
-    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN BLANCO L0K1 ORYX WHITE ORIX WHITE",
-    price: 52.00,
-    unitPrice: 52.00,
-    mayoreo: 104.00,
-    mostrador: 349.00,
-    digital: 349.00,
-    image: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-orix-white-15ml-portada.webp",
-    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-orix-white-15ml-secundaria.webp",
-    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-l0k1-orix-white-15ml.png",
+    description: "DÚO · 2 FRASCOS DE 15 ML CON PINCEL (BASE Y PERLA) · CÓDIGO L0K1",
+    busqueda: "ESMALTE RETOCADOR VOLKSWAGEN BLANCO PERLA L0K1 ORYX WHITE ORIX WHITE (DÚO)",
+    price: 112.00,
+    unitPrice: 112.00,
+    mayoreo: 204.00,
+    mostrador: 549.00,
+    digital: 549.00,
+    image: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-oryx-white-duo-15ml-portada.webp",
+    imagenSecundaria: "/assets/retokcar/catalogo/retokcar-volkswagen-l0k1-oryx-white-duo-15ml-secundaria.webp",
+    kitVolumenMl: 68.2,
+    kitImage: "/assets/retokcar/productos/retokcar-volkswagen-l0k1-oryx-white-duo-15ml.png",
   },
   {
     id: "retokcar-volkswagen-la7a-ascotgrau-15ml",
@@ -4795,6 +4797,9 @@ const productCatalog = [
   },
   {
     id: "accesorios-esponja-huesito",
+    // Diego, 2026-12-29: los accesorios solo salen en el carrito.
+    soloEnCarrito: true,
+    etiquetaCarrito: "Esponja huesito para lavar",
     brand: "Accesorios",
     product: "ESPONJA HUESITO PARA LAVAR",
     category: "Accesorios",
@@ -7214,8 +7219,9 @@ export default function PedidoTabla() {
   const brands = useMemo(() => {
     const b = new Set();
 
+    // Sin los productos que solo van en el carrito: su marca no tendría nada que listar.
     products.forEach((p) => {
-      if (p.price || p.unitPrice) b.add(getBrand(p));
+      if ((p.price || p.unitPrice) && !p.soloEnCarrito) b.add(getBrand(p));
     });
 
     return ["todas", ...Array.from(b).sort()];
@@ -7225,7 +7231,7 @@ export default function PedidoTabla() {
     const c = new Set();
 
     products.forEach((p) => {
-      if (!(p.price || p.unitPrice)) return;
+      if (!(p.price || p.unitPrice) || p.soloEnCarrito) return;
 
       const itemBrand = getBrand(p);
       const okBrand = brand === "todas" || itemBrand === brand;
@@ -7242,7 +7248,7 @@ export default function PedidoTabla() {
     const u = new Set();
 
     products.forEach((p) => {
-      if (!(p.price || p.unitPrice)) return;
+      if (!(p.price || p.unitPrice) || p.soloEnCarrito) return;
 
       const itemBrand = getBrand(p);
       const okBrand = brand === "todas" || itemBrand === brand;
@@ -7300,7 +7306,7 @@ export default function PedidoTabla() {
 
   /*
    * Productos que no salen en la lista principal del cotizador:
-   * se agregan con su contador en el carrito (guantes de nitrilo).
+   * se agregan con su contador en el carrito (los accesorios).
    */
   const productosSoloCarrito = useMemo(
     () => products.filter((p) => p.soloEnCarrito && (p.price || p.unitPrice)),
