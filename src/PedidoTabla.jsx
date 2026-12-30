@@ -506,6 +506,8 @@ const productCatalog = [
   { id: "zach-pulimento-suave-300g", brand: "Zach Automotriz", product: "PULIMENTO SUAVE", category: "Zach Automotriz", description: "TARRO 300 GR · PARA PINTURA AUTOMOTRIZ", price: 32.12, unitPrice: 32.12, distribuidor: 42.00, mayoreo: 54.00, mostrador: 52.00, digital: 65.00, image: "" },
   // Óxido de Cerio (Diego, 2026-12-27: "Agregalo a $129"). Costo $34 (Diego, 2026-12-29); Distribuidor = costo × 1.30, Mayoreo = punto medio.
   { id: "zach-oxido-cerio-300g", brand: "Zach Automotriz", product: "ÓXIDO DE CERIO", category: "Zach Automotriz", description: "TARRO 300 GR · PULIMENTO PROFESIONAL PARA VIDRIO", busqueda: "oxido de cerio pulimento vidrio cristal parabrisas ZEA-ODC-300G", price: 34.00, unitPrice: 34.00, distribuidor: 44.00, mayoreo: 87.00, mostrador: 103.20, digital: 129.00, image: "",
+    // Conserva su Digital de lista en vez de costo × 3 (Diego, 2026-12-29).
+    respetarPrecioLista: true,
     // Fotos afinadas de Diego (2026-12-29): reverso de la etiqueta y caja de 6 emplayada.
     imagenSecundaria: "/assets/zach/catalogo/zach-oxido-cerio-300g-reverso.webp",
     fotosExtra: [{ src: "/assets/zach/catalogo/zach-oxido-cerio-300g-reverso-2.webp", etiqueta: "Reverso" }],
@@ -5088,6 +5090,25 @@ function esMarcaPrecioFijo(brand = "") {
   );
 }
 
+/*
+ * Nueva estrategia (Diego, 2026-12-29) para Margrey y Zach Automotriz:
+ * - público = costo × 3;
+ * - "Distri tienda física" = el precio de Margrey de antes (costo × 2)
+ *   menos un % editable, 35% por defecto (= costo × 1.30);
+ * - ML: sugiere el precio que deja costo × 1.5 (la meta de antes),
+ *   según clásica o premium y con o sin envío, sin descontar el carrito.
+ */
+const FACTOR_PUBLICO_X3 = 3;
+const FACTOR_BASE_DISTRI_TIENDA = 2;
+const FACTOR_NETO_ML_X3 = 1.5;
+const DISTRI_TIENDA_PCT_DEFAULT = 35;
+const DISTRI_TIENDA_PCT_KEY = "cotizador_distri_tienda_pct";
+
+function usaEstrategiaX3(item = {}) {
+  const b = String(getBrand(item) || "").trim().toLowerCase();
+  return b === "margrey" || b === "zach automotriz";
+}
+
 function precioPublico(
   valor,
   item = {},
@@ -5177,9 +5198,16 @@ function precioPublico(
      * Digital:
      * se toma directamente de la lista nueva.
      */
-    const precioDigital = Number(
-      item.digital ?? 0
-    );
+    /*
+     * Zach Automotriz (Diego, 2026-12-29): público = costo × 3,
+     * igual que Margrey. Los que llevan `respetarPrecioLista`
+     * (Óxido de Cerio: "Solo respeta el precio de oxido de cerio,
+     * lo otro al x3") conservan su Digital de lista.
+     */
+    const precioDigital =
+      brandNormalizada === "zach automotriz" && !item.respetarPrecioLista
+        ? Math.round(Number(valor ?? precioDistribuidor) * FACTOR_PUBLICO_X3)
+        : Number(item.digital ?? 0);
 
     /*
      * Mayoreo:
@@ -5242,16 +5270,22 @@ function precioPublico(
   }
 
   /*
-   * Funcionamiento original para Margrey
-   * y las demás marcas.
+   * Margrey (Diego, 2026-12-29): el costo es interno y el público
+   * (Digital y Mostrador) es costo × 3, redondeado al peso.
+   * Mayoreo y Distribuidor siguen en costo × 1.5, como antes.
+   * Las demás marcas que caen aquí siguen en costo × 2.
    */
-  const precioBase =
-    Number(valor || 0) * 2;
+  const costo = Number(valor || 0);
+  const esMargrey = brandNormalizada === "margrey";
+
+  const precioBase = esMargrey
+    ? Math.round(costo * FACTOR_PUBLICO_X3)
+    : costo * 2;
 
   if (tipoPrecio === "mayoreo" || tipoPrecio === "distribuidor") {
     // Distribuidor: sin regla propia todavía, igual que Mayoreo.
     return Number(
-      (precioBase * 0.75).toFixed(2)
+      (costo * 1.5).toFixed(2)
     );
   }
 
@@ -5277,8 +5311,8 @@ function precioPublico(
  * Para ellas no se calcula un precio a partir de un neto.
  */
 const MARCAS_PUBLICAN_DIGITAL_EN_ML = [
+  // Zach Automotriz salió de esta lista (2026-12-29): va con Margrey.
   "zach chemical",
-  "zach automotriz",
   "aqua zach",
   "zach food",
   "retokcar",
@@ -5545,6 +5579,7 @@ async function generarPDFPedido({
   subtotal,
   descuento,
   descuentoPercent,
+  etiquetaDescuento,
   microfibras,
   esponjas,
   microfibrasGrandes,
@@ -5684,7 +5719,7 @@ async function generarPDFPedido({
           ${
             descuento
               ? `
-            <div>Descuento aplicado (${descuentoPercent}%)</div>
+            <div>${etiquetaDescuento || `Descuento aplicado (${descuentoPercent}%)`}</div>
             <div class="num">- ${peso(descuento)}</div>
             <div>Subtotal con descuento</div>
             <div class="num">${peso(subtotal)}</div>
@@ -5800,6 +5835,25 @@ export default function PedidoTabla() {
   const [cubetas, setCubetas] = useState(0);
   const [atomizadores, setAtomizadores] = useState(0);
   const [descuentoPercent, setDescuentoPercent] = useState(0);
+  // Botón "Distri tienda física": % editable que se recuerda en el navegador.
+  const [distriTiendaActivo, setDistriTiendaActivo] = useState(false);
+  const [distriTiendaPercent, setDistriTiendaPercent] = useState(() => {
+    try {
+      const v = localStorage.getItem(DISTRI_TIENDA_PCT_KEY);
+      return v !== null && Number.isFinite(Number(v))
+        ? Number(v)
+        : DISTRI_TIENDA_PCT_DEFAULT;
+    } catch {
+      return DISTRI_TIENDA_PCT_DEFAULT;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(DISTRI_TIENDA_PCT_KEY, String(distriTiendaPercent));
+    } catch {
+      // Sin localStorage: el % no se recuerda.
+    }
+  }, [distriTiendaPercent]);
   const [imagenKit, setImagenKit] = useState("");
   const [generandoImagenKit, setGenerandoImagenKit] = useState(false);
   // Marca de agua DTUP en la imagen del kit: opcional, porque la
@@ -6050,6 +6104,23 @@ export default function PedidoTabla() {
   );
 
   const descuento = useMemo(() => {
+    /*
+     * Distri tienda física: cada línea queda a su base
+     * (Margrey/Zach Automotriz: costo × 2) menos el %.
+     */
+    if (distriTiendaActivo) {
+      const factor = 1 - Math.min(100, Math.max(0, Number(distriTiendaPercent || 0))) / 100;
+
+      return cart.reduce((acc, l) => {
+        const nombre = (l.product || "").toLowerCase();
+        if (nombre.includes("microfibra") || nombre.includes("esponja")) return acc;
+
+        const base = Number(l.precioBaseDistriTienda ?? l.unitPrice);
+        const precioDistri = Number((base * factor).toFixed(2));
+        return acc + Math.max(0, l.unitPrice - precioDistri) * l.qty;
+      }, 0);
+    }
+
     const percent = Number(descuentoPercent || 0);
 
     if (!percent) return 0;
@@ -6062,7 +6133,7 @@ export default function PedidoTabla() {
 
       return acc + l.unitPrice * l.qty * (percent / 100);
     }, 0);
-  }, [cart, descuentoPercent]);
+  }, [cart, descuentoPercent, distriTiendaActivo, distriTiendaPercent]);
 
   const subtotal = subtotalBase - descuento;
 
@@ -6152,18 +6223,26 @@ export default function PedidoTabla() {
         : null,
 
       /*
-       * Neto que debe dejar ML por esta línea:
-       * precio Digital menos 25%, sin importar con
-       * qué tipo de precio se agregó.
-       * En Margrey equivale a costo × 1.5.
+       * Neto que debe dejar ML por esta línea, sin importar con
+       * qué tipo de precio se agregó. Margrey y Zach Automotriz:
+       * costo × 1.5 (la meta de siempre). Las demás: Digital − 25%.
        */
       netoMLUnitario: Number(
-        (
-          precioPublico(
-            costoBase,
-            item,
-            "digital"
-          ) * 0.75
+        (usaEstrategiaX3(item)
+          ? Number(costoBase || 0) * FACTOR_NETO_ML_X3
+          : precioPublico(costoBase, item, "digital") * 0.75
+        ).toFixed(2)
+      ),
+
+      /*
+       * Base del botón "Distri tienda física": Margrey y Zach
+       * Automotriz, el precio de antes (costo × 2); las demás,
+       * su Digital. Se le resta el % del botón.
+       */
+      precioBaseDistriTienda: Number(
+        (usaEstrategiaX3(item)
+          ? Number(costoBase || 0) * FACTOR_BASE_DISTRI_TIENDA
+          : precioPublico(costoBase, item, "digital")
         ).toFixed(2)
       ),
 
@@ -7595,6 +7674,10 @@ function descargarImagenKit() {
           descuento={descuento}
           descuentoPercent={descuentoPercent}
           setDescuentoPercent={setDescuentoPercent}
+          distriTiendaActivo={distriTiendaActivo}
+          setDistriTiendaActivo={setDistriTiendaActivo}
+          distriTiendaPercent={distriTiendaPercent}
+          setDistriTiendaPercent={setDistriTiendaPercent}
           opcionesDescuento={opcionesDescuento}
           subtotal={subtotal}
           microfibras={microfibras}
@@ -7926,6 +8009,10 @@ function VistaCotizador({
   descuento,
   descuentoPercent,
   setDescuentoPercent,
+  distriTiendaActivo,
+  setDistriTiendaActivo,
+  distriTiendaPercent,
+  setDistriTiendaPercent,
   opcionesDescuento,
   subtotal,
   microfibras,
@@ -8018,6 +8105,10 @@ function VistaCotizador({
   }, [reputacionML]);
   const [ivaML, setIvaML] = useState("auto");
   const [precioManualML, setPrecioManualML] = useState("");
+  // Botón "ML": abre la calculadora sin descontar el carrito.
+  const [mostrarCalculadoraML, setMostrarCalculadoraML] = useState(false);
+  // "Quiero recibir": cambia el neto objetivo calculado.
+  const [netoManualML, setNetoManualML] = useState("");
   const [costoManualML, setCostoManualML] = useState("");
   const [costosVentaML, setCostosVentaML] = useState({
     publicidad: "",
@@ -8100,7 +8191,11 @@ function VistaCotizador({
       ).toFixed(2)
     )
   );
-  const netoObjetivoML = netoObjetivoCalcML.ok ?? 0;
+  const modoNetoManualML =
+    netoManualML !== "" && Number(netoManualML) > 0;
+  const netoObjetivoML = modoNetoManualML
+    ? Number(netoManualML)
+    : netoObjetivoCalcML.ok ?? 0;
   const productosSinCategoriaML = cart
     .filter((item) => !item.categoria)
     .map((item) => item.product);
@@ -8117,15 +8212,25 @@ function VistaCotizador({
     if (modoPrecioManualML) {
       return desglose(Number(precioManualML), opcionesML);
     }
-    if (soloPrecioDirectoML) {
+    if (soloPrecioDirectoML && !modoNetoManualML) {
       return desglose(precioDigitalListaML, opcionesML);
     }
-    if (netoObjetivoCalcML.error) throw new Error(netoObjetivoCalcML.error);
+    if (!modoNetoManualML && netoObjetivoCalcML.error) throw new Error(netoObjetivoCalcML.error);
     const d = precioParaRecibir(netoObjetivoML, opcionesML);
     if (!d) throw new Error("No hay precio que deje ese neto");
     return d;
   });
   const recomendacionML = calculoML.ok || null;
+
+  /*
+   * Referencia: qué deja ML si se publica al precio público del
+   * carrito (subtotal sin descuento, más los extras).
+   */
+  const precioPublicoCarritoML = Number((subtotalBase + extrasML).toFixed(2));
+  const alPublicoML =
+    categoriaML || comisionRealNumML != null
+      ? intentarML(() => desglose(precioPublicoCarritoML, opcionesML)).ok || null
+      : null;
   const errorML = calculoML.error || null;
   const rangoEnvioML = recomendacionML
     ? rangoEnvio(pesoPaqueteKg, recomendacionML.precio, ofrecerEnvioGratisML)
@@ -8174,6 +8279,9 @@ function VistaCotizador({
       subtotal,
       descuento,
       descuentoPercent,
+      etiquetaDescuento: distriTiendaActivo
+        ? `Precio distribuidor tienda física (${distriTiendaPercent}%)`
+        : "",
       microfibras,
       esponjas,
       microfibrasGrandes,
@@ -8450,14 +8558,71 @@ function VistaCotizador({
                 </span>
               </div>
 
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMostrarCalculadoraML((prev) => !prev)}
+                  aria-pressed={mostrarCalculadoraML}
+                  className={`rounded-lg px-3 py-2 text-sm font-semibold border transition ${
+                    mostrarCalculadoraML
+                      ? "bg-yellow-400 text-yellow-950 border-yellow-500"
+                      : "bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100"
+                  }`}
+                >
+                  ML
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDistriTiendaActivo((prev) => !prev);
+                    setDescuentoPercent(0);
+                  }}
+                  aria-pressed={distriTiendaActivo}
+                  className={`rounded-lg px-3 py-2 text-sm font-semibold border transition leading-tight ${
+                    distriTiendaActivo
+                      ? "bg-blue-600 text-white border-blue-600"
+                      : "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
+                  }`}
+                >
+                  Distri tienda física
+                </button>
+              </div>
+
+              {distriTiendaActivo && (
+                <label className="flex items-center justify-between gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-blue-900">
+                  <span className="text-xs leading-tight">
+                    % sobre el precio anterior (Margrey y Zach Automotriz: costo × 2)
+                  </span>
+                  <span className="flex items-center gap-1 shrink-0">
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="1"
+                      inputMode="decimal"
+                      value={distriTiendaPercent}
+                      onChange={(e) =>
+                        setDistriTiendaPercent(
+                          e.target.value === "" ? 0 : Number(e.target.value)
+                        )
+                      }
+                      className="w-16 border border-blue-300 rounded-lg px-2 py-1 bg-white text-right focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                    %
+                  </span>
+                </label>
+              )}
+
               <label className="block">
-                <span className="text-sm font-medium">Descuento</span>
+                <span className="text-sm font-medium">Descuento a cliente (opcional)</span>
 
                 <select
-                  value={descuentoPercent}
-                  onChange={(e) =>
-                    setDescuentoPercent(Number(e.target.value))
-                  }
+                  value={distriTiendaActivo ? 0 : descuentoPercent}
+                  onChange={(e) => {
+                    setDescuentoPercent(Number(e.target.value));
+                    if (Number(e.target.value) > 0) setDistriTiendaActivo(false);
+                  }}
                   className="mt-1 w-full border rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-red-500"
                 >
                   {opcionesDescuento.map((n) => (
@@ -8470,27 +8635,13 @@ function VistaCotizador({
                 </select>
               </label>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setDescuentoPercent((prev) =>
-                    prev === 25 ? 0 : 25
-                  )
-                }
-                className={`w-full rounded-lg px-3 py-2 text-sm font-medium border transition ${
-                  descuentoPercent === 25
-                    ? "bg-green-600 text-white border-green-600"
-                    : "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
-                }`}
-              >
-                Descuento publicación solo ML 25%
-              </button>
-
               {descuento > 0 && (
                 <>
                   <div className="flex items-center justify-between text-red-600">
                     <span>
-                      Descuento aplicado {descuentoPercent}%
+                      {distriTiendaActivo
+                        ? `Distri tienda física ${distriTiendaPercent}%`
+                        : `Descuento aplicado ${descuentoPercent}%`}
                     </span>
 
                     <span className="font-medium">
@@ -8499,14 +8650,16 @@ function VistaCotizador({
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span>Subtotal con descuento</span>
+                    <span>{distriTiendaActivo ? "Subtotal distribuidor" : "Subtotal con descuento"}</span>
 
                     <span className="font-medium">
                       {peso(subtotal)}
                     </span>
                   </div>
+                </>
+              )}
 
-                  {descuentoPercent === 25 && (
+                  {mostrarCalculadoraML && (
                     <div className="rounded-xl border border-yellow-300 bg-yellow-50 p-3 space-y-3">
                       <div className="flex items-center justify-between gap-2 text-[11px] text-yellow-800">
                         <span className="font-semibold">Calculadora Mercado Libre</span>
@@ -8653,6 +8806,22 @@ function VistaCotizador({
                             className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
                           />
                         </label>
+
+                        <label className="block sm:col-span-2">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            Quiero recibir (vacío = {netoObjetivoCalcML.ok != null ? `${peso(netoObjetivoCalcML.ok)}, costo × 1.5 en Margrey y Zach Automotriz` : "neto calculado"})
+                          </span>
+                          <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            inputMode="decimal"
+                            placeholder={netoObjetivoCalcML.ok != null ? String(netoObjetivoCalcML.ok) : "Neto que quieres recibir"}
+                            value={netoManualML}
+                            onChange={(e) => setNetoManualML(e.target.value)}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          />
+                        </label>
                       </div>
 
                       <div className="rounded-lg border border-yellow-300 bg-white p-3 space-y-2 text-xs text-yellow-950">
@@ -8741,7 +8910,14 @@ function VistaCotizador({
                             </span>
                           </div>
 
-                          {soloPrecioDirectoML ? (
+                          {alPublicoML && !modoPrecioManualML && (
+                            <div className="flex items-center justify-between gap-2 text-xs text-yellow-900">
+                              <span>Si lo publicas al precio público ({peso(precioPublicoCarritoML)}) recibes</span>
+                              <span className="font-semibold">{peso(alPublicoML.recibes)}</span>
+                            </div>
+                          )}
+
+                          {soloPrecioDirectoML && !modoNetoManualML ? (
                             <div className="flex items-center justify-between text-xs text-yellow-900">
                               <span>Precio Digital de lista (se publica a este precio)</span>
                               <span className="font-semibold">{peso(precioDigitalListaML)}</span>
@@ -8877,8 +9053,6 @@ function VistaCotizador({
                       )}
                     </div>
                   )}
-                </>
-              )}
 
               <div className="grid grid-cols-[minmax(0,1fr)_auto_5.5rem] items-center gap-2">
                 <span className="leading-tight">Microfibras</span>
