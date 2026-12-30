@@ -84,13 +84,14 @@ function productoSegunModo(p, mode) {
 }
 
 /*
- * Botón sobre la miniatura cuando el producto tiene más de una foto.
- * Es un botón, así que tocarlo no marca la tarjeta.
+ * Botón sobre la miniatura para ver la foto en grande (Diego,
+ * 2026-12-29: en todos los productos). Con más de una foto muestra
+ * cuántas son. Es un botón, así que tocarlo no marca la tarjeta.
  */
 function BotonMasFotos({ p }) {
   const abrirGaleria = useContext(GaleriaContext);
   const fotos = fotosDeProducto(p);
-  if (fotos.length < 2) return null;
+  if (fotos.length < 1) return null;
   return (
     <button
       type="button"
@@ -98,12 +99,16 @@ function BotonMasFotos({ p }) {
         e.stopPropagation();
         abrirGaleria(p);
       }}
-      title="Ver fotos"
-      aria-label={`Ver las ${fotos.length} fotos de ${p.product}`}
+      title={fotos.length > 1 ? "Ver fotos" : "Ver foto en grande"}
+      aria-label={
+        fotos.length > 1
+          ? `Ver las ${fotos.length} fotos de ${p.product}`
+          : `Ver en grande la foto de ${p.product}`
+      }
       className="absolute bottom-0.5 right-0.5 min-w-6 h-6 px-1 rounded-full bg-black/70 text-white text-[10px] font-semibold flex items-center justify-center gap-0.5 hover:bg-black"
     >
       <i className="fas fa-images" aria-hidden="true" />
-      {fotos.length}
+      {fotos.length > 1 && fotos.length}
     </button>
   );
 }
@@ -160,6 +165,7 @@ function ModalGaleria({ producto, onCerrar }) {
           alt={`${producto.product} · ${foto.etiqueta}`}
           className="w-full aspect-square object-contain bg-white rounded-xl"
         />
+        {fotos.length > 1 && (
         <div className="mt-3 flex justify-center gap-2">
           {fotos.map((f, i) => (
             <button
@@ -176,6 +182,7 @@ function ModalGaleria({ producto, onCerrar }) {
             </button>
           ))}
         </div>
+        )}
       </div>
     </div>
   );
@@ -13107,18 +13114,7 @@ function FotoProductoMovil({ p, className = "" }) {
     );
   }
 
-  const foto = (
-    <img
-      src={p.image}
-      alt={p.product}
-      loading="lazy"
-      decoding="async"
-      className={`rounded-lg bg-white object-contain shrink-0 ${className}`}
-    />
-  );
-
-  if (!p.imagenSecundaria) return foto;
-
+  // Siempre lleva el botón para ver la foto en grande.
   return (
     <span className={`relative block shrink-0 ${className}`}>
       <img
