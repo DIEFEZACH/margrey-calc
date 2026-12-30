@@ -4795,6 +4795,9 @@ const productCatalog = [
   },
   {
     id: "accesorios-esponja-huesito",
+    // Diego, 2026-12-29: los accesorios solo salen en el carrito.
+    soloEnCarrito: true,
+    etiquetaCarrito: "Esponja huesito para lavar",
     brand: "Accesorios",
     product: "ESPONJA HUESITO PARA LAVAR",
     category: "Accesorios",
@@ -7214,8 +7217,9 @@ export default function PedidoTabla() {
   const brands = useMemo(() => {
     const b = new Set();
 
+    // Sin los productos que solo van en el carrito: su marca no tendría nada que listar.
     products.forEach((p) => {
-      if (p.price || p.unitPrice) b.add(getBrand(p));
+      if ((p.price || p.unitPrice) && !p.soloEnCarrito) b.add(getBrand(p));
     });
 
     return ["todas", ...Array.from(b).sort()];
@@ -7225,7 +7229,7 @@ export default function PedidoTabla() {
     const c = new Set();
 
     products.forEach((p) => {
-      if (!(p.price || p.unitPrice)) return;
+      if (!(p.price || p.unitPrice) || p.soloEnCarrito) return;
 
       const itemBrand = getBrand(p);
       const okBrand = brand === "todas" || itemBrand === brand;
@@ -7242,7 +7246,7 @@ export default function PedidoTabla() {
     const u = new Set();
 
     products.forEach((p) => {
-      if (!(p.price || p.unitPrice)) return;
+      if (!(p.price || p.unitPrice) || p.soloEnCarrito) return;
 
       const itemBrand = getBrand(p);
       const okBrand = brand === "todas" || itemBrand === brand;
@@ -7300,7 +7304,7 @@ export default function PedidoTabla() {
 
   /*
    * Productos que no salen en la lista principal del cotizador:
-   * se agregan con su contador en el carrito (guantes de nitrilo).
+   * se agregan con su contador en el carrito (los accesorios).
    */
   const productosSoloCarrito = useMemo(
     () => products.filter((p) => p.soloEnCarrito && (p.price || p.unitPrice)),
