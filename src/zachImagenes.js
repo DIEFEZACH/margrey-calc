@@ -15,6 +15,7 @@ const CLOUDINARY_ZACH =
 const ZACH_FOTOS_LOCALES = new Set([
   "zach-oxido-cerio-300g",
   "zach-pasta-quitagotas-400g",
+  "zach-seca-todo-650g",
   "zach-anticongelante-concentrado-4l",
   "zach-apc-orange-neutro-20l",
   "zach-aroma-finalizador-aqua-20l",
@@ -173,6 +174,7 @@ export const ZACH_IDS_CON_IMAGEN = new Set([
   "zach-prelavador-neutro-4l",
   "zach-oxido-cerio-300g",
   "zach-pasta-quitagotas-400g",
+  "zach-seca-todo-650g",
   "zach-pulimento-suave-300g",
   "zach-repelente-mosquitos-130ml",
   "zach-rompe-grasas-1l",
