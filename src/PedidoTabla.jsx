@@ -506,6 +506,8 @@ const productCatalog = [
   { id: "zach-pulimento-suave-300g", brand: "Zach Automotriz", product: "PULIMENTO SUAVE", category: "Zach Automotriz", description: "TARRO 300 GR · PARA PINTURA AUTOMOTRIZ", price: 32.12, unitPrice: 32.12, distribuidor: 42.00, mayoreo: 54.00, mostrador: 52.00, digital: 65.00, image: "" },
   // Óxido de Cerio (Diego, 2026-12-27: "Agregalo a $129"). Costo $34 (Diego, 2026-12-29); Distribuidor = costo × 1.30, Mayoreo = punto medio.
   { id: "zach-oxido-cerio-300g", brand: "Zach Automotriz", product: "ÓXIDO DE CERIO", category: "Zach Automotriz", description: "TARRO 300 GR · PULIMENTO PROFESIONAL PARA VIDRIO", busqueda: "oxido de cerio pulimento vidrio cristal parabrisas ZEA-ODC-300G", price: 34.00, unitPrice: 34.00, distribuidor: 44.00, mayoreo: 87.00, mostrador: 103.20, digital: 129.00, image: "",
+    // Conserva su Digital de lista en vez de costo × 3 (Diego, 2026-12-29).
+    respetarPrecioLista: true,
     // Fotos afinadas de Diego (2026-12-29): reverso de la etiqueta y caja de 6 emplayada.
     imagenSecundaria: "/assets/zach/catalogo/zach-oxido-cerio-300g-reverso.webp",
     fotosExtra: [{ src: "/assets/zach/catalogo/zach-oxido-cerio-300g-reverso-2.webp", etiqueta: "Reverso" }],
@@ -5198,15 +5200,13 @@ function precioPublico(
      */
     /*
      * Zach Automotriz (Diego, 2026-12-29): público = costo × 3,
-     * igual que Margrey. Si su precio de lista actual es más alto,
-     * se queda el de lista (no bajar precios).
+     * igual que Margrey. Los que llevan `respetarPrecioLista`
+     * (Óxido de Cerio: "Solo respeta el precio de oxido de cerio,
+     * lo otro al x3") conservan su Digital de lista.
      */
     const precioDigital =
-      brandNormalizada === "zach automotriz"
-        ? Math.max(
-            Math.round(Number(valor ?? precioDistribuidor) * FACTOR_PUBLICO_X3),
-            Number(item.digital ?? 0)
-          )
+      brandNormalizada === "zach automotriz" && !item.respetarPrecioLista
+        ? Math.round(Number(valor ?? precioDistribuidor) * FACTOR_PUBLICO_X3)
         : Number(item.digital ?? 0);
 
     /*
