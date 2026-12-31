@@ -33,6 +33,10 @@ export function categoriaMLSugerida(producto = {}) {
   }
 
   if (marca === "ZACH AUTOMOTRIZ") {
+    // El tarro solo está en Abrillantadores en sus 6 fichas activas
+    // (30-dic-2026). Un kit o un paquete de tarros no hereda la
+    // categoría: ver categoriaMLSoloPieza.
+    if (nombre.includes("PASTA QUITAGOTAS")) return "abrillantadores";
     if (nombre.includes("BLACK REVIVE")) return "limpiador_multiusos_auto";
     if (nombre.includes("SHAMPOO")) return "shampoos";
     if (nombre.includes("CERA")) return "ceras";
@@ -49,4 +53,12 @@ export function categoriaMLSugerida(producto = {}) {
   if (marca === "ZACH FOOD") return nombre.includes("VINAGRE") ? "alimentos_bebidas" : null;
 
   return null;
+}
+
+// true si la categoría sugerida solo vale para la pieza sola: en un kit,
+// una caja o varias piezas en una publicación hay que elegirla a mano.
+export function categoriaMLSoloPieza(producto = {}) {
+  const marca = norm(producto.brand || "");
+  const nombre = norm(producto.product);
+  return marca === "ZACH AUTOMOTRIZ" && nombre.includes("PASTA QUITAGOTAS");
 }

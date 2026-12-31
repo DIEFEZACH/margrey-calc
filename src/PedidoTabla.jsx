@@ -23,13 +23,14 @@ import {
   UMBRAL_ENVIO_GRATIS,
   comision,
   comisionPorValidar,
+  textoTasas,
   desglose,
   pesoFacturable,
   precioParaRecibir,
   rangoEnvio,
   zonaMuerta,
 } from "./mlCostos";
-import { categoriaMLSugerida } from "./mlCategorias";
+import { categoriaMLSugerida, categoriaMLSoloPieza } from "./mlCategorias";
 import { imagenesZach } from "./zachImagenes";
 import VistaDetalles from "./VistaDetalles";
 import { idDetalleProducto } from "./detallesProductos";
@@ -6027,7 +6028,10 @@ const products = productCatalog
     const categoria =
       (!product.brand && CATEGORIA_ML_POR_PRODUCTO[product.product]) ||
       categoriaMLSugerida(product);
-    return categoria ? { ...product, categoria } : product;
+    if (!categoria) return product;
+    return categoriaMLSoloPieza(product)
+      ? { ...product, categoria, categoriaSoloPiezaML: true }
+      : { ...product, categoria };
   }
   return {
     ...product,
@@ -7455,7 +7459,9 @@ export default function PedidoTabla() {
       product: item.product,
       sku: item.sku || "",
       code: item.code ?? null,
-      categoria: item.categoria,
+      // Una caja no hereda la categoría que solo vale para la pieza sola.
+      categoria: mode !== "unit" && item.categoriaSoloPiezaML ? undefined : item.categoria,
+      categoriaSoloPiezaML: !!item.categoriaSoloPiezaML,
       // Costo de lo que sale en esta línea (pieza o caja), para la ganancia en ML.
       costoUnitario: Number(costoBase || 0),
       dim: item.dim,
@@ -9213,12 +9219,19 @@ function calcularPaqueteMLCarrito(cart = [], microfibras = 0, esponjas = 0, micr
 
 // Categoría sugerida para la publicación: la más cara de las del carrito.
 // Sin categoría regresa null (antes caía en abrillantadores 9%).
-function getCategoriaMLCarrito(cart = [], tipo = "clasica") {
+// Si el carrito arma un kit (varias líneas, varias piezas o extras) con
+// un producto cuya categoría solo vale para la pieza sola, no sugiere:
+// la categoría del kit depende de lo que se entrega y se elige a mano.
+function getCategoriaMLCarrito(cart = [], tipo = "clasica", hayExtras = false) {
+  const esKit =
+    hayExtras || cart.length > 1 || cart.some((item) => Number(item.qty || 0) > 1);
+  if (esKit && cart.some((item) => item.categoriaSoloPiezaML)) return null;
   const pct = (categoria) => {
     try {
       return comision(categoria, tipo);
     } catch {
-      return CATEGORIAS_ML[categoria]?.bajo149 ?? -1;
+      const c = CATEGORIAS_ML[categoria];
+      return (tipo === "premium" ? c?.premiumMenor149 : c?.clasicaMenor149) ?? -1;
     }
   };
   const categorias = cart.map((item) => item.categoria).filter(Boolean);
@@ -9364,6 +9377,7 @@ function VistaCotizador({
   const [mostrarCalculadoraML, setMostrarCalculadoraML] = useState(false);
   // "Quiero recibir": cambia el neto objetivo calculado.
   const [netoManualML, setNetoManualML] = useState("");
+  const [margenMinimoML, setMargenMinimoML] = useState("");
   const [costoManualML, setCostoManualML] = useState("");
   const [costosVentaML, setCostosVentaML] = useState({
     publicidad: "",
@@ -9373,7 +9387,12 @@ function VistaCotizador({
     fullDias: "",
   });
 
-  const categoriaSugeridaML = getCategoriaMLCarrito(cart, tipoPublicacionML);
+  const hayExtrasML =
+    Number(microfibras || 0) + Number(esponjas || 0) + Number(microfibrasGrandes || 0) +
+      Number(cubetas || 0) + Number(atomizadores || 0) > 0;
+  const categoriaSugeridaML = getCategoriaMLCarrito(cart, tipoPublicacionML, hayExtrasML);
+  const kitSinCategoriaSugeridaML =
+    !categoriaSugeridaML && cart.some((item) => item.categoriaSoloPiezaML);
   const categoriaML = categoriaMLElegida || categoriaSugeridaML;
   const comisionRealNumML =
     comisionRealML !== "" && Number.isFinite(Number(comisionRealML))
@@ -9458,14 +9477,48 @@ function VistaCotizador({
     .filter((item) => !item.dim)
     .map((item) => item.product);
 
+  const costoCarritoML = Number(
+    cart
+      .reduce(
+        (acc, item) =>
+          acc + Number(item.costoUnitario || 0) * Number(item.qty || 0),
+        0
+      )
+      .toFixed(2)
+  );
+  const costoProductoML =
+    costoManualML !== "" ? Number(costoManualML) || 0 : costoCarritoML;
+  const tarifaFullDiaML =
+    COSTO_FULL_DIA_ML[costosVentaML.fullTamano] ?? 0;
+  const costosAparteML = Number(
+    (
+      Number(costosVentaML.publicidad || 0) +
+      Number(costosVentaML.empaque || 0) +
+      Number(costosVentaML.devoluciones || 0) +
+      tarifaFullDiaML * Number(costosVentaML.fullDias || 0)
+    ).toFixed(2)
+  );
   const modoPrecioManualML =
     precioManualML !== "" && Number(precioManualML) > 0;
+  // Margen mínimo: primer precio, al centavo, cuya ganancia (Recibes −
+  // costo de productos − empaque y demás costos aparte) llega al % del
+  // precio, comparado sin redondear.
+  const modoMargenML =
+    margenMinimoML !== "" && Number.isFinite(Number(margenMinimoML)) && Number(margenMinimoML) >= 0;
   const calculoML = intentarML(() => {
     if (!categoriaML && comisionRealNumML == null) {
       throw new Error("Falta categoría ML");
     }
     if (modoPrecioManualML) {
       return desglose(Number(precioManualML), opcionesML);
+    }
+    if (modoMargenML) {
+      const d = precioParaRecibir(null, opcionesML, {
+        margenPct: Number(margenMinimoML),
+        costo: costoProductoML + costosAparteML,
+      });
+      if (!d) throw new Error("No hay precio que deje ese margen");
+      return d;
     }
     if (soloPrecioDirectoML && !modoNetoManualML) {
       return desglose(precioDigitalListaML, opcionesML);
@@ -9498,27 +9551,6 @@ function VistaCotizador({
     comisionRealNumML == null &&
     comisionPorValidar(categoriaML, tipoPublicacionML, recomendacionML.precio);
 
-  const costoCarritoML = Number(
-    cart
-      .reduce(
-        (acc, item) =>
-          acc + Number(item.costoUnitario || 0) * Number(item.qty || 0),
-        0
-      )
-      .toFixed(2)
-  );
-  const costoProductoML =
-    costoManualML !== "" ? Number(costoManualML) || 0 : costoCarritoML;
-  const tarifaFullDiaML =
-    COSTO_FULL_DIA_ML[costosVentaML.fullTamano] ?? 0;
-  const costosAparteML = Number(
-    (
-      Number(costosVentaML.publicidad || 0) +
-      Number(costosVentaML.empaque || 0) +
-      Number(costosVentaML.devoluciones || 0) +
-      tarifaFullDiaML * Number(costosVentaML.fullDias || 0)
-    ).toFixed(2)
-  );
   const gananciaML = recomendacionML
     ? Number((recomendacionML.recibes - costoProductoML - costosAparteML).toFixed(2))
     : 0;
@@ -9938,11 +9970,15 @@ function VistaCotizador({
                             </option>
                             {Object.entries(CATEGORIAS_ML).map(([clave, c]) => (
                               <option key={clave} value={clave}>
-                                {c.nombre} · Clásica {c.clasica ?? "?"}% · Premium {c.premium ?? "?"}%
-                                {c.bajo149 != null ? ` · <$149 ${c.bajo149}%` : ""}
+                                {c.nombre} · {textoTasas(c)}
                               </option>
                             ))}
                           </select>
+                          {kitSinCategoriaSugeridaML && !categoriaMLElegida && (
+                            <span className="mt-1 block text-xs text-orange-700">
+                              En un kit, una caja o varias piezas la categoría depende de lo que se entrega: elígela según la ficha.
+                            </span>
+                          )}
                         </label>
 
                         <label className="block">
@@ -10053,7 +10089,7 @@ function VistaCotizador({
                           <input
                             type="number"
                             min="0"
-                            step="1"
+                            step="0.01"
                             inputMode="decimal"
                             placeholder={soloPrecioDirectoML ? `Precio Digital ${precioDigitalListaML}` : "Precio a publicar"}
                             value={precioManualML}
@@ -10069,11 +10105,27 @@ function VistaCotizador({
                           <input
                             type="number"
                             min="0"
-                            step="1"
+                            step="0.01"
                             inputMode="decimal"
                             placeholder={netoObjetivoCalcML.ok != null ? String(netoObjetivoCalcML.ok) : "Neto que quieres recibir"}
                             value={netoManualML}
                             onChange={(e) => setNetoManualML(e.target.value)}
+                            className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                          />
+                        </label>
+
+                        <label className="block sm:col-span-2">
+                          <span className="text-xs font-semibold text-yellow-900">
+                            Margen mínimo, % del precio (vacío = usar el neto de arriba). Usa el costo de productos y el empaque de abajo.
+                          </span>
+                          <input
+                            type="number"
+                            min="0"
+                            step="0.1"
+                            inputMode="decimal"
+                            placeholder="Por ejemplo 10"
+                            value={margenMinimoML}
+                            onChange={(e) => setMargenMinimoML(e.target.value)}
                             className="mt-1 w-full border border-yellow-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
                           />
                         </label>
