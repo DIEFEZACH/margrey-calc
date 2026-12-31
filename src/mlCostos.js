@@ -17,52 +17,98 @@ export const PESO_MAXIMO_ML = 50;
 
 const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 
+// Centavos enteros de un importe. Corrige el ruido de punto flotante
+// (36.015 puede venir como 36.01499999) antes de redondear.
+const aCentavos = (n) => Number((n * 100).toFixed(6));
+// Redondeo a centavos, empates hacia arriba (envío, ISR e IVA).
+const redondearArriba = (n) => Math.round(aCentavos(n)) / 100;
+
+// true si el precio tiene más de dos decimales: ML no los acepta.
+export function precioConMasDeDosDecimales(precio) {
+  const c = aCentavos(Number(precio));
+  return Math.abs(c - Math.round(c)) > 1e-6;
+}
+
+// Comisión en centavos como la cobra ML: precio en centavos por la tasa
+// en puntos base, con los empates al par (comprobado en 36 simulaciones
+// del 30-dic-2026: $99 × 17.5% = $17.32, no $17.33).
+export function importeComision(precio, pct) {
+  const centavos = Math.round(aCentavos(precio));
+  const puntosBase = Math.round(Number((pct * 100).toFixed(6)));
+  const num = centavos * puntosBase; // entero exacto
+  let q = Math.floor(num / 10000);
+  const resto = num - q * 10000;
+  if (resto > 5000 || (resto === 5000 && q % 2 === 1)) q += 1;
+  return q / 100;
+}
+
 /* ============================================================
  *  1. CARGO POR VENTA — depende de la subcategoría de la publicación
  * ============================================================
- * clasica / premium: % normal. Premium NO siempre es Clásica + 3
- * (limpieza del hogar es +4.5).
- * bajo149: % en Clásica cuando el precio es < $149. null = sin verificar:
- * se usa el normal y se avisa.
+ * Cuatro tasas por categoría: Clásica y Premium, debajo de $149 y desde
+ * $149. null = sin dato; nunca se toma como 0 ni se copia de otra
+ * categoría. Si falta la tasa debajo de $149 se usa la de desde $149
+ * (ML solo baja la comisión en ese tramo) y se avisa que está por
+ * validar. Si falta la de desde $149 no se calcula.
  * ok: false = dato de una tabla de terceros, no visto en la cuenta.
+ * fuente / fecha: de dónde sale el dato.
+ * Matriz del 30-dic-2026: 5,466 fichas de 9 cuentas (ML/matriz-81).
  */
+const t = (clasicaMenor149, clasicaDesde149, premiumMenor149, premiumDesde149) => ({
+  clasicaMenor149, clasicaDesde149, premiumMenor149, premiumDesde149,
+});
+const PANEL_DIC = "Panel y cobros de las cuentas, 21/22-dic-2026";
+const MATRIZ_DIC = "Matriz de 5,466 fichas, 30-dic-2026";
 export const CATEGORIAS_ML = {
-  abrillantadores:   { nombre: "Abrillantadores (auto)",        clasica: 9,    premium: 12,   bajo149: 9,    ok: true },
-  desengrasantes:    { nombre: "Desengrasantes (auto)",         clasica: 9,    premium: 12,   bajo149: null, ok: true },
-  ceras:             { nombre: "Ceras (auto)",                  clasica: 12,   premium: 15,   bajo149: null, ok: true },
-  shampoos:          { nombre: "Shampoos (auto)",               clasica: 12,   premium: 15,   bajo149: 12,   ok: true },
-  aromatizantes:     { nombre: "Aromatizantes (auto)",          clasica: 12,   premium: 15,   bajo149: null, ok: true },
-  rayones:           { nombre: "Rayones y pulimentos",          clasica: 12,   premium: 15,   bajo149: null, ok: true },
-  tratamientos:      { nombre: "Tratamientos (auto)",           clasica: 12,   premium: 15,   bajo149: null, ok: true },
-  limpiaparabrisas:  { nombre: "Limpiaparabrisas",              clasica: 12,   premium: 15,   bajo149: 12,   ok: true },
-  aditivos:          { nombre: "Aditivos (auto)",               clasica: 12,   premium: 15,   bajo149: null, ok: true },
-  jabones:           { nombre: "Jabones (Mano Clean)",          clasica: 14.9, premium: 17.9, bajo149: null, ok: true },
-  limpiadores:       { nombre: "Limpiadores de piel (auto)",    clasica: 15,   premium: 18,   bajo149: null, ok: true },
-  lubricantes:       { nombre: "Lubricantes",                   clasica: 15,   premium: 18,   bajo149: null, ok: true },
-  limpieza_hogar:    { nombre: "Limpieza del hogar",            clasica: 15,   premium: 19.5, bajo149: 13,   ok: true },
-  limpiador_solar:   { nombre: "Limpiador de paneles solares",  clasica: 14,   premium: null, bajo149: null, ok: true },
-  limpiador_multiusos_auto: { nombre: "Limpiador multiusos (auto)", clasica: 12, premium: null, bajo149: null, ok: true },
-  cuidado_piel:      { nombre: "Cuidado de la piel",            clasica: 14,   premium: 17,   bajo149: null, ok: true, premiumTerceros: true },
-  shampoo_cabello:   { nombre: "Shampoo para cabello",          clasica: 14.5, premium: 17.5, bajo149: 7.5,  ok: true, premiumTerceros: true },
-  repelente_insectos:{ nombre: "Repelente de insectos",         clasica: null, premium: null, bajo149: 13,   ok: true },
-  alimentos_bebidas: { nombre: "Alimentos y bebidas (IVA 0%)",  clasica: 11,   premium: null, bajo149: 11,   ok: true, ivaCero: true },
-  suplementos:       { nombre: "Suplementos",                   clasica: 14.9, premium: 19.4, bajo149: null, ok: false },
+  abrillantadores:   { nombre: "Abrillantadores (auto)",        ...t(9, 9, 12, 12),        ok: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  desengrasantes:    { nombre: "Desengrasantes (auto)",         ...t(9, 9, 12, 12),        ok: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  ceras:             { nombre: "Ceras (auto)",                  ...t(12, 12, 15, 15),      ok: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  shampoos:          { nombre: "Shampoos (auto)",               ...t(12, 12, 15, 15),      ok: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  aromatizantes:     { nombre: "Aromatizantes (auto)",          ...t(12, 12, 15, 15),      ok: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  rayones:           { nombre: "Rayones y pulimentos",          ...t(12, 12, 15, 15),      ok: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  tratamientos:      { nombre: "Tratamientos (auto)",           ...t(null, 12, null, 15),  ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  limpiaparabrisas:  { nombre: "Limpiaparabrisas",              ...t(12, 12, 15, 15),      ok: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  aditivos:          { nombre: "Aditivos (auto)",               ...t(null, 12, null, 15),  ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  otros_cuidado_auto:{ nombre: "Cuidado Automotriz › Otros",    ...t(13, 15, 17.5, 19.5),  ok: true, fuente: "Simulador ML y 102 fichas de kits, 30-dic-2026", fecha: "2026-12-30" },
+  jabones:           { nombre: "Jabones (Mano Clean)",          ...t(null, 14.9, null, 17.9), ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  limpiadores:       { nombre: "Limpiadores de piel (auto)",    ...t(null, 15, null, 18),  ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  lubricantes:       { nombre: "Lubricantes",                   ...t(null, 15, null, 18),  ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  limpieza_hogar:    { nombre: "Limpieza del hogar",            ...t(13, 15, null, 19.5),  ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  limpiador_solar:   { nombre: "Limpiador de paneles solares",  ...t(null, 14, null, null), ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  limpiador_multiusos_auto: { nombre: "Limpiador multiusos (auto)", ...t(null, 12, null, null), ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  cuidado_piel:      { nombre: "Cuidado de la piel",            ...t(null, 14, null, 17),  ok: true, premiumTerceros: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  shampoo_cabello:   { nombre: "Shampoo para cabello",          ...t(7.5, 14.5, null, 17.5), ok: true, premiumTerceros: true, fuente: MATRIZ_DIC, fecha: "2026-12-30" },
+  repelente_insectos:{ nombre: "Repelente de insectos",         ...t(13, null, null, null), ok: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  alimentos_bebidas: { nombre: "Alimentos y bebidas (IVA 0%)",  ...t(11, 11, null, null),  ok: true, ivaCero: true, fuente: PANEL_DIC, fecha: "2026-12-22" },
+  suplementos:       { nombre: "Suplementos",                   ...t(null, 14.9, null, 19.4), ok: false, fuente: "Tabla de terceros", fecha: null },
 };
+
+const nombreTipo = (tipo) => (tipo === "premium" ? "Premium" : "Clásica");
+
+// Tasa que aplica y si se tomó de otro tramo. null si no hay dato.
+function tasaAplicable(c, tipo, precio) {
+  const pre = tipo === "premium" ? "premium" : "clasica";
+  const menor = c[`${pre}Menor149`];
+  const desde = c[`${pre}Desde149`];
+  if (precio < UMBRAL_REBAJA) {
+    if (menor != null) return { pct: menor, sustituida: false };
+    if (desde != null) return { pct: desde, sustituida: true };
+    return null;
+  }
+  return desde != null ? { pct: desde, sustituida: false } : null;
+}
 
 // Lanza un Error con mensaje para el usuario si no hay porcentaje.
 export function comision(categoria, tipo = "clasica", precio = Infinity) {
   const c = CATEGORIAS_ML[categoria];
   if (!c) throw new Error(categoria ? `Categoría ML sin definir: ${categoria}` : "Falta categoría ML");
-  if (tipo === "clasica" && precio < UMBRAL_REBAJA && c.bajo149 != null) return c.bajo149;
-  const pct = c[tipo];
-  if (pct == null) {
+  const tasa = tasaAplicable(c, tipo, precio);
+  if (!tasa) {
     throw new Error(
-      `Sin comisión ${tipo === "premium" ? "Premium" : "Clásica"} verificada para ${c.nombre}${
-        tipo === "clasica" && c.bajo149 != null ? " desde $149" : ""
-      }`
+      `Sin comisión ${nombreTipo(tipo)} verificada para ${c.nombre} ${precio < UMBRAL_REBAJA ? "debajo de" : "desde"} $149`
     );
   }
-  return pct;
+  return tasa.pct;
 }
 
 // true cuando el % usado no está confirmado en la cuenta.
@@ -71,8 +117,14 @@ export function comisionPorValidar(categoria, tipo = "clasica", precio = Infinit
   if (!c) return true;
   if (!c.ok) return true;
   if (tipo === "premium" && c.premiumTerceros) return true;
-  // < $149 sin dato de rebaja: se usa el normal, puede ser menor en ML.
-  return tipo === "clasica" && precio < UMBRAL_REBAJA && c.bajo149 == null;
+  const tasa = tasaAplicable(c, tipo, precio);
+  return !tasa || tasa.sustituida;
+}
+
+// Texto corto de las cuatro tasas, para la lista de categorías.
+export function textoTasas(c) {
+  const f = (v) => (v == null ? "?" : `${v}%`);
+  return `Clásica ${f(c.clasicaMenor149)} / ${f(c.clasicaDesde149)} · Premium ${f(c.premiumMenor149)} / ${f(c.premiumDesde149)} (<$149 / desde $149)`;
 }
 
 /* ============================================================
@@ -84,8 +136,8 @@ export function comisionPorValidar(categoria, tipo = "clasica", precio = Infinit
  */
 export function retenciones(precio, { ivaCero = false, conRfc = true } = {}) {
   const base = ivaCero ? precio : precio / 1.16;
-  const isr = r2(base * (conRfc ? 0.025 : 0.2));
-  const iva = ivaCero ? 0 : r2(base * (conRfc ? 0.08 : 0.16));
+  const isr = redondearArriba(base * (conRfc ? 0.025 : 0.2));
+  const iva = ivaCero ? 0 : redondearArriba(base * (conRfc ? 0.08 : 0.16));
   return { isr, iva, total: r2(isr + iva) };
 }
 
@@ -116,10 +168,13 @@ const BASE = [
   [30, 102, 137, 195, 225.2, 281.5, 281.5], [40, 126, 170, 250, 279.2, 349, 349],
   [50, 163, 220, 305, 361.2, 451.5, 451.5],
 ];
-export const TABLA_ENVIO = BASE.map(([kg, a, b, c, d, e, f]) => [
+// Sin redondear: el factor de reputación se aplica antes de redondear,
+// una sola vez (amarilla: 35 × 0.8575 × 1.2 = $36.02, no $30.01 × 1.2).
+const TABLA_ENVIO_EXACTA = BASE.map(([kg, a, b, c, d, e, f]) => [
   kg,
-  [r2(a * FACTOR_REBAJA), r2(b * FACTOR_REBAJA), b, c, d, e, f],
+  [a * FACTOR_REBAJA, b * FACTOR_REBAJA, b, c, d, e, f],
 ]);
+export const TABLA_ENVIO = TABLA_ENVIO_EXACTA.map(([kg, fila]) => [kg, fila.map(redondearArriba)]);
 
 // Lo que paga cada reputación respecto a la tarifa completa.
 export const PAGO_POR_REPUTACION = {
@@ -153,7 +208,7 @@ export function costoEnvio(pesoKg, precio, envioGratis, reputacion = "verde") {
   const r = rangoEnvio(pesoKg, precio, envioGratis);
   if (!r) throw new Error(`Más de ${PESO_MAXIMO_ML} kg: cotizar en el simulador de ML`);
   const factor = (PAGO_POR_REPUTACION[reputacion] ?? 0.5) / 0.5;
-  return r2(TABLA_ENVIO[r.iFila][1][r.iCol] * factor);
+  return redondearArriba(TABLA_ENVIO_EXACTA[r.iFila][1][r.iCol] * factor);
 }
 
 /* ============================================================
@@ -223,7 +278,9 @@ export function desglose(
   const pct = comisionPct != null && comisionPct !== "" && Number.isFinite(Number(comisionPct))
     ? Number(comisionPct)
     : comision(categoria, tipo, precio);
-  const cargo = r2((precio * pct) / 100);
+  if (!Number.isFinite(Number(precio)) || precio <= 0) throw new Error("Precio inválido");
+  if (precioConMasDeDosDecimales(precio)) throw new Error("El precio no puede tener más de dos decimales");
+  const cargo = importeComision(precio, pct);
   const envio = costoEnvio(pesoKg, precio, envioGratis, reputacion);
   const ret = retenciones(precio, {
     ivaCero: ivaCero ?? !!CATEGORIAS_ML[categoria]?.ivaCero,
@@ -238,29 +295,78 @@ export function desglose(
     isr: ret.isr,
     ivaRetenido: ret.iva,
     impuestos: ret.total,
-    recibes: r2(precio - cargo - envio - ret.total),
+    recibes: (Math.round(aCentavos(precio)) - Math.round(aCentavos(cargo)) - Math.round(aCentavos(envio)) - Math.round(aCentavos(ret.total))) / 100,
   };
 }
 
-// Precio mínimo (entero) cuyo Recibes alcanza el objetivo. Nunca regresa un
-// precio que deje menos del objetivo. Salta precios sin comisión definida.
-export function precioParaRecibir(neto, opts) {
-  for (let p = PRECIO_MINIMO_ML; p <= 200000; p++) {
-    let d;
-    try {
-      d = desglose(p, opts);
-    } catch (e) {
-      if (/kg/.test(e.message) || /Falta categoría|sin definir/.test(e.message)) throw e;
-      continue;
+const esErrorFatal = (e) => /kg/.test(e.message) || /Falta categoría|sin definir/.test(e.message);
+
+function intentarDesglose(precio, opts) {
+  try {
+    return desglose(precio, opts);
+  } catch (e) {
+    if (esErrorFatal(e)) throw e;
+    return null;
+  }
+}
+
+// Primer precio, al centavo, desde `desde` y hasta `hasta`, cuyo desglose
+// cumple `cumple(d)`. Busca por pesos y afina el último peso al centavo;
+// en cada corte revisa también el centavo anterior ($98.99, $148.99…),
+// que puede cumplir aunque el corte no. Dentro de un tramo, Recibes
+// sube con el precio, así que el primer centavo que cumple es el mínimo.
+function primerPrecio(cumple, opts, desde = PRECIO_MINIMO_ML, hasta = 200000) {
+  const ok = (p) => {
+    const d = intentarDesglose(p, opts);
+    return d && cumple(d) ? d : null;
+  };
+  const afinar = (desdeCent, hastaCent) => {
+    for (let c = desdeCent; c <= hastaCent; c++) {
+      const d = ok(c / 100);
+      if (d) return d;
     }
-    if (d.recibes >= neto) return d;
+    return null;
+  };
+  const inicioCent = Math.round(aCentavos(desde));
+  const finCent = Math.round(aCentavos(hasta));
+  // Primer peso entero en el rango (o el mismo inicio si ya es entero).
+  let p = Math.ceil(inicioCent / 100);
+  // Centavos entre el inicio y el primer peso entero.
+  if (inicioCent < p * 100) {
+    const d = afinar(inicioCent, Math.min(p * 100 - 1, finCent));
+    if (d) return d;
+  }
+  for (; p * 100 <= finCent; p++) {
+    const desdeCent = Math.max(inicioCent, (p - 1) * 100 + 1);
+    if (CORTES_PRECIO.includes(p) && p * 100 - 1 >= inicioCent && ok(p - 0.01)) {
+      return afinar(desdeCent, p * 100 - 1);
+    }
+    if (ok(p)) return afinar(desdeCent, p * 100);
+  }
+  // Centavos sueltos al final del rango (por ejemplo hasta $297.99).
+  if (finCent > (p - 1) * 100 && finCent % 100 !== 0) {
+    return afinar(Math.max(inicioCent, (p - 1) * 100 + 1), finCent);
   }
   return null;
 }
 
+// Precio mínimo, al centavo, cuyo Recibes alcanza el objetivo. Nunca
+// regresa un precio que deje menos. Salta precios sin comisión definida.
+// meta: { margenPct, costo } busca en cambio el primer precio con
+// Recibes − costo ≥ margenPct% del precio, comparado sin redondear.
+// precioMaximo: tope (por ejemplo 297.99 en kits); sin solución → null.
+export function precioParaRecibir(neto, opts, { margenPct, costo = 0, precioMaximo, precioDesde } = {}) {
+  const usaMargen = margenPct != null && margenPct !== "" && Number.isFinite(Number(margenPct));
+  const cumple = usaMargen
+    ? (d) => aCentavos(d.recibes - costo) - aCentavos((d.precio * Number(margenPct)) / 100) >= -1e-6
+    : (d) => aCentavos(d.recibes) - aCentavos(neto) >= -1e-6;
+  return primerPrecio(cumple, opts, precioDesde ?? PRECIO_MINIMO_ML, precioMaximo ?? 200000);
+}
+
 export const CORTES_PRECIO = [99, 149, 199, 299, 499, 999];
 
-// Detecta si al precio dado se recibe menos que justo antes de algún corte.
+// Detecta si al precio dado se recibe menos que un centavo antes de algún
+// corte ($98.99, $148.99, … $998.99).
 // Regresa { corte, precioMejor, recibesMejor, recibes, recuperaEn } o null.
 export function zonaMuerta(precio, opts) {
   let actual;
@@ -272,7 +378,7 @@ export function zonaMuerta(precio, opts) {
   let peor = null;
   for (const corte of CORTES_PRECIO) {
     if (precio < corte) continue;
-    const antes = corte - 1;
+    const antes = Number((corte - 0.01).toFixed(2));
     if (antes < PRECIO_MINIMO_ML) continue;
     let previo;
     try {
@@ -282,12 +388,10 @@ export function zonaMuerta(precio, opts) {
     }
     if (previo.recibes <= actual.recibes) continue;
     let recuperaEn = null;
-    for (let p = corte; p <= corte * 3; p++) {
-      try {
-        if (desglose(p, opts).recibes >= previo.recibes) { recuperaEn = p; break; }
-      } catch {
-        break;
-      }
+    try {
+      recuperaEn = primerPrecio((d) => d.recibes >= previo.recibes, opts, corte, corte * 3)?.precio ?? null;
+    } catch {
+      recuperaEn = null;
     }
     if (!peor || previo.recibes > peor.recibesMejor) {
       peor = { corte, precioMejor: antes, recibesMejor: previo.recibes, recibes: actual.recibes, recuperaEn };
